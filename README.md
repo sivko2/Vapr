@@ -148,7 +148,7 @@ Check what still leaks with [Cover Your Tracks](https://coveryourtracks.eff.org/
 
 ## Coding standards
 
-C/C++ follows the rules in `CLAUDE.md`: Allman style, `_ptr` suffix for
+C/C++ follows the rules in [CODING_STANDARDS.md](CODING_STANDARDS.md): Allman style, `_ptr` suffix for
 pointers, braces on every block, blank lines around `if` / `for` / `while`,
 and documented functions, types and globals.
 
