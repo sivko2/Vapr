@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Vapr Help</title>
+</head>
+<body>
+
+<h2>Welcome to Vapr</h2>
+<p>Vapr is a <b>zero-trace private browser</b>. Its name says what it does:
+<i style="color:{{accent}}">everything disappears the moment you close it</i>. Vapr keeps your browsing in memory,
+keeps cookies on a short leash, allows secure connections only and makes your browser look like every other Vapr browser.</p>
+<div class="cards">
+  <div class="card"><h3>Nothing is stored</h3><p>History, cookies, caches and site data live in memory only; just the bookmarks you add are kept. A site's cookies are wiped as soon as no tab shows the site.</p></div>
+  <div class="card"><h3>Cookies under control</h3><p>Third-party cookies are always blocked. A site's own cookies last only while a tab shows the site. Cookie banners are declined for you. Analytics trackers only ever get random decoys. You can also block all cookies.</p></div>
+  <div class="card"><h3>Secure connections only</h3><p>Plain HTTP never leaves your computer. TLS 1.2 or newer is required, and you can demand TLS 1.3.</p></div>
+  <div class="card"><h3>Private DNS</h3><p>Site names are looked up over DNS over HTTPS (or by Tor), never by your network's resolver.</p></div>
+  <div class="card"><h3>Blocking before connecting</h3><p>Ads, trackers, crypto-miners and malware domains are stopped before a connection is even opened.</p></div>
+  <div class="card"><h3>One common fingerprint</h3><p>Every Vapr reports the same generic browser profile, so you blend in instead of standing out.</p></div>
+</div>
+
+<h2>Getting started</h2>
+<p>When Vapr starts, it shows its intro for two seconds and then waits in the <b>system tray</b> (the icons
+next to the clock), and the private window opens right away. A short notification tells you so and disappears after two seconds. Click the Vapr icon to open the main
+window, or right-click it for the menu.</p>
+<ol>
+  <li>Type an address or search words into the address bar of the private window and press <b>Enter</b>.</li>
+  <li>Open more tabs with <b>+</b> (or <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). The cursor is already in the address bar, so you can start typing.</li>
+  <li>Turn the <b>mouse wheel</b> down to move down the page and up to move back up. A wheel that tilts also scrolls sideways.</li>
+  <li>When you are done, close the tab or the window. The cookies and site data of a site are wiped as soon as no tab shows it any more.</li>
+</ol>
+<p>In the main window, <b>New tab</b> (or <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) opens another
+tab in the private window, and the field at the top opens an address or a search in a new tab.</p>
+<div class="callout tip">Closing the main window does not stop Vapr; it keeps running in the tray. Use <b>Vapr &gt; Exit</b> to quit.</div>
+
+<h2>The private window and its tabs</h2>
+<p>Vapr has <b>one private window</b>; everything you open gets its own tab in it. Pages are drawn by the Servo engine (an open-source
+engine written in Rust), which keeps everything in memory.</p>
+<div class="defs">
+  <dl>
+    <dt>Tabs</dt><dd>A site may keep its own cookies in memory only while one of your tabs shows it; when you close the last tab of the site or go elsewhere, its cookies and site storage are wiped. Third-party cookies are always blocked. Sites on your trust list keep their cookies until the private window closes.</dd>
+    <dt>Pop-ups</dt><dd>A page that another page opens (a link with a new target, a sign-in pop-up) opens in a new tab. All tabs share the same memory-only cookies, so sign-ins keep working.</dd>
+    <dt>Padlock</dt><dd>Click the padlock next to the address to see how the connection is encrypted and which certificate the site has: who it was issued to and by, how long it is valid, and its fingerprint. The certificates that vouch for it are listed as well.</dd>
+    <dt>Letterboxing</dt><dd>The page area grows in steps of 200 x 100 pixels, with a grey margin around it, so the size of your window does not identify you.</dd>
+    <dt>Open tabs</dt><dd>The main window lists the open tabs. Click one to show it, or press <b>Close</b> to close it.</dd>
+    <dt>Burn</dt><dd>Closes the private window and all its tabs at once: the flame button in the window, <b>Burn all</b> in the main window or <b>Burn all tabs</b> in the <b>Vapr</b> menu.</dd>
+    <dt>Downloads</dt><dd>Vapr cannot download files yet. There is no context menu or file picker on pages yet either.</dd>
+  </dl>
+</div>
+<div class="callout note">Pages never ask you for the camera, microphone, location or notifications: Vapr refuses every such request.</div>
+
+<h2>Bookmarks</h2>
+<p>Press the <b>star</b> next to the address bar (or <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>) to bookmark the page
+you are on. Choose a name and a folder, or make a new folder right there. A filled star means that the page is already
+bookmarked; press it to edit or remove the bookmark.</p>
+<div class="defs">
+  <dl>
+    <dt>Bookmarks toolbar</dt><dd>Shows your bookmarks and folders below the address bar. Click a bookmark to open it, click it with the middle button to open it in a new tab, and click a folder to see what is in it. If the bar is too long, turn the mouse wheel over it.</dd>
+    <dt>Right click</dt><dd>Opens a bookmark in a new tab, edits, renames or removes it.</dd>
+    <dt>Organize bookmarks</dt><dd>In the menu of the private window or <b>Vapr &gt; Bookmarks</b> in the main window: add bookmarks and folders, move them up and down, edit them (also to move them to another folder) and remove them. A double click opens a bookmark.</dd>
+    <dt>Hide or show the toolbar</dt><dd>Ctrl+Shift+B, or the menu of the private window.</dd>
+  </dl>
+</div>
+<div class="callout note">Bookmarks are the only browsing data Vapr keeps. They are stored encrypted, so other Windows accounts cannot read them, but anyone who uses your Windows account can see them. Uninstalling Vapr removes them.</div>
+
+<h2>Cookies: blocking, trust list and decoys</h2>
+<p><b>Third-party cookies are never allowed</b>, so an embedded tracker cannot use them to follow you from site to site.
+A site's own cookies are kept <b>in memory only, while one of your tabs shows the site</b>, so logins and shopping carts work.
+When you close the last tab of the site or go elsewhere, its cookies and site storage are wiped.</p>
+<p>If a site should remember you a little longer, add it to the <b>Cookie trust list</b> in the main window (for example <span style="color:{{accent}}">example.com</span>;
+its sub-domains are included). A trusted site keeps its cookies when you leave it, but still within limits:</p>
+<ul>
+  <li>they live in memory only and vanish when the private window closes,</li>
+  <li>they are never written to disk,</li>
+  <li>third-party cookies are always blocked, even for trusted sites.</li>
+</ul>
+<p>Analytics trackers (for example Google Analytics or the Meta pixel) receive <b>decoy cookies</b>: fresh random identifiers
+on every request. Their scripts keep working, but the data they collect is useless. Turn this off in Settings to block
+those trackers completely.</p>
+<h3>Blocking all cookies</h3>
+<p>Turn on <b>Block all cookies</b> in Settings to refuse every cookie, also those of sites on your trust list. Cookies already
+in memory are wiped at once, and analytics trackers are blocked instead of getting decoys.</p>
+<div class="callout note">Without cookies you cannot sign in or use a shopping cart, cookie banners may come back on every page, and some sites may keep reloading or not open. Turn the setting off again for such sites.</div>
+<h3>Cookie banners</h3>
+<p>Vapr answers cookie banners for you with the <b>least consent</b>: it clicks <i>Reject all</i> or <i>Only necessary</i>
+on common consent banners. The answer is stored like the site's other cookies, so the banner does not come back on every
+page. It is <b>limited</b>:</p>
+<ul>
+  <li>it is kept in memory only, while a tab shows the site,</li>
+  <li>it is wiped together with the site's other cookies when you close the last tab of the site.</li>
+</ul>
+<div class="callout tip">If a banner has no reject button on its first screen, answer it once yourself. Vapr remembers your answer while a tab shows the site.</div>
+<div class="callout ok">Trust list changes apply at once, also to tabs that are already open. Trust a site before you leave it, or its cookies are already gone.</div>
+
+<h2>The network interceptor</h2>
+<p>All traffic of the browser goes through Vapr's network interceptor on your own computer. The main window shows
+what it does, live, with counters at the top. The log is kept in memory only and wiped when Vapr exits.</p>
+<div class="defs">
+  <dl>
+    <dt>allowed</dt><dd>A secure connection was opened. The route (address or SOCKS5) is shown.</dd>
+    <dt>blocked</dt><dd>The request filter stopped a request before a connection was opened (ads, trackers, miners, malware or local addresses), or a permission request was refused.</dd>
+    <dt>insecure</dt><dd>An unencrypted (HTTP) request was upgraded to HTTPS or dropped, or a server did not meet the TLS requirement.</dd>
+    <dt>cookie-stripped</dt><dd>The cookies and storage of a site were wiped because no tab shows it any more, or cookies were blocked (third-party cookies, or all of them if you chose so in Settings).</dd>
+    <dt>decoy</dt><dd>A tracker received decoy cookies instead of real ones.</dd>
+    <dt>session</dt><dd>The private window opened or closed, or the network route changed.</dd>
+    <dt>error</dt><dd>A connection failed, for example because a name could not be resolved.</dd>
+  </dl>
+</div>
+<p>Use the drop-down list above the log to show only one kind of event, and <b>Clear</b> to wipe the log.</p>
+
+<h2>How Vapr protects you</h2>
+<div class="defs">
+  <dl>
+    <dt>Zero storage</dt><dd>Only settings, the trust list and your bookmarks (encrypted) are kept. Cookies, HTTP cache, local storage and IndexedDB stay in memory. Service workers, crash reports and background services are off. Anything the engine still writes is shredded when Vapr exits and again at the next start.</dd>
+    <dt>HTTPS only</dt><dd>Page loads over HTTP are upgraded to HTTPS, insecure sub-resources and non-TLS data are dropped. TLS 1.2 or newer by default (TLS 1.3 only when you turn it on).</dd>
+    <dt>Private DNS</dt><dd>DNS over HTTPS to Cloudflare or Quad9, or remote DNS through Tor. Names that resolve to your own computer are refused (DNS rebinding).</dd>
+    <dt>Request filter</dt><dd>A built-in list stops ads, trackers, crypto-miners and malware domains, inside the browser and again in the interceptor.</dd>
+    <dt>Fingerprinting</dt><dd>A uniform profile for every user (User-Agent, language, screen size, hardware, platform), letterboxing, subtle canvas, WebGL and audio read-back noise, and WebRTC, battery, Bluetooth, USB, HID, serial ports and device lists removed.</dd>
+    <dt>Isolation</dt><dd>Servo is written in Rust, a memory-safe language, which rules out many of the memory errors attacks rely on.</dd>
+    <dt>Locked network</dt><dd>The browser is locked to the interceptor: it has no other way to the network, and it never talks to update, telemetry or safe-browsing servers.</dd>
+  </dl>
+</div>
+
+<h2>Settings</h2>
+<p>Open <b>Vapr &gt; Settings</b> (or the tray menu). Every change is applied at once and remembered for the next start.</p>
+<div class="defs">
+  <dl>
+    <dt>Dark mode</dt><dd>Switches Vapr's windows between the light and the dark theme.</dd>
+    <dt>Route</dt><dd>Direct (with DNS over HTTPS), Tor Browser (127.0.0.1:9150), the Tor service (127.0.0.1:9050) or your own SOCKS5 proxy.</dd>
+    <dt>DNS over HTTPS resolver</dt><dd>Cloudflare or Quad9, used by the direct route.</dd>
+    <dt>Strict TLS 1.3 only</dt><dd>Off by default, so sites with TLS 1.2 or newer open. Turn it on to accept TLS 1.3 only; old sites that do not support TLS 1.3 then fail to open.</dd>
+    <dt>Block all cookies</dt><dd>Off by default. Turn it on to refuse every cookie, also of sites on the trust list; cookies already in memory are wiped at once. Signing in and shopping carts then stop working, and some sites may not open.</dd>
+    <dt>Decoy cookies</dt><dd>Feed analytics trackers random decoys (on) or block them (off). They are also blocked while all cookies are blocked.</dd>
+  </dl>
+</div>
+<p>Vapr also remembers the size of its main window and the size of its private window;
+they are used again the next time. Until then they open at 85% of the screen.
+Only the window size is kept, never what was in it.</p>
+<p>There is only one main window: starting Vapr again brings the running one to the front.</p>
+
+<h2>Using Tor</h2>
+<p>To hide your IP address from the sites you visit, route Vapr through Tor:</p>
+<ol>
+  <li>Start <b>Tor Browser</b> (keep it open) or the <b>Tor service</b>.</li>
+  <li>In <b>Settings &gt; Route</b> choose <i>Tor Browser</i> or <i>Tor service</i>.</li>
+  <li>New connections now go through Tor; site names are resolved by Tor as well.</li>
+</ol>
+<div class="callout note">If Tor is not running, connections fail with a "SOCKS5 proxy not reachable" error in the log. Vapr never falls back to a direct connection.</div>
+
+<h2>Testing for leaks</h2>
+<p>You can check what a website can still learn about you with independent test sites. Open them in a tab:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: tests tracker blocking and fingerprint uniqueness.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: detailed WebRTC, canvas, WebGL, TLS and font tests.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: compares your fingerprint with many other browsers.</dd>
+  </dl>
+</div>
+<div class="callout tip">The goal is not a "unique" result that changes on every visit, but one that looks the same for every Vapr user.</div>
+
+<h2>What Vapr cannot do</h2>
+<p>No browser makes you invisible. Keep these limits in mind:</p>
+<div class="trust" level="high">Cookies, history, caches and site data: kept in memory only, never on disk.</div>
+<div class="trust" level="high">Your network and ISP cannot see the names of the sites you visit (DNS over HTTPS or Tor).</div>
+<div class="trust" level="medium">Without Tor, sites still see your IP address, and your ISP sees which IP addresses you connect to.</div>
+<div class="trust" level="medium">Logging in to a site identifies you to that site, in every tab that shows it.</div>
+<div class="trust" level="medium">Your time zone and installed fonts are not hidden, and scripts in web workers see the real hardware values.</div>
+<div class="trust" level="low">The engine frees memory without overwriting it, and malware on your computer, screen recorders and the Windows page file are outside of Vapr's control.</div>
+
+<h2>Keyboard and mouse</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T or Ctrl+N / Ctrl+W</dt><dd>New tab / close tab.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Next / previous tab.</dd>
+    <dt>Ctrl+L or Alt+D</dt><dd>Go to the address bar.</dd>
+    <dt>Ctrl+D</dt><dd>Bookmark this page, or edit its bookmark.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Show or hide the bookmarks toolbar.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Organize bookmarks.</dd>
+    <dt>F5 or Ctrl+R</dt><dd>Reload. <b>Esc</b> stops loading.</dd>
+    <dt>Alt+Left / Alt+Right</dt><dd>Back / forward.</dd>
+    <dt>Ctrl+F</dt><dd>Find in page.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Zoom in / out / actual size (also on the number pad). The zoom percentage is shown for two seconds.</dd>
+    <dt>Ctrl+Mouse wheel</dt><dd>Zoom in and out; the percentage is shown as well.</dd>
+    <dt>Mouse wheel</dt><dd>Scroll the page up and down; tilt the wheel to scroll sideways.</dd>
+    <dt>Ctrl+,</dt><dd>Settings (in the main window).</dd>
+    <dt>F1</dt><dd>This help.</dd>
+  </dl>
+</div>
+
+<h2>Troubleshooting</h2>
+<div class="defs">
+  <dl>
+    <dt>"The network interceptor is not running"</dt><dd>Vapr could not open its local proxy. Restart Vapr; without the interceptor no window opens, so nothing can bypass it.</dd>
+    <dt>A site does not load</dt><dd>Look at the interceptor log. A <i>blocked</i> entry shows the filter rule; an <i>error</i> entry shows why the connection failed.</dd>
+    <dt>A site fails with a connection error</dt><dd>If <b>Strict TLS 1.3 only</b> is on, the site may not support TLS 1.3: turn it off in Settings and reload.</dd>
+    <dt>A site keeps reloading</dt><dd>It may need cookies. If <b>Block all cookies</b> is on, turn it off in Settings and reload.</dd>
+    <dt>I cannot stay logged in</dt><dd>Check that <b>Block all cookies</b> is off in Settings. Keep a tab of the site open, or add the site to the cookie trust list: its cookies then stay until the private window closes.</dd>
+    <dt>A video or game does not work</dt><dd>DRM (protected video), WebRTC and device access are not available on purpose because they can identify you.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

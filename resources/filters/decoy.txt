@@ -1,0 +1,28 @@
+# Analytics trackers that receive decoy cookies (cookie spoofing).
+# With "Decoy cookies for analytics" on (default), these are let through but
+# never see a real cookie: every request carries fresh random identifiers, so
+# the collected data is useless. With the setting off, they are blocked.
+
+[analytics]
+google-analytics.com
+analytics.google.com
+googletagmanager.com
+stats.g.doubleclick.net
+connect.facebook.net
+hotjar.com
+hotjar.io
+segment.com
+segment.io
+mixpanel.com
+mxpnl.com
+amplitude.com
+bat.bing.com
+clarity.ms
+cloudflareinsights.com
+mc.yandex.ru
+analytics.tiktok.com
+snap.licdn.com
+px.ads.linkedin.com
+sc-static.net
+ct.pinterest.com
+matomo.cloud

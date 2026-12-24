@@ -1,0 +1,30 @@
+# Build trees (Qt Creator, command line, icon generator)
+build/
+build-*/
+CMakeLists.txt.user*
+.qtcreator/
+.qtc_clangd/
+CMakeUserPresets.json
+
+# Rust build output of the Servo bridge
+target/
+
+# Firefox ESR engine of the old Gecko-based Vapr (no longer used, 300+ MB)
+third_party/gecko/
+
+# Built installers are release artifacts
+installables/*.exe
+
+# Project instructions and local settings of Claude Code
+CLAUDE.md
+.claude/
+
+# Editors, Python and Windows
+.vs/
+.vscode/
+.idea/
+__pycache__/
+*.log
+*.tmp
+Thumbs.db
+desktop.ini

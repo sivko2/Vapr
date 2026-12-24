@@ -1,0 +1,64 @@
+diff --git a/components/net/http_loader.rs b/components/net/http_loader.rs
+index 55ecc07..4d16a83 100644
+--- a/components/net/http_loader.rs
++++ b/components/net/http_loader.rs
+@@ -2354,6 +2354,13 @@ async fn http_network_fetch(
+             hsts_enabled = strict_transport_security.max_age().as_secs() > 0;
+         }
+         response.tls_security_info = Some(build_tls_security_info(handshake_info, hsts_enabled));
++
++        // Vapr patch: the embedder shows the certificate of the page
++        if let (Destination::Document, Some(info)) =
++            (request.destination, response.tls_security_info.as_ref())
++        {
++            crate::tls_observer::report(url.as_str(), info);
++        }
+     }
+ 
+     let status_text = response_stream
+diff --git a/components/net/lib.rs b/components/net/lib.rs
+index 2b1d7db..960acc9 100644
+--- a/components/net/lib.rs
++++ b/components/net/lib.rs
+@@ -9,6 +9,7 @@ pub mod connector;
+ pub mod cookie;
+ pub mod cookie_policy;
+ pub mod cookie_storage;
++pub mod tls_observer;
+ mod decoder;
+ mod devtools;
+ mod disk_cache;
+diff --git a/components/net/tls_observer.rs b/components/net/tls_observer.rs
+new file mode 100644
+index 0000000..f3f2eac
+--- /dev/null
++++ b/components/net/tls_observer.rs
+@@ -0,0 +1,28 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
++
++//! Vapr patch: tells the embedder about the TLS connection of every page load
++//! (protocol, cipher and the verified certificate chain), so it can show the
++//! certificate of the page. Nothing is decided or stored here.
++
++use std::sync::OnceLock;
++
++use net_traits::TlsSecurityInfo;
++
++/// Receives the address of a loaded page and the TLS details of its connection.
++pub type TlsObserver = Box<dyn Fn(&str, &TlsSecurityInfo) + Send + Sync>;
++
++static OBSERVER: OnceLock<TlsObserver> = OnceLock::new();
++
++/// Installs the embedder's observer (only the first call has an effect).
++pub fn set_tls_observer(observer: TlsObserver) {
++    let _ = OBSERVER.set(observer);
++}
++
++/// Reports the connection of a page load.
++pub fn report(url: &str, info: &TlsSecurityInfo) {
++    if let Some(observer) = OBSERVER.get() {
++        observer(url, info);
++    }
++}
