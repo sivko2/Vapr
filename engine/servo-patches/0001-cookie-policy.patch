@@ -1,0 +1,126 @@
+diff --git a/components/net/cookie_policy.rs b/components/net/cookie_policy.rs
+new file mode 100644
+index 000000000..24d8191da
+--- /dev/null
++++ b/components/net/cookie_policy.rs
+@@ -0,0 +1,40 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
++
++//! Vapr patch: an embedder cookie policy. Servo has no third-party cookie
++//! blocking of its own, so the embedder decides for every cookie a server
++//! (Set-Cookie) or a script (document.cookie) sets whether it is stored.
++
++use std::sync::OnceLock;
++
++/// Decides whether a cookie is stored. Arguments: address the cookie is set for,
++/// host of the document that caused the request ("" when unknown), cookie name,
++/// and true when the cookie came from an HTTP response (false: document.cookie).
++pub type CookiePolicy = Box<dyn Fn(&str, &str, &str, bool) -> bool + Send + Sync>;
++
++static POLICY: OnceLock<CookiePolicy> = OnceLock::new();
++
++/// Installs the embedder's cookie policy (only the first call has an effect).
++pub fn set_cookie_policy(policy: CookiePolicy) {
++    let _ = POLICY.set(policy);
++}
++
++/// Asks the embedder's cookie policy; without one every cookie is stored.
++pub fn allows(url: &str, initiator: &str, name: &str, from_http: bool) -> bool {
++    POLICY
++        .get()
++        .is_none_or(|policy| policy(url, initiator, name, from_http))
++}
++
++/// Returns the name of a Set-Cookie header value ("name=value; ...").
++pub fn cookie_name(set_cookie: &str) -> &str {
++    set_cookie
++        .split(';')
++        .next()
++        .unwrap_or("")
++        .split('=')
++        .next()
++        .unwrap_or("")
++        .trim()
++}
+diff --git a/components/net/cookie_storage.rs b/components/net/cookie_storage.rs
+index 7163ee5ba..131d0157b 100644
+--- a/components/net/cookie_storage.rs
++++ b/components/net/cookie_storage.rs
+@@ -225,6 +225,18 @@ impl CookieStorage {
+ 
+     // http://tools.ietf.org/html/rfc6265#section-5.3
+     pub fn push(&mut self, mut cookie: ServoCookie, url: &ServoUrl, source: CookieSource) {
++        // Vapr patch: cookies set by scripts (document.cookie) also ask the embedder's policy
++        if source == CookieSource::NonHTTP &&
++            !crate::cookie_policy::allows(
++                url.as_str(),
++                url.host_str().unwrap_or(""),
++                cookie.cookie.name(),
++                false,
++            )
++        {
++            return;
++        }
++
+         // https://www.ietf.org/id/draft-ietf-httpbis-cookie-alone-01.txt Step 1
+         if cookie.cookie.secure().unwrap_or(false) && !url.is_secure_scheme() {
+             return;
+diff --git a/components/net/http_loader.rs b/components/net/http_loader.rs
+index 63dbdc7c6..55ecc07b0 100644
+--- a/components/net/http_loader.rs
++++ b/components/net/http_loader.rs
+@@ -393,6 +393,7 @@ fn set_cookie_for_url(cookie_jar: &RwLock<CookieStorage>, request: &ServoUrl, co
+ 
+ fn set_cookies_from_headers(
+     url: &ServoUrl,
++    initiator: &str,
+     headers: &HeaderMap,
+     cookie_jar: &RwLock<CookieStorage>,
+ ) {
+@@ -402,6 +403,15 @@ fn set_cookies_from_headers(
+             continue;
+         }
+         if let Ok(cookie_str) = std::str::from_utf8(cookie_bytes) {
++            // Vapr patch: the embedder's cookie policy decides
++            if !crate::cookie_policy::allows(
++                url.as_str(),
++                initiator,
++                crate::cookie_policy::cookie_name(cookie_str),
++                true,
++            ) {
++                continue;
++            }
+             set_cookie_for_url(cookie_jar, url, cookie_str);
+         }
+     }
+@@ -2475,7 +2485,15 @@ async fn http_network_fetch(
+     // TODO this step isn't possible yet
+     // Step 15
+     if credentials_flag {
+-        set_cookies_from_headers(&url, &response.headers, &context.state.cookie_jar);
++        // Vapr patch: host of the document behind the request (a page load is its own first party)
++        let initiator = match request.destination {
++            Destination::Document => url.host_str().unwrap_or("").to_owned(),
++            _ => match &request.origin {
++                Origin::Origin(origin) => origin.host().map(|host| host.to_string()).unwrap_or_default(),
++                Origin::Client => String::new(),
++            },
++        };
++        set_cookies_from_headers(&url, &initiator, &response.headers, &context.state.cookie_jar);
+     }
+     context
+         .state
+diff --git a/components/net/lib.rs b/components/net/lib.rs
+index c5ca178e8..2b1d7dbaf 100644
+--- a/components/net/lib.rs
++++ b/components/net/lib.rs
+@@ -7,6 +7,7 @@
+ pub mod async_runtime;
+ pub mod connector;
+ pub mod cookie;
++pub mod cookie_policy;
+ pub mod cookie_storage;
+ mod decoder;
+ mod devtools;

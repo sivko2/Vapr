@@ -1,0 +1,42 @@
+# Vapr web engine: Servo
+
+Vapr draws web pages with [Servo](https://servo.org) (Rust). `vapr_servo` is
+Vapr's own bridge library: a Rust `cdylib` with a small C API
+(`vapr_servo/include/vapr_servo.h`) that the Qt application links against
+(`src/BrowserEngine.cpp`, `src/ServoView.cpp`).
+
+## Folders
+
+* `vapr_servo/`: the bridge crate (Cargo.toml, src/lib.rs, include/vapr_servo.h).
+* `servo-patches/`: Vapr's changes to Servo, applied on top of the commit in `SERVO_COMMIT`.
+  * `0001-cookie-policy.patch`: a cookie policy hook in Servo's `net` crate
+    (`net::cookie_policy`). Every cookie a page or a response tries to store is
+    offered to Vapr first (third-party cookies are refused there).
+  * `0002-workspace-member.patch`: adds `ffi/vapr` to Servo's Cargo workspace.
+  * `0003-certificate-info.patch`: reports the TLS details and certificate chain of
+    every page load (`net::tls_observer`), shown when the padlock is clicked.
+
+## Building the bridge
+
+1. Clone Servo at the commit in `servo-patches/SERVO_COMMIT` into `C:\servo`
+   and run `.\mach bootstrap` (Rust, LLVM, GStreamer MSVC, ...).
+2. Apply the patches: `git apply <vapr>\engine\servo-patches\*.patch`.
+3. Link the bridge into the workspace:
+   `mklink /J C:\servo\ffi\vapr <vapr>\engine\vapr_servo`.
+4. Build: `.\mach build --release --manifest-path ffi\vapr\Cargo.toml`
+   (`C:\servo\vapr-build.ps1` does this, logs to `vapr-build.log` and runs
+   `engine/tools/copy_gstreamer.py`, which copies the GStreamer DLLs and plugins
+   Servo needs into `target\release` and `target\release\lib`).
+
+The result is in `C:\servo\target\release`: `vapr_servo.dll` and
+`vapr_servo.dll.lib`. CMake (`VAPR_SERVO_DIR`) links the import library and
+copies every DLL of that folder, plus the GStreamer plugins from its `lib`
+folder (into `gstreamer-plugins`), next to `Vapr.exe`.
+
+## What Servo does not offer (yet)
+
+* One memory-only cookie jar for all tabs (no per-tab jars). Vapr clears it
+  when the last browser window closes.
+* No request header changes: decoy cookies for trackers are put into the jar
+  just before the request (`vapr_engine_set_cookie`).
+* No downloads, no context menu, no file picker.

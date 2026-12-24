@@ -1,0 +1,32 @@
+# Vapr's bridge to the Servo web engine: a DLL with a small C interface
+# (include/vapr_servo.h) used by Vapr's Qt/C++ code. It is built inside the
+# Servo source tree (C:\servo, linked as ffi/vapr) so it shares Servo's
+# workspace, lock file and build environment (see engine/build-servo.ps1).
+[package]
+name = "vapr-servo"
+version = "0.2.0"
+edition.workspace = true
+license = "MPL-2.0"
+publish = false
+description = "Vapr's C interface to the Servo web engine"
+
+[lib]
+name = "vapr_servo"
+path = "src/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+cookie = { workspace = true }
+dpi = { workspace = true }
+euclid = { workspace = true }
+http = { workspace = true }
+keyboard-types = { workspace = true }
+log = { workspace = true }
+net = { workspace = true }
+net_traits = { workspace = true }
+raw-window-handle = { workspace = true }
+rustls = { workspace = true, features = ["aws-lc-rs"] }
+url = { workspace = true }
+# ANGLE ("no-wgl") provides libEGL.dll / libGLESv2.dll for rendering into native windows;
+# GStreamer plays audio and video
+servo = { workspace = true, features = ["aws-lc-rs", "clipboard", "baked-in-resources", "bundled_freetype", "js_jit", "no-wgl", "media-gstreamer"] }
