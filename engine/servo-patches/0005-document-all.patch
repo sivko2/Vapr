@@ -1,0 +1,196 @@
+document.all (HTMLAllCollection): falsy, but not identical to undefined. YouTube hides its search
+results without it, because its sanitizer compares every value with document.all.
+
+diff --git a/components/script/dom/document/document.rs b/components/script/dom/document/document.rs
+index 2f83bb8ba..a6a4de53b 100644
+--- a/components/script/dom/document/document.rs
++++ b/components/script/dom/document/document.rs
+@@ -178,6 +178,7 @@ use crate::dom::focusevent::FocusEvent;
+ use crate::dom::globalscope::GlobalScope;
+ use crate::dom::hashchangeevent::HashChangeEvent;
+ use crate::dom::history::History;
++use crate::dom::html::htmlallcollection::HTMLAllCollection;
+ use crate::dom::html::htmlanchorelement::HTMLAnchorElement;
+ use crate::dom::html::htmlbaseelement::HTMLBaseElement;
+ use crate::dom::html::htmlcollection::{CollectionFilter, HTMLCollection};
+@@ -485,6 +486,7 @@ pub(crate) struct Document {
+     tag_map: DomRefCell<HashMapTracedValues<LocalName, Dom<HTMLCollection>, FxBuildHasher>>,
+     tagns_map: DomRefCell<HashMapTracedValues<QualName, Dom<HTMLCollection>, FxBuildHasher>>,
+     classes_map: DomRefCell<HashMapTracedValues<Vec<Atom>, Dom<HTMLCollection>, FxBuildHasher>>,
++    all: MutNullableDom<HTMLAllCollection>,
+     images: MutNullableDom<HTMLCollection>,
+     embeds: MutNullableDom<HTMLCollection>,
+     links: MutNullableDom<HTMLCollection>,
+@@ -4495,6 +4497,7 @@ impl Document {
+             tag_map: DomRefCell::new(HashMapTracedValues::new_fx()),
+             tagns_map: DomRefCell::new(HashMapTracedValues::new_fx()),
+             classes_map: DomRefCell::new(HashMapTracedValues::new_fx()),
++            all: Default::default(),
+             images: Default::default(),
+             embeds: Default::default(),
+             links: Default::default(),
+@@ -6897,6 +6900,11 @@ impl DocumentMethods<crate::DomTypeHolder> for Document {
+         NodeList::new_elements_by_name_list(cx, self.window(), self, name)
+     }
+ 
++    /// <https://html.spec.whatwg.org/multipage/#dom-document-all>
++    fn All(&self, cx: &mut JSContext) -> DomRoot<HTMLAllCollection> {
++        self.all.or_init(|| HTMLAllCollection::new(cx, self))
++    }
++
+     /// <https://html.spec.whatwg.org/multipage/#dom-document-images>
+     fn Images(&self, cx: &mut JSContext) -> DomRoot<HTMLCollection> {
+         self.images.or_init(|| {
+diff --git a/components/script/dom/html/htmlallcollection.rs b/components/script/dom/html/htmlallcollection.rs
+new file mode 100644
+index 000000000..4f213680f
+--- /dev/null
++++ b/components/script/dom/html/htmlallcollection.rs
+@@ -0,0 +1,64 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
++
++use dom_struct::dom_struct;
++use js::context::JSContext;
++use script_bindings::reflector::{Reflector, reflect_dom_object};
++
++use crate::dom::bindings::codegen::Bindings::HTMLAllCollectionBinding::HTMLAllCollectionMethods;
++use crate::dom::bindings::codegen::Bindings::HTMLCollectionBinding::HTMLCollectionMethods;
++use crate::dom::bindings::inheritance::Castable;
++use crate::dom::bindings::root::{Dom, DomRoot};
++use crate::dom::bindings::str::DOMString;
++use crate::dom::document::Document;
++use crate::dom::element::Element;
++use crate::dom::html::htmlcollection::HTMLCollection;
++
++/// The value of `document.all`. For scripts it is falsy and `typeof` gives `"undefined"`, but it
++/// is not identical to `undefined`, which some of them rely on.
++///
++/// <https://html.spec.whatwg.org/multipage/#the-htmlallcollection-interface>
++#[dom_struct]
++pub(crate) struct HTMLAllCollection {
++    reflector_: Reflector,
++    elements: Dom<HTMLCollection>,
++}
++
++impl HTMLAllCollection {
++    pub(crate) fn new(cx: &mut JSContext, document: &Document) -> DomRoot<HTMLAllCollection> {
++        let window = document.window();
++        let elements =
++            HTMLCollection::new_with_filter_fn(cx, window, document.upcast(), |_, _| true);
++        reflect_dom_object(
++            cx,
++            Box::new(HTMLAllCollection {
++                reflector_: Reflector::new(),
++                elements: Dom::from_ref(&*elements),
++            }),
++            window,
++        )
++    }
++}
++
++impl HTMLAllCollectionMethods<crate::DomTypeHolder> for HTMLAllCollection {
++    /// <https://html.spec.whatwg.org/multipage/#dom-htmlallcollection-length>
++    fn Length(&self, cx: &JSContext) -> u32 {
++        self.elements.Length(cx)
++    }
++
++    /// <https://html.spec.whatwg.org/multipage/#dom-htmlallcollection-item>
++    fn Item(&self, cx: &JSContext, name_or_index: Option<DOMString>) -> Option<DomRoot<Element>> {
++        let name_or_index = name_or_index?;
++        let index = name_or_index.str().parse::<u32>();
++        match index {
++            Ok(index) => self.elements.Item(cx, index),
++            Err(_) => self.elements.NamedItem(cx, name_or_index),
++        }
++    }
++
++    /// <https://html.spec.whatwg.org/multipage/#dom-htmlallcollection-nameditem>
++    fn NamedItem(&self, cx: &JSContext, name: DOMString) -> Option<DomRoot<Element>> {
++        self.elements.NamedItem(cx, name)
++    }
++}
+diff --git a/components/script/dom/html/mod.rs b/components/script/dom/html/mod.rs
+index 1dd75b497..14fd39cf2 100644
+--- a/components/script/dom/html/mod.rs
++++ b/components/script/dom/html/mod.rs
+@@ -23,6 +23,7 @@ pub(crate) mod tabular_data;
+ pub(crate) use self::tabular_data::*;
+ pub(crate) mod textual;
+ pub(crate) use self::textual::*;
++pub(crate) mod htmlallcollection;
+ pub(crate) mod htmlcollection;
+ pub(crate) mod htmlelement;
+ pub(crate) mod htmlslotelement;
+diff --git a/components/script_bindings/codegen/Bindings.conf b/components/script_bindings/codegen/Bindings.conf
+index 60400fd4e..a1afb19e5 100644
+--- a/components/script_bindings/codegen/Bindings.conf
++++ b/components/script_bindings/codegen/Bindings.conf
+@@ -302,6 +302,7 @@ DOMInterfaces = {
+     'additionalTraits': ["crate::interfaces::DocumentHelpers"],
+     'cx': [
+         'AdoptNode',
++        'All',
+         'Anchors',
+         'Append',
+         'Applets',
+@@ -748,6 +749,10 @@ DOMInterfaces = {
+     'no_gc': ['WillValidate'],
+ },
+ 
++'HTMLAllCollection': {
++    'cx_no_gc': ['Length', 'Item', 'NamedItem'],
++},
++
+ 'HTMLCollection': {
+     'cx_no_gc': ['Length', 'Item', 'IndexedGetter', 'NamedGetter', 'NamedItem'],
+ },
+diff --git a/components/script_bindings/codegen/codegen.py b/components/script_bindings/codegen/codegen.py
+index 838c226d4..fd505d8d5 100644
+--- a/components/script_bindings/codegen/codegen.py
++++ b/components/script_bindings/codegen/codegen.py
+@@ -2729,6 +2729,9 @@ class CGDOMJSClass(CGThing):
+             "slots": slots,
+             "traceHook": f"{TRACE_HOOK_NAME}::<D>",
+         }
++        # <https://tc39.es/ecma262/#sec-IsHTMLDDA-internal-slot>, only for `document.all`
++        if self.descriptor.interface.identifier.name == "HTMLAllCollection":
++            args["flags"] += " | js::jsapi::JSCLASS_EMULATES_UNDEFINED"
+         if self.descriptor.isGlobal():
+             assert not self.descriptor.weakReferenceable
+             args["flags"] = "JSCLASS_IS_GLOBAL | JSCLASS_DOM_GLOBAL | JSCLASS_FOREGROUND_FINALIZE"
+diff --git a/components/script_bindings/webidls/Document.webidl b/components/script_bindings/webidls/Document.webidl
+index a58d6f1ec..781200a1e 100644
+--- a/components/script_bindings/webidls/Document.webidl
++++ b/components/script_bindings/webidls/Document.webidl
+@@ -189,6 +189,9 @@ partial interface Document {
+   [SameObject]
+   readonly attribute HTMLCollection applets;
+ 
++  [SameObject]
++  readonly attribute HTMLAllCollection all;
++
+   undefined clear();
+   undefined captureEvents();
+   undefined releaseEvents();
+diff --git a/components/script_bindings/webidls/HTMLAllCollection.webidl b/components/script_bindings/webidls/HTMLAllCollection.webidl
+new file mode 100644
+index 000000000..6096a9807
+--- /dev/null
++++ b/components/script_bindings/webidls/HTMLAllCollection.webidl
+@@ -0,0 +1,14 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
++
++// https://html.spec.whatwg.org/multipage/#the-htmlallcollection-interface
++
++// Its objects have an [[IsHTMLDDA]] internal slot (see CGDOMJSClass in codegen.py).
++// TODO: indexed and named getters, being callable, several elements with one name.
++[Exposed=Window]
++interface HTMLAllCollection {
++  readonly attribute unsigned long length;
++  Element? item(optional DOMString nameOrIndex);
++  Element? namedItem(DOMString name);
++};

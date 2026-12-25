@@ -1,0 +1,134 @@
+user_agent_native_domains: domains that get Servo's own User-Agent, in the request header and in
+navigator.userAgent, in place of the user_agent preference.
+
+diff --git a/components/config/prefs.rs b/components/config/prefs.rs
+index b4f39a4c9..9d3a75bcb 100644
+--- a/components/config/prefs.rs
++++ b/components/config/prefs.rs
+@@ -32,6 +32,39 @@ pub fn get() -> RwLockReadGuard<'static, Preferences> {
+     PREFERENCES.read().unwrap()
+ }
+ 
++/// The user-agent that a site is told, both in the `User-Agent` header and in
++/// `navigator.userAgent`: `user_agent`, or Servo's own one for the domains in
++/// `user_agent_native_domains`.
++pub fn user_agent_for_host(host: Option<&str>) -> String {
++    let preferences = get();
++    if host.is_some_and(|host| domain_list_contains(&preferences.user_agent_native_domains, host)) {
++        return UserAgentPlatform::default().to_user_agent_string();
++    }
++    preferences.user_agent.clone()
++}
++
++/// Whether a host is one of the comma-separated domains or a subdomain of one.
++fn domain_list_contains(domains: &str, host: &str) -> bool {
++    domains
++        .split(',')
++        .map(str::trim)
++        .filter(|domain| !domain.is_empty())
++        .any(|domain| {
++            host.strip_suffix(domain)
++                .is_some_and(|rest| rest.is_empty() || rest.ends_with('.'))
++        })
++}
++
++#[test]
++fn test_domain_list_contains() {
++    let domains = "example.com, example.org";
++    assert!(domain_list_contains(domains, "example.com"));
++    assert!(domain_list_contains(domains, "www.example.org"));
++    assert!(!domain_list_contains(domains, "notexample.com"));
++    assert!(!domain_list_contains(domains, "example.com.evil.net"));
++    assert!(!domain_list_contains("", "example.com"));
++}
++
+ /// Subscribe to notifications about changes to the global preferences for the current process.
+ pub fn add_observer(observer: Box<dyn PreferencesObserver>) {
+     OBSERVERS.write().unwrap().push(observer);
+@@ -454,6 +487,9 @@ pub struct Preferences {
+     /// The user-agent to use for Servo. This can also be set via [`UserAgentPlatform`] in
+     /// order to set the value to the default value for the given platform.
+     pub user_agent: String,
++    /// Comma-separated domains (their subdomains included) that are told Servo's own user-agent
++    /// ([`UserAgentPlatform`]) in place of `user_agent`. See [`user_agent_for_host`].
++    pub user_agent_native_domains: String,
+     /// Whether or not the viewport meta tag is enabled.
+     pub viewport_meta_enabled: bool,
+     pub log_filter: String,
+@@ -657,6 +693,7 @@ impl Preferences {
+             thread_pool_webrender_workers_max: 4,
+             webgl_testing_context_creation_error: false,
+             user_agent: String::new(),
++            user_agent_native_domains: String::new(),
+             viewport_meta_enabled: false,
+             expose_servointernals_globally: false,
+             embedder_name: String::new(),
+diff --git a/components/net/http_loader.rs b/components/net/http_loader.rs
+index 4d16a8381..6ba1d1c92 100644
+--- a/components/net/http_loader.rs
++++ b/components/net/http_loader.rs
+@@ -1568,9 +1568,19 @@ async fn http_network_or_cache_fetch(
+     // Step 8.15: If httpRequest’s header list does not contain `User-Agent`, then user agents
+     // should append (`User-Agent`, default `User-Agent` value) to httpRequest’s header list.
+     if !http_request.headers.contains_key(header::USER_AGENT) {
++        // A page's requests to other sites carry the user-agent that the page itself sees; a
++        // navigation carries the one of its destination.
++        let mut host = http_request.current_url().host_str().map(str::to_owned);
++        if !http_request.is_navigation_request() &&
++            let Origin::Origin(origin) = &http_request.origin &&
++            let Some(origin_host) = origin.host()
++        {
++            host = Some(origin_host.to_string());
++        }
++        let user_agent = servo_config::prefs::user_agent_for_host(host.as_deref());
+         http_request
+             .headers
+-            .typed_insert::<UserAgent>(context.user_agent.parse().unwrap());
++            .typed_insert::<UserAgent>(user_agent.parse().unwrap());
+     }
+ 
+     // Steps 8.16 to 8.18
+diff --git a/components/script/dom/navigator/navigator.rs b/components/script/dom/navigator/navigator.rs
+index 0d5bf7efc..da65e2903 100644
+--- a/components/script/dom/navigator/navigator.rs
++++ b/components/script/dom/navigator/navigator.rs
+@@ -26,7 +26,6 @@ use regex::Regex;
+ use script_bindings::cell::DomRefCell;
+ use script_bindings::reflector::{Reflector, reflect_dom_object};
+ use servo_base::generic_channel;
+-use servo_config::pref;
+ use servo_url::ServoUrl;
+ 
+ use crate::ScriptThread;
+@@ -348,7 +347,8 @@ impl NavigatorMethods<crate::DomTypeHolder> for Navigator {
+ 
+     /// <https://html.spec.whatwg.org/multipage/#dom-navigator-useragent>
+     fn UserAgent(&self) -> DOMString {
+-        navigatorinfo::UserAgent(&pref!(user_agent))
++        let host = self.global().origin().host().map(|host| host.to_string());
++        navigatorinfo::UserAgent(&servo_config::prefs::user_agent_for_host(host.as_deref()))
+     }
+ 
+     /// <https://html.spec.whatwg.org/multipage/#dom-navigator-appversion>
+diff --git a/components/script/dom/workers/workernavigator.rs b/components/script/dom/workers/workernavigator.rs
+index 0e2ac6872..ab1cc45f6 100644
+--- a/components/script/dom/workers/workernavigator.rs
++++ b/components/script/dom/workers/workernavigator.rs
+@@ -7,7 +7,6 @@ use js::context::JSContext;
+ use js::rust::MutableHandleValue;
+ use script_bindings::inheritance::Castable;
+ use script_bindings::reflector::{Reflector, reflect_dom_object};
+-use servo_config::pref;
+ 
+ use crate::dom::bindings::codegen::Bindings::WorkerNavigatorBinding::WorkerNavigatorMethods;
+ use crate::dom::bindings::reflector::DomGlobal;
+@@ -91,7 +90,8 @@ impl WorkerNavigatorMethods<crate::DomTypeHolder> for WorkerNavigator {
+ 
+     /// <https://html.spec.whatwg.org/multipage/#dom-navigator-useragent>
+     fn UserAgent(&self) -> DOMString {
+-        navigatorinfo::UserAgent(&pref!(user_agent))
++        let host = self.global().origin().host().map(|host| host.to_string());
++        navigatorinfo::UserAgent(&servo_config::prefs::user_agent_for_host(host.as_deref()))
+     }
+ 
+     /// <https://html.spec.whatwg.org/multipage/#dom-navigator-appversion>

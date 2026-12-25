@@ -115,7 +115,7 @@ what it does, live, with counters at the top. The log is kept in memory only and
     <dt>HTTPS only</dt><dd>Page loads over HTTP are upgraded to HTTPS, insecure sub-resources and non-TLS data are dropped. TLS 1.2 or newer by default (TLS 1.3 only when you turn it on).</dd>
     <dt>Private DNS</dt><dd>DNS over HTTPS to Cloudflare or Quad9, or remote DNS through Tor. Names that resolve to your own computer are refused (DNS rebinding).</dd>
     <dt>Request filter</dt><dd>A built-in list stops ads, trackers, crypto-miners and malware domains, inside the browser and again in the interceptor.</dd>
-    <dt>Fingerprinting</dt><dd>A uniform profile for every user (User-Agent, language, screen size, hardware, platform), letterboxing, subtle canvas, WebGL and audio read-back noise, and WebRTC, battery, Bluetooth, USB, HID, serial ports and device lists removed.</dd>
+    <dt>Fingerprinting</dt><dd>A uniform profile for every user (User-Agent, language, screen size, hardware, platform), letterboxing, subtle canvas, WebGL and audio read-back noise, and WebRTC, battery, Bluetooth, USB, HID, serial ports and device lists removed. Only YouTube is told the real engine (Servo) in the User-Agent, because it stops videos otherwise.</dd>
     <dt>Isolation</dt><dd>Servo is written in Rust, a memory-safe language, which rules out many of the memory errors attacks rely on.</dd>
     <dt>Locked network</dt><dd>The browser is locked to the interceptor: it has no other way to the network, and it never talks to update, telemetry or safe-browsing servers.</dd>
   </dl>
@@ -195,7 +195,7 @@ Only the window size is kept, never what was in it.</p>
     <dt>A site fails with a connection error</dt><dd>If <b>Strict TLS 1.3 only</b> is on, the site may not support TLS 1.3: turn it off in Settings and reload.</dd>
     <dt>A site keeps reloading</dt><dd>It may need cookies. If <b>Block all cookies</b> is on, turn it off in Settings and reload.</dd>
     <dt>I cannot stay logged in</dt><dd>Check that <b>Block all cookies</b> is off in Settings. Keep a tab of the site open, or add the site to the cookie trust list: its cookies then stay until the private window closes.</dd>
-    <dt>A video or game does not work</dt><dd>DRM (protected video), WebRTC and device access are not available on purpose because they can identify you.</dd>
+    <dt>A video or game does not work</dt><dd>YouTube videos play up to 1080p. Players that offer only WebM, VP9 or AV1 streams do not work. DRM (protected video), WebRTC and device access are not available on purpose because they can identify you.</dd>
   </dl>
 </div>
 

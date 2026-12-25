@@ -590,6 +590,16 @@ pub unsafe extern "C" fn vapr_engine_create(
     preferences.dom_webrtc_enabled = false;
     preferences.dom_webxr_enabled = false;
 
+    // Off by default in Servo, but sites such as YouTube stop with an error (blank page) without it
+    preferences.dom_intersection_observer_enabled = true;
+
+    // Media Source Extensions (Vapr patch of Servo): YouTube and other players need them
+    preferences.dom_media_source_enabled = true;
+
+    // YouTube checks that the browser is what it says it is and stops the video after about
+    // half a minute when Servo says it is Chrome. It is told the truth: Servo's own User-Agent
+    preferences.user_agent_native_domains = "youtube.com,youtube-nocookie.com".to_owned();
+
     // Cookies: Vapr decides for every cookie (Vapr patch of Servo's network code)
     let cookie_callback = callbacks.cookie;
     let cookie_user_data = callbacks.user_data as usize;
