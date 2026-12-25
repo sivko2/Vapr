@@ -15,6 +15,19 @@ Vapr's own bridge library: a Rust `cdylib` with a small C API
   * `0002-workspace-member.patch`: adds `ffi/vapr` to Servo's Cargo workspace.
   * `0003-certificate-info.patch`: reports the TLS details and certificate chain of
     every page load (`net::tls_observer`), shown when the padlock is clicked.
+  * `0004-media-source.patch`: Media Source Extensions (`MediaSource`, `SourceBuffer`)
+    for H.264 and AAC in MP4, which YouTube and many other players need. The MP4
+    demuxer and the track buffers are in `components/media/player/media_source.rs`
+    (with unit tests), the GStreamer source in
+    `components/media/backends/gstreamer/media_source_src.rs`. The DOM classes
+    started from Servo pull request 47269. WebM, VP9 and AV1 are reported as not
+    supported, so sites send H.264.
+  * `0005-document-all.patch`: `document.all`. YouTube hides its search results
+    without it.
+  * `0006-native-user-agent.patch`: the preference `user_agent_native_domains`, the
+    domains that get Servo's own User-Agent (header and `navigator.userAgent`).
+    Vapr sets YouTube's: it stops a video after about half a minute when Servo
+    says it is Chrome.
 
 ## Building the bridge
 

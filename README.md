@@ -10,6 +10,10 @@ navigation are Vapr's own user interface. Pages are rendered by
 embedded through Vapr's own bridge library (`vapr_servo.dll`). No history,
 cookies or site data are stored on disk.
 
+![Vapr screenshot 1](screen1.png)
+
+![Vapr screenshot 2](screen2.png)
+
 Version: **0.4** (`VAPR_VERSION_MAJOR` / `VAPR_VERSION_MINOR` in `CMakeLists.txt`;
 the build number is in `buildrun.txt` and goes up by one on every build, it
 never resets).
@@ -59,7 +63,9 @@ never resets).
   for 2 seconds.
 - **Mouse wheel.** Pages scroll in the usual Windows direction, vertically and
   (with a tilting wheel) sideways.
-- **Audio and video** through GStreamer (shipped with Vapr).
+- **Audio and video** through GStreamer (shipped with Vapr), YouTube included.
+  YouTube is the one site that is told Vapr's real engine (Servo) in the
+  User-Agent: it stops videos when the browser claims to be Chrome.
 - **Remembers window sizes only.** The size of the main window and of the
   private window are kept for next time (nothing about what was
   in them). Until a size is stored, windows open at 85% of the screen.
