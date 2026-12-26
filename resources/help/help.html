@@ -11,10 +11,10 @@
 <i style="color:{{accent}}">everything disappears the moment you close it</i>. Vapr keeps your browsing in memory,
 keeps cookies on a short leash, allows secure connections only and makes your browser look like every other Vapr browser.</p>
 <div class="cards">
-  <div class="card"><h3>Nothing is stored</h3><p>History, cookies, caches and site data live in memory only; just the bookmarks you add are kept. A site's cookies are wiped as soon as no tab shows the site.</p></div>
+  <div class="card"><h3>Nothing is stored</h3><p>History, cookies, caches and site data live in memory only; just the bookmarks and VPN profiles you add are kept. A site's cookies are wiped as soon as no tab shows the site.</p></div>
   <div class="card"><h3>Cookies under control</h3><p>Third-party cookies are always blocked. A site's own cookies last only while a tab shows the site. Cookie banners are declined for you. Analytics trackers only ever get random decoys. You can also block all cookies.</p></div>
   <div class="card"><h3>Secure connections only</h3><p>Plain HTTP never leaves your computer. TLS 1.2 or newer is required, and you can demand TLS 1.3.</p></div>
-  <div class="card"><h3>Private DNS</h3><p>Site names are looked up over DNS over HTTPS (or by Tor), never by your network's resolver.</p></div>
+  <div class="card"><h3>Private DNS</h3><p>Site names are looked up over DNS over HTTPS (or by Tor or your VPN), never by your network's resolver.</p></div>
   <div class="card"><h3>Blocking before connecting</h3><p>Ads, trackers, crypto-miners and malware domains are stopped before a connection is even opened.</p></div>
   <div class="card"><h3>One common fingerprint</h3><p>Every Vapr reports the same generic browser profile, so you blend in instead of standing out.</p></div>
 </div>
@@ -111,9 +111,9 @@ what it does, live, with counters at the top. The log is kept in memory only and
 <h2>How Vapr protects you</h2>
 <div class="defs">
   <dl>
-    <dt>Zero storage</dt><dd>Only settings, the trust list and your bookmarks (encrypted) are kept. Cookies, HTTP cache, local storage and IndexedDB stay in memory. Service workers, crash reports and background services are off. Anything the engine still writes is shredded when Vapr exits and again at the next start.</dd>
+    <dt>Zero storage</dt><dd>Only settings, the trust list, your bookmarks and your VPN profiles (both encrypted) are kept. Cookies, HTTP cache, local storage and IndexedDB stay in memory. Service workers, crash reports and background services are off. Anything the engine still writes is shredded when Vapr exits and again at the next start.</dd>
     <dt>HTTPS only</dt><dd>Page loads over HTTP are upgraded to HTTPS, insecure sub-resources and non-TLS data are dropped. TLS 1.2 or newer by default (TLS 1.3 only when you turn it on).</dd>
-    <dt>Private DNS</dt><dd>DNS over HTTPS to Cloudflare or Quad9, or remote DNS through Tor. Names that resolve to your own computer are refused (DNS rebinding).</dd>
+    <dt>Private DNS</dt><dd>DNS over HTTPS to Cloudflare or Quad9, or remote DNS through Tor. With the VPN, its own DNS server answers inside the tunnel. Names that resolve to your own computer are refused (DNS rebinding).</dd>
     <dt>Request filter</dt><dd>A built-in list stops ads, trackers, crypto-miners and malware domains, inside the browser and again in the interceptor.</dd>
     <dt>Fingerprinting</dt><dd>A uniform profile for every user (User-Agent, language, screen size, hardware, platform), letterboxing, subtle canvas, WebGL and audio read-back noise, and WebRTC, battery, Bluetooth, USB, HID, serial ports and device lists removed. Only YouTube is told the real engine (Servo) in the User-Agent, because it stops videos otherwise.</dd>
     <dt>Isolation</dt><dd>Servo is written in Rust, a memory-safe language, which rules out many of the memory errors attacks rely on.</dd>
@@ -125,9 +125,10 @@ what it does, live, with counters at the top. The log is kept in memory only and
 <p>Open <b>Vapr &gt; Settings</b> (or the tray menu). Every change is applied at once and remembered for the next start.</p>
 <div class="defs">
   <dl>
+    <dt>Language</dt><dd>One of the 24 official languages of the European Union. At the first start it is the language of Windows, or English. Websites do not see it.</dd>
     <dt>Dark mode</dt><dd>Switches Vapr's windows between the light and the dark theme.</dd>
-    <dt>Route</dt><dd>Direct (with DNS over HTTPS), Tor Browser (127.0.0.1:9150), the Tor service (127.0.0.1:9050) or your own SOCKS5 proxy.</dd>
-    <dt>DNS over HTTPS resolver</dt><dd>Cloudflare or Quad9, used by the direct route.</dd>
+    <dt>Route</dt><dd>Direct (with DNS over HTTPS), Tor Browser (127.0.0.1:9150), the Tor service (127.0.0.1:9050), your own SOCKS5 proxy or the built-in VPN.</dd>
+    <dt>DNS over HTTPS resolver</dt><dd>Cloudflare or Quad9, used by the direct route, and to find the server of your VPN.</dd>
     <dt>Strict TLS 1.3 only</dt><dd>Off by default, so sites with TLS 1.2 or newer open. Turn it on to accept TLS 1.3 only; old sites that do not support TLS 1.3 then fail to open.</dd>
     <dt>Block all cookies</dt><dd>Off by default. Turn it on to refuse every cookie, also of sites on the trust list; cookies already in memory are wiped at once. Signing in and shopping carts then stop working, and some sites may not open.</dd>
     <dt>Decoy cookies</dt><dd>Feed analytics trackers random decoys (on) or block them (off). They are also blocked while all cookies are blocked.</dd>
@@ -147,6 +148,24 @@ Only the window size is kept, never what was in it.</p>
 </ol>
 <div class="callout note">If Tor is not running, connections fail with a "SOCKS5 proxy not reachable" error in the log. Vapr never falls back to a direct connection.</div>
 
+<h2>Using a VPN</h2>
+<p>Vapr has a built-in WireGuard VPN. It hides your IP address from the sites you visit, and the sites from your network. You need an account at a VPN provider:</p>
+<ol>
+  <li>In <b>Settings &gt; Route</b> choose <i>VPN (built-in WireGuard)</i> and press <b>VPN profiles...</b>, then <b>Add profile</b>.</li>
+  <li>Choose your provider. Vapr shows where its WireGuard configuration file is found.</li>
+  <li>Download the file with another browser (Vapr cannot download files) and press <b>Import file...</b>, or paste its text.</li>
+  <li>Press <b>Save</b>. The main window shows <i>VPN: connected</i> next to <b>Route</b>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Work with the WireGuard configuration file from your account page. Several profiles, for example one per country, can be kept.</dd>
+    <dt>ExpressVPN</dt><dd>Has no WireGuard files for other programs. Connect the ExpressVPN app instead and leave the route on Direct.</dd>
+    <dt>Other</dt><dd>Any WireGuard server works, also your own or the one of your company.</dd>
+  </dl>
+</div>
+<div class="callout note">Only Vapr uses this VPN, other programs do not. If the VPN server does not answer, nothing connects: Vapr never falls back to a direct connection.</div>
+<div class="callout tip">The configuration file holds your private key. Delete it after the import: Vapr keeps its own copy, encrypted for your Windows account.</div>
+
 <h2>Testing for leaks</h2>
 <p>You can check what a website can still learn about you with independent test sites. Open them in a tab:</p>
 <div class="defs">
@@ -161,8 +180,8 @@ Only the window size is kept, never what was in it.</p>
 <h2>What Vapr cannot do</h2>
 <p>No browser makes you invisible. Keep these limits in mind:</p>
 <div class="trust" level="high">Cookies, history, caches and site data: kept in memory only, never on disk.</div>
-<div class="trust" level="high">Your network and ISP cannot see the names of the sites you visit (DNS over HTTPS or Tor).</div>
-<div class="trust" level="medium">Without Tor, sites still see your IP address, and your ISP sees which IP addresses you connect to.</div>
+<div class="trust" level="high">Your network and ISP cannot see the names of the sites you visit (DNS over HTTPS, Tor or VPN).</div>
+<div class="trust" level="medium">Without Tor or a VPN, sites still see your IP address, and your ISP sees which IP addresses you connect to.</div>
 <div class="trust" level="medium">Logging in to a site identifies you to that site, in every tab that shows it.</div>
 <div class="trust" level="medium">Your time zone and installed fonts are not hidden, and scripts in web workers see the real hardware values.</div>
 <div class="trust" level="low">The engine frees memory without overwriting it, and malware on your computer, screen recorders and the Windows page file are outside of Vapr's control.</div>
@@ -170,14 +189,14 @@ Only the window size is kept, never what was in it.</p>
 <h2>Keyboard and mouse</h2>
 <div class="defs">
   <dl>
-    <dt>Ctrl+T or Ctrl+N / Ctrl+W</dt><dd>New tab / close tab.</dd>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>New tab / close tab.</dd>
     <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Next / previous tab.</dd>
-    <dt>Ctrl+L or Alt+D</dt><dd>Go to the address bar.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Go to the address bar.</dd>
     <dt>Ctrl+D</dt><dd>Bookmark this page, or edit its bookmark.</dd>
     <dt>Ctrl+Shift+B</dt><dd>Show or hide the bookmarks toolbar.</dd>
     <dt>Ctrl+Shift+O</dt><dd>Organize bookmarks.</dd>
-    <dt>F5 or Ctrl+R</dt><dd>Reload. <b>Esc</b> stops loading.</dd>
-    <dt>Alt+Left / Alt+Right</dt><dd>Back / forward.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Reload. <b>Esc</b> stops loading.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Back / forward.</dd>
     <dt>Ctrl+F</dt><dd>Find in page.</dd>
     <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Zoom in / out / actual size (also on the number pad). The zoom percentage is shown for two seconds.</dd>
     <dt>Ctrl+Mouse wheel</dt><dd>Zoom in and out; the percentage is shown as well.</dd>
@@ -193,6 +212,7 @@ Only the window size is kept, never what was in it.</p>
     <dt>"The network interceptor is not running"</dt><dd>Vapr could not open its local proxy. Restart Vapr; without the interceptor no window opens, so nothing can bypass it.</dd>
     <dt>A site does not load</dt><dd>Look at the interceptor log. A <i>blocked</i> entry shows the filter rule; an <i>error</i> entry shows why the connection failed.</dd>
     <dt>A site fails with a connection error</dt><dd>If <b>Strict TLS 1.3 only</b> is on, the site may not support TLS 1.3: turn it off in Settings and reload.</dd>
+    <dt>The VPN does not connect</dt><dd>The main window shows the reason. Try another server of your provider, or download a new configuration file: the old one may have expired. Until the VPN works, nothing connects.</dd>
     <dt>A site keeps reloading</dt><dd>It may need cookies. If <b>Block all cookies</b> is on, turn it off in Settings and reload.</dd>
     <dt>I cannot stay logged in</dt><dd>Check that <b>Block all cookies</b> is off in Settings. Keep a tab of the site open, or add the site to the cookie trust list: its cookies then stay until the private window closes.</dd>
     <dt>A video or game does not work</dt><dd>YouTube videos play up to 1080p. Players that offer only WebM, VP9 or AV1 streams do not work. DRM (protected video), WebRTC and device access are not available on purpose because they can identify you.</dd>

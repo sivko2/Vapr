@@ -26,7 +26,7 @@ class Settings : public QObject
     Q_PROPERTY(QSize browserWindowSize READ browserWindowSize NOTIFY browserWindowChanged)
     Q_PROPERTY(bool browserWindowMaximized READ browserWindowMaximized NOTIFY browserWindowChanged)
     Q_PROPERTY(QStringList dohProviderNames READ dohProviderNames CONSTANT)
-    Q_PROPERTY(QStringList routeNames READ routeNames CONSTANT)
+    Q_PROPERTY(QStringList routeNames READ routeNames NOTIFY routeNamesChanged)
     Q_PROPERTY(QString routeDescription READ routeDescription NOTIFY routeDescriptionChanged)
 
 public:
@@ -36,7 +36,8 @@ public:
         RouteDirect = 0,       // Direct connections, DNS over HTTPS
         RouteTorBrowser = 1,   // Tor Browser SOCKS5 port 127.0.0.1:9150
         RouteTorService = 2,   // Tor service SOCKS5 port 127.0.0.1:9050
-        RouteCustomSocks = 3   // User defined SOCKS5 proxy
+        RouteCustomSocks = 3,  // User defined SOCKS5 proxy
+        RouteVpn = 4           // Built-in WireGuard VPN (VpnManager)
     };
     Q_ENUM(Route)
 
@@ -218,14 +219,24 @@ public:
     QString routeDescription() const;
 
     /*
+     * Announces the texts again after the language changed.
+     */
+    void retranslate();
+
+    /*
      * Returns: RFC 8484 endpoint of the selected DNS-over-HTTPS provider.
      */
     QUrl dohUrl() const;
 
     /*
-     * Returns: True when traffic goes through an upstream SOCKS5 proxy.
+     * Returns: True when traffic goes through an upstream SOCKS5 proxy (also the one of the built-in VPN).
      */
     bool useSocks() const;
+
+    /*
+     * Returns: True when traffic goes through the built-in VPN.
+     */
+    bool useVpn() const;
 
     /*
      * Returns: Host of the upstream SOCKS5 proxy for the active route.
@@ -257,7 +268,7 @@ public:
     void writeList(const QString &key, const QStringList &list);
 
     /*
-     * Reads a value (used by the bookmarks).
+     * Reads a value (used by the bookmarks and VPN profiles).
      *
      * Parameters:
      * - key: Registry value name.
@@ -268,7 +279,7 @@ public:
     QVariant readValue(const QString &key, const QVariant &fallback) const;
 
     /*
-     * Writes a value (used by the bookmarks).
+     * Writes a value (used by the bookmarks and VPN profiles).
      *
      * Parameters:
      * - key: Registry value name.
@@ -277,7 +288,7 @@ public:
     void writeValue(const QString &key, const QVariant &value);
 
     /*
-     * Removes a value (used by the bookmarks).
+     * Removes a value (used by the bookmarks and VPN profiles).
      *
      * Parameters:
      * - key: Registry value name.
@@ -309,6 +320,8 @@ signals:
     void browserWindowChanged();
     // Emitted when anything that affects the network path changes
     void networkChanged();
+    // Emitted when the language of the route names changes
+    void routeNamesChanged();
     // Emitted when the route description changes
     void routeDescriptionChanged();
 

@@ -60,7 +60,8 @@ QString AppInfo::company() const
  */
 QString AppInfo::copyright() const
 {
-    return QStringLiteral("Copyright © %1 %2. All rights reserved.").arg(QDate::currentDate().year()).arg(company());
+    // The company name ends with a full stop
+    return tr("Copyright © %1 %2 All rights reserved.").arg(QDate::currentDate().year()).arg(company());
 }
 
 /*
@@ -76,7 +77,15 @@ QString AppInfo::qtVersion() const
  */
 QString AppInfo::tagline() const
 {
-    return QStringLiteral("Everything disappears the moment you close it.");
+    return tr("Everything disappears the moment you close it.");
+}
+
+/*
+ * Announces the texts again after the language changed.
+ */
+void AppInfo::retranslate()
+{
+    emit textsChanged();
 }
 
 /*

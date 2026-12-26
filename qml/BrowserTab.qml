@@ -89,8 +89,12 @@ Item {
         width: Math.min(tab.width - 40, 460)
         title: qsTr("%1 says").arg(tab.view.url.toString().split("/")[2] || qsTr("The page"))
         standardButtons: kind === 0 ? Dialog.Ok : (Dialog.Ok | Dialog.Cancel)
-
-        onAboutToShow: answered = false
+        onAboutToShow: {
+            answered = false
+            standardButton(Dialog.Ok).text = qsTr("OK")
+            if (standardButton(Dialog.Cancel))
+                standardButton(Dialog.Cancel).text = qsTr("Cancel")
+        }
 
         ColumnLayout {
             width: parent.width

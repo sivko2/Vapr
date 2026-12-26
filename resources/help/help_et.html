@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<title>Vapri abi</title>
+</head>
+<body>
+
+<h2>Tere tulemast Vaprisse</h2>
+<p>Vapr on <b>privaatne jälgi jätmata brauser</b>. Nimi ütleb, mida see teeb: <i style="color:{{accent}}">kõik kaob hetkel, mil selle sulgete</i>. Vapr hoiab sirvimise mälus, piirab küpsiseid rangelt, lubab ainult turvalisi ühendusi ja teeb teie brauseri samasuguseks nagu iga teine Vapr.</p>
+<div class="cards">
+  <div class="card"><h3>Midagi ei salvestata</h3><p>Ajalugu, küpsised, vahemälud ja saitide andmed on ainult mälus; alles jäävad vaid teie lisatud järjehoidjad ja VPN-profiilid. Saidi küpsised kustutatakse kohe, kui ükski kaart seda ei näita.</p></div>
+  <div class="card"><h3>Küpsised kontrolli all</h3><p>Kolmandate osapoolte küpsised on alati blokeeritud. Saidi enda küpsised kestavad ainult seni, kuni kaart seda näitab. Küpsiseteated lükatakse teie eest tagasi. Analüütikajälgijad saavad ainult juhuslikke peibutisi. Võite blokeerida ka kõik küpsised.</p></div>
+  <div class="card"><h3>Ainult turvalised ühendused</h3><p>Krüptimata HTTP ei lahku kunagi teie arvutist. Nõutav on TLS 1.2 või uuem ja võite nõuda TLS 1.3.</p></div>
+  <div class="card"><h3>Privaatne DNS</h3><p>Saitide nimed otsitakse DNS-iga üle HTTPS-i (või Tori või teie VPN-i kaudu), mitte kunagi teie võrgu nimeserverist.</p></div>
+  <div class="card"><h3>Blokeerimine enne ühendust</h3><p>Reklaamid, jälgijad, krüptokaevurid ja pahavaradomeenid peatatakse enne, kui ühendus üldse avatakse.</p></div>
+  <div class="card"><h3>Üks ühine sõrmejälg</h3><p>Iga Vapr teatab sama üldise brauseriprofiili, nii et sulandute teiste hulka, selle asemel et silma paista.</p></div>
+</div>
+
+<h2>Alustamine</h2>
+<p>Käivitudes näitab Vapr kaks sekundit avapilti ja jääb siis ootele <b>teavitusalal</b> (ikoonid kella kõrval); privaataken avaneb kohe. Sellest annab märku lühike teavitus, mis kaob kahe sekundi pärast. Peaakna avamiseks klõpsake Vapri ikooni, menüü jaoks paremklõpsake seda.</p>
+<ol>
+  <li>Sisestage privaatakna aadressiribale aadress või otsingusõnad ja vajutage <b>Enter</b>.</li>
+  <li>Uusi kaarte avate nupuga <b>+</b> (või <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). Kursor on juba aadressiribal, võite kohe kirjutada.</li>
+  <li>Keerake <b>hiireratast</b> alla, et lehel allapoole liikuda, ja üles, et tagasi minna. Kallutatav ratas kerib ka külgsuunas.</li>
+  <li>Kui olete lõpetanud, sulgege kaart või aken. Saidi küpsised ja andmed kustutatakse kohe, kui ükski kaart seda enam ei näita.</li>
+</ol>
+<p>Peaaknas avab <b>Uus kaart</b> (või <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) privaataknas veel ühe kaardi ning ülal olev väli avab aadressi või otsingu uuel kaardil.</p>
+<div class="callout tip">Peaakna sulgemine Vaprit ei peata; see töötab teavitusalal edasi. Väljumiseks valige <b>Vapr &gt; Välju</b>.</div>
+
+<h2>Privaataken ja selle kaardid</h2>
+<p>Vapril on <b>üks privaataken</b>; kõik, mille avate, saab selles oma kaardi. Lehti joonistab Servo mootor (avatud lähtekoodiga mootor, kirjutatud Rustis), mis hoiab kõike mälus.</p>
+<div class="defs">
+  <dl>
+    <dt>Kaardid</dt><dd>Sait võib oma küpsiseid mälus hoida ainult seni, kuni mõni teie kaart seda näitab; kui sulgete saidi viimase kaardi või lähete mujale, kustutatakse selle küpsised ja salvestusruum. Kolmandate osapoolte küpsised on alati blokeeritud. Usaldusloendi saidid hoiavad oma küpsiseid privaatakna sulgemiseni.</dd>
+    <dt>Hüpikaknad</dt><dd>Teise lehe avatud leht (uue sihiga link, sisselogimisaken) avaneb uuel kaardil. Kõik kaardid kasutavad samu mälus olevaid küpsiseid, nii et sisselogimised töötavad edasi.</dd>
+    <dt>Tabalukk</dt><dd>Klõpsake aadressi kõrval olevat tabalukku, et näha, kuidas ühendus on krüptitud ja milline sert saidil on: kellele ja kelle poolt see on välja antud, kui kaua kehtib ja milline on selle sõrmejälg. Loetletud on ka seda tagavad serdid.</dd>
+    <dt>Lehe raam</dt><dd>Lehe ala kasvab 200 x 100 piksli kaupa ja selle ümber on hall äär, et akna suurus teid ei reedaks.</dd>
+    <dt>Avatud kaardid</dt><dd>Peaaken loetleb avatud kaardid. Klõpsake kaarti selle näitamiseks või vajutage <b>Sulge</b> selle sulgemiseks.</dd>
+    <dt>Põletamine</dt><dd>Sulgeb korraga privaatakna ja kõik selle kaardid: leeginupp aknas, <b>Põleta kõik</b> peaaknas või <b>Põleta kõik kaardid</b> menüüs <b>Vapr</b>.</dd>
+    <dt>Allalaadimised</dt><dd>Vapr ei oska veel faile alla laadida. Lehtedel pole veel ka kontekstimenüüd ega failivalijat.</dd>
+  </dl>
+</div>
+<div class="callout note">Lehed ei küsi teilt kunagi kaamerat, mikrofoni, asukohta ega teavitusi: Vapr lükkab kõik sellised päringud tagasi.</div>
+
+<h2>Järjehoidjad</h2>
+<p>Praeguse lehe lisamiseks järjehoidjatesse vajutage aadressiriba kõrval olevat <b>tärni</b> (või <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>). Valige nimi ja kaust või looge kohe uus kaust. Täidetud tärn tähendab, et leht on juba järjehoidjates; vajutage seda järjehoidja muutmiseks või eemaldamiseks.</p>
+<div class="defs">
+  <dl>
+    <dt>Järjehoidjariba</dt><dd>Näitab järjehoidjaid ja kaustu aadressiriba all. Klõpsake järjehoidjat selle avamiseks, keskmise nupuga avaneb see uuel kaardil, ja kausta, et näha selle sisu. Kui riba on liiga pikk, keerake selle kohal hiireratast.</dd>
+    <dt>Paremklõps</dt><dd>Avab järjehoidja uuel kaardil, muudab seda, nimetab ümber või eemaldab.</dd>
+    <dt>Korrasta järjehoidjaid</dt><dd>Privaatakna menüüs või peaaknas <b>Vapr &gt; Järjehoidjad</b>: lisage järjehoidjaid ja kaustu, liigutage neid üles ja alla, muutke neid (ka teise kausta viimiseks) ja eemaldage. Topeltklõps avab järjehoidja.</dd>
+    <dt>Riba peitmine või näitamine</dt><dd>Ctrl+Shift+B või privaatakna menüü.</dd>
+  </dl>
+</div>
+<div class="callout note">Järjehoidjad on ainsad sirvimisandmed, mida Vapr säilitab. Need salvestatakse krüptituna, nii et teised Windowsi kontod ei saa neid lugeda, kuid igaüks, kes kasutab teie Windowsi kontot, näeb neid. Vapri desinstallimine eemaldab need.</div>
+
+<h2>Küpsised: blokeerimine, usaldusloend ja peibutised</h2>
+<p><b>Kolmandate osapoolte küpsiseid ei lubata kunagi</b>, nii et manustatud jälgija ei saa teid nende abil saidilt saidile jälgida. Saidi enda küpsiseid hoitakse <b>ainult mälus, kuni mõni teie kaart saiti näitab</b>, nii et sisselogimised ja ostukorvid töötavad. Kui sulgete saidi viimase kaardi või lähete mujale, kustutatakse selle küpsised ja salvestusruum.</p>
+<p>Kui sait peab teid veidi kauem mäletama, lisage see peaaknas loendisse <b>Küpsiste usaldusloend</b> (näiteks <span style="color:{{accent}}">example.com</span>; alamdomeenid on kaasatud). Usaldatud sait hoiab oma küpsiseid ka pärast lahkumist, kuid siiski piirangutega:</p>
+<ul>
+  <li>need on ainult mälus ja kaovad privaatakna sulgemisel,</li>
+  <li>neid ei kirjutata kunagi kettale,</li>
+  <li>kolmandate osapoolte küpsised on alati blokeeritud, ka usaldatud saitidel.</li>
+</ul>
+<p>Analüütikajälgijad (näiteks Google Analytics või Meta piksel) saavad <b>peibutusküpsiseid</b>: iga päringuga uued juhuslikud tunnused. Nende skriptid töötavad edasi, kuid kogutud andmed on kasutud. Nende jälgijate täielikuks blokeerimiseks lülitage see seadetes välja.</p>
+<h3>Kõigi küpsiste blokeerimine</h3>
+<p>Lülitage seadetes sisse <b>Blokeeri kõik küpsised</b>, et keelduda kõigist küpsistest, ka usaldusloendi saitide omadest. Mälus olevad küpsised kustutatakse kohe ning analüütikajälgijad blokeeritakse, selle asemel et peibutisi anda.</p>
+<div class="callout note">Küpsisteta ei saa te sisse logida ega ostukorvi kasutada, küpsiseteated võivad igal lehel tagasi tulla ning mõned saidid võivad pidevalt uuesti laadida või mitte avaneda. Selliste saitide jaoks lülitage seade jälle välja.</div>
+<h3>Küpsiseteated</h3>
+<p>Vapr vastab küpsiseteadetele teie eest <b>vähima nõusolekuga</b>: tavalistes teadetes klõpsab see <i>Keeldu kõigist</i> või <i>Ainult vajalikud</i>. Vastus salvestatakse nagu saidi teised küpsised, nii et teade ei tule igal lehel tagasi. See on <b>piiratud</b>:</p>
+<ul>
+  <li>see on ainult mälus, kuni kaart saiti näitab,</li>
+  <li>see kustutatakse koos saidi teiste küpsistega, kui sulgete saidi viimase kaardi.</li>
+</ul>
+<div class="callout tip">Kui teate esimesel ekraanil pole keeldumisnuppu, vastake üks kord ise. Vapr mäletab vastust, kuni kaart saiti näitab.</div>
+<div class="callout ok">Usaldusloendi muudatused kehtivad kohe, ka juba avatud kaartidel. Lisage sait enne, kui sealt lahkute, muidu on selle küpsised juba kadunud.</div>
+
+<h2>Võrgu vahendaja</h2>
+<p>Kogu brauseri liiklus läbib teie enda arvutis Vapri võrgu vahendaja. Peaaken näitab reaalajas, mida see teeb, ülal on loendurid. Logi on ainult mälus ja kustutatakse Vaprist väljumisel.</p>
+<div class="defs">
+  <dl>
+    <dt>lubatud</dt><dd>Avati turvaline ühendus. Näidatakse marsruuti (aadress või SOCKS5).</dd>
+    <dt>blokeeritud</dt><dd>Filter peatas päringu enne ühenduse avamist (reklaamid, jälgijad, kaevurid, pahavara või kohalikud aadressid) või lükati tagasi loataotlus.</dd>
+    <dt>turvamata</dt><dd>Krüptimata (HTTP) päring viidi üle HTTPS-ile või hüljati või ei täitnud server TLS-i nõuet.</dd>
+    <dt>küpsised eemaldatud</dt><dd>Saidi küpsised ja salvestusruum kustutati, sest ükski kaart seda enam ei näita, või küpsised blokeeriti (kolmandate osapoolte või kõik, kui seadetes nii valisite).</dd>
+    <dt>peibutis</dt><dd>Jälgija sai päris küpsiste asemel peibutusküpsised.</dd>
+    <dt>seanss</dt><dd>Privaataken avati või suleti või muutus võrgu marsruut.</dd>
+    <dt>viga</dt><dd>Ühendus ebaõnnestus, näiteks kuna nime ei õnnestunud lahendada.</dd>
+  </dl>
+</div>
+<p>Logi kohal oleva ripploendiga saate näidata ainult üht liiki sündmusi ja nupuga <b>Tühjenda</b> logi tühjendada.</p>
+
+<h2>Kuidas Vapr teid kaitseb</h2>
+<div class="defs">
+  <dl>
+    <dt>Salvestamist pole</dt><dd>Säilitatakse ainult seaded, usaldusloend, järjehoidjad ja VPN-profiilid (kaks viimast krüptituna). Küpsised, HTTP vahemälu, kohalik salvestusruum ja IndexedDB jäävad mällu. Service worker'id, krahhiaruanded ja taustateenused on välja lülitatud. Mida mootor siiski kirjutab, hävitatakse Vaprist väljumisel ja uuesti järgmisel käivitamisel.</dd>
+    <dt>Ainult HTTPS</dt><dd>HTTP-lehed viiakse üle HTTPS-ile; ebaturvalised alamressursid ja TLS-ita andmed hüljatakse. Vaikimisi TLS 1.2 või uuem (ainult TLS 1.3, kui selle sisse lülitate).</dd>
+    <dt>Privaatne DNS</dt><dd>DNS üle HTTPS-i Cloudflare'i või Quad9 kaudu või kaug-DNS Tori kaudu. VPN-i korral vastab selle enda DNS-server tunneli sees. Teie enda arvutile viitavatest nimedest keeldutakse (DNS rebinding).</dd>
+    <dt>Päringufilter</dt><dd>Sisseehitatud loend peatab reklaamid, jälgijad, krüptokaevurid ja pahavaradomeenid brauseris ja veel kord vahendajas.</dd>
+    <dt>Brauseri sõrmejälg</dt><dd>Ühtne profiil kõigile (User-Agent, keel, ekraani suurus, riistvara, platvorm), lehe raam, kerge müra canvase, WebGL-i ja heli lugemisel; WebRTC, aku, Bluetooth, USB, HID, jadapordid ja seadmeloendid on eemaldatud. Ainult YouTube saab User-Agentist teada tegeliku mootori (Servo), sest muidu peatab see videod.</dd>
+    <dt>Isoleerimine</dt><dd>Servo on kirjutatud Rustis, mäluohutus keeles, mis välistab paljud mäluvead, millele rünnakud toetuvad.</dd>
+    <dt>Lukustatud võrk</dt><dd>Brauser on seotud vahendajaga: muud teed võrku sel pole ning see ei suhtle kunagi uuendus-, telemeetria- ega ohutu sirvimise serveritega.</dd>
+  </dl>
+</div>
+
+<h2>Seaded</h2>
+<p>Avage <b>Vapr &gt; Seaded</b> (või teavitusala menüü). Iga muudatus kehtib kohe ja jääb järgmiseks käivituseks meelde.</p>
+<div class="defs">
+  <dl>
+    <dt>Keel</dt><dd>Üks Euroopa Liidu 24 ametlikust keelest. Esimesel käivitamisel on see Windowsi keel või inglise keel. Veebisaidid seda ei näe.</dd>
+    <dt>Tume režiim</dt><dd>Lülitab Vapri aknad heleda ja tumeda kujunduse vahel.</dd>
+    <dt>Marsruut</dt><dd>Otse (DNS üle HTTPS-i), Tor Browser (127.0.0.1:9150), Tori teenus (127.0.0.1:9050), oma SOCKS5-puhverserver või sisseehitatud VPN.</dd>
+    <dt>DNS üle HTTPS-i lahendaja</dt><dd>Cloudflare või Quad9; seda kasutab otsemarsruut ja teie VPN-i serveri leidmine.</dd>
+    <dt>Rangelt ainult TLS 1.3</dt><dd>Vaikimisi väljas, et TLS 1.2 või uuemaga saidid avaneksid. Lülitage sisse, et lubada ainult TLS 1.3; vanad saidid ilma TLS 1.3-ta siis ei avane.</dd>
+    <dt>Blokeeri kõik küpsised</dt><dd>Vaikimisi väljas. Lülitage sisse, et keelduda kõigist küpsistest, ka usaldusloendi saitide omadest; mälus olevad küpsised kustutatakse kohe. Sisselogimine ja ostukorvid siis ei tööta ning mõned saidid ei pruugi avaneda.</dd>
+    <dt>Peibutusküpsised</dt><dd>Anda analüütikajälgijatele juhuslikke peibutisi (sees) või blokeerida need (väljas). Need on blokeeritud ka siis, kui kõik küpsised on blokeeritud.</dd>
+  </dl>
+</div>
+<p>Vapr jätab meelde ka peaakna ja privaatakna suuruse ning kasutab seda järgmisel korral. Seni avanevad need 85% suurusena ekraanist. Säilitatakse ainult suurus, mitte kunagi sisu.</p>
+<p>Peaaknaid on ainult üks: uuesti käivitamine toob esile juba töötava Vapri.</p>
+
+<h2>Tori kasutamine</h2>
+<p>Et peita oma IP-aadress külastatavate saitide eest, suunake Vapr läbi Tori:</p>
+<ol>
+  <li>Käivitage <b>Tor Browser</b> (hoidke see avatuna) või <b>Tori teenus</b>.</li>
+  <li>Valige <b>Seaded &gt; Marsruut</b> all <i>Tor Browser</i> või <i>Tori teenus</i>.</li>
+  <li>Uued ühendused käivad nüüd läbi Tori; ka saitide nimed lahendab Tor.</li>
+</ol>
+<div class="callout note">Kui Tor ei tööta, ühendused ebaõnnestuvad ja logi teatab, et SOCKS5-puhverserver pole kättesaadav. Vapr ei lähe kunagi üle otseühendusele.</div>
+
+<h2>VPN-i kasutamine</h2>
+<p>Vapril on sisseehitatud WireGuard VPN. See peidab teie IP-aadressi külastatavate saitide eest ja saidid teie võrgu eest. Vajate kontot VPN-i pakkuja juures:</p>
+<ol>
+  <li>Valige <b>Seaded &gt; Marsruut</b> all <i>VPN (sisseehitatud WireGuard)</i> ja vajutage <b>VPN-profiilid...</b>, seejärel <b>Lisa profiil</b>.</li>
+  <li>Valige pakkuja. Vapr näitab, kust leida selle WireGuardi seadistusfaili.</li>
+  <li>Laadige fail alla teise brauseriga (Vapr ei oska faile alla laadida) ja vajutage <b>Impordi fail...</b> või kleepige selle tekst.</li>
+  <li>Vajutage <b>Salvesta</b>. Peaaken näitab <b>Marsruut</b> kõrval <i>VPN: ühendatud</i>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Töötavad teie kontolehelt saadava WireGuardi seadistusfailiga. Profiile võib olla mitu, näiteks üks iga riigi kohta.</dd>
+    <dt>ExpressVPN</dt><dd>Ei paku WireGuardi faile teistele programmidele. Looge selle asemel ühendus ExpressVPN-i rakenduses ja jätke marsruudiks Otse.</dd>
+    <dt>Muu</dt><dd>Sobib iga WireGuardi server, ka teie enda või ettevõtte oma.</dd>
+  </dl>
+</div>
+<div class="callout note">Seda VPN-i kasutab ainult Vapr, teised programmid mitte. Kui VPN-i server ei vasta, ei looda ühtegi ühendust: Vapr ei lähe kunagi üle otseühendusele.</div>
+<div class="callout tip">Seadistusfail sisaldab teie privaatvõtit. Kustutage see pärast importimist: Vapril on oma koopia, mis on krüptitud teie Windowsi konto jaoks.</div>
+
+<h2>Lekete kontrollimine</h2>
+<p>Sõltumatutel testsaitidel saate kontrollida, mida sait teie kohta veel teada saab. Avage need kaardil:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: testib jälgijate blokeerimist ja sõrmejälje ainulaadsust.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: üksikasjalikud testid: WebRTC, canvas, WebGL, TLS ja fondid.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: võrdleb teie sõrmejälge paljude teiste brauseritega.</dd>
+  </dl>
+</div>
+<div class="callout tip">Eesmärk pole „ainulaadne” tulemus, mis iga külastusega muutub, vaid tulemus, mis on kõigil Vapri kasutajatel ühesugune.</div>
+
+<h2>Mida Vapr ei suuda</h2>
+<p>Ükski brauser ei tee teid nähtamatuks. Pidage meeles neid piire:</p>
+<div class="trust" level="high">Küpsised, ajalugu, vahemälud ja saitide andmed: ainult mälus, mitte kunagi kettal.</div>
+<div class="trust" level="high">Teie võrk ja internetipakkuja ei näe külastatavate saitide nimesid (DNS üle HTTPS-i, Tor või VPN).</div>
+<div class="trust" level="medium">Ilma Tori või VPN-ita näevad saidid ikka teie IP-aadressi ning internetipakkuja näeb, milliste IP-aadressidega ühendute.</div>
+<div class="trust" level="medium">Saidile sisse logides tunneb see sait teid ära igal kaardil, mis seda näitab.</div>
+<div class="trust" level="medium">Ajavööndit ja paigaldatud fonte ei peideta ning web worker'ites töötavad skriptid näevad tegelikke riistvaraandmeid.</div>
+<div class="trust" level="low">Mootor vabastab mälu seda üle kirjutamata; arvutis olev pahavara, ekraanisalvestid ja Windowsi saalefail jäävad Vapri mõju alt välja.</div>
+
+<h2>Klaviatuur ja hiir</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Uus kaart / sulge kaart.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Järgmine / eelmine kaart.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Liigu aadressiribale.</dd>
+    <dt>Ctrl+D</dt><dd>Lisa leht järjehoidjatesse või muuda selle järjehoidjat.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Näita või peida järjehoidjariba.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Korrasta järjehoidjaid.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Laadi uuesti. <b>Esc</b> peatab laadimise.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Tagasi / edasi.</dd>
+    <dt>Ctrl+F</dt><dd>Otsi lehelt.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Suurenda / vähenda / tegelik suurus (ka numbriklahvistikul). Protsenti näidatakse kaks sekundit.</dd>
+    <dt>Ctrl+hiireratas</dt><dd>Suurenda ja vähenda; ka siin näidatakse protsenti.</dd>
+    <dt>Hiireratas</dt><dd>Kerib lehte üles ja alla; külgsuunas kerimiseks kallutage ratast.</dd>
+    <dt>Ctrl+,</dt><dd>Seaded (peaaknas).</dd>
+    <dt>F1</dt><dd>See abi.</dd>
+  </dl>
+</div>
+
+<h2>Tõrkeotsing</h2>
+<div class="defs">
+  <dl>
+    <dt>„Võrgu vahendaja ei tööta”</dt><dd>Vapr ei saanud avada oma kohalikku puhverserverit. Käivitage Vapr uuesti; vahendajata ei avane ükski aken, nii et miski ei saa sellest mööda minna.</dd>
+    <dt>Sait ei laadi</dt><dd>Vaadake vahendaja logi. Kirje <i>blokeeritud</i> näitab filtrireeglit, kirje <i>viga</i> näitab, miks ühendus ebaõnnestus.</dd>
+    <dt>Sait annab ühenduse vea</dt><dd>Kui <b>Rangelt ainult TLS 1.3</b> on sees, ei pruugi sait TLS 1.3 toetada: lülitage see seadetes välja ja laadige leht uuesti.</dd>
+    <dt>VPN ei loo ühendust</dt><dd>Peaaken näitab põhjust. Proovige teenusepakkuja teist serverit või laadige alla uus seadistusfail: vana võib olla aegunud. Kuni VPN ei tööta, ei looda ühtegi ühendust.</dd>
+    <dt>Sait laadib pidevalt uuesti</dt><dd>See võib vajada küpsiseid. Kui <b>Blokeeri kõik küpsised</b> on sees, lülitage see seadetes välja ja laadige leht uuesti.</dd>
+    <dt>Ma ei püsi sisse logituna</dt><dd>Kontrollige, et <b>Blokeeri kõik küpsised</b> oleks seadetes väljas. Hoidke saidi kaart avatuna või lisage sait usaldusloendisse: selle küpsised jäävad siis alles privaatakna sulgemiseni.</dd>
+    <dt>Video või mäng ei tööta</dt><dd>YouTube'i videod mängivad kuni 1080p. Pleierid, mis pakuvad ainult WebM-i, VP9 või AV1, ei tööta. DRM (kaitstud video), WebRTC ja juurdepääs seadmetele puuduvad teadlikult, sest need võivad teid tuvastada.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

@@ -42,6 +42,7 @@ Popup {
             text: detail.name
             opacity: 0.6
             font.pixelSize: 12
+            wrapMode: Text.Wrap
             Layout.preferredWidth: 120
             Layout.alignment: Qt.AlignTop
         }

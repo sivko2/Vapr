@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<title>Vapr žinynas</title>
+</head>
+<body>
+
+<h2>Sveiki atvykę į Vapr</h2>
+<p>Vapr yra <b>privati naršyklė be pėdsakų</b>. Pavadinimas sako, ką ji daro: <i style="color:{{accent}}">viskas dingsta tą akimirką, kai ją užveriate</i>. Vapr naršymą laiko atmintyje, griežtai riboja slapukus, leidžia tik saugius ryšius ir padaro jūsų naršyklę tokią pat kaip bet kuri kita Vapr.</p>
+<div class="cards">
+  <div class="card"><h3>Niekas neįrašoma</h3><p>Istorija, slapukai, podėliai ir svetainių duomenys yra tik atmintyje; išlieka tik jūsų pridėtos žymės ir VPN profiliai. Svetainės slapukai ištrinami, kai tik jos nerodo jokia kortelė.</p></div>
+  <div class="card"><h3>Slapukai kontroliuojami</h3><p>Trečiųjų šalių slapukai visada blokuojami. Svetainės savi slapukai lieka tik tol, kol ją rodo kortelė. Slapukų pranešimai atmetami už jus. Analizės sekikliai gauna tik atsitiktinius masalus. Galite blokuoti ir visus slapukus.</p></div>
+  <div class="card"><h3>Tik saugūs ryšiai</h3><p>Nešifruotas HTTP niekada nepalieka jūsų kompiuterio. Būtinas TLS 1.2 arba naujesnis, galite reikalauti TLS 1.3.</p></div>
+  <div class="card"><h3>Privatus DNS</h3><p>Svetainių vardai ieškomi naudojant DNS per HTTPS (arba Tor ar jūsų VPN), niekada per jūsų tinklo vardų serverį.</p></div>
+  <div class="card"><h3>Blokavimas prieš prisijungiant</h3><p>Reklamos, sekikliai, kriptovaliutų kasėjai ir kenkėjiški domenai sustabdomi dar prieš atveriant ryšį.</p></div>
+  <div class="card"><h3>Vienas bendras atspaudas</h3><p>Kiekviena Vapr praneša tą patį bendrą naršyklės profilį, todėl susiliejate su kitais, o ne išsiskiriate.</p></div>
+</div>
+
+<h2>Pirmieji žingsniai</h2>
+<p>Paleista Vapr dvi sekundes rodo įžangą, o tada laukia <b>pranešimų srityje</b> (piktogramos prie laikrodžio); privatus langas atsiveria iš karto. Apie tai informuoja trumpas pranešimas, kuris po dviejų sekundžių dingsta. Spustelėkite Vapr piktogramą, kad atvertumėte pagrindinį langą, arba dešiniuoju mygtuku, kad atvertumėte meniu.</p>
+<ol>
+  <li>Privataus lango adreso juostoje įveskite adresą arba ieškomus žodžius ir paspauskite <b>Enter</b>.</li>
+  <li>Daugiau kortelių atversite mygtuku <b>+</b> (arba <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). Žymeklis jau adreso juostoje, galite iškart rašyti.</li>
+  <li>Sukite <b>pelės ratuką</b> žemyn, kad slinktumėte puslapiu žemyn, ir aukštyn, kad grįžtumėte. Pakreipiamas ratukas slenka ir į šonus.</li>
+  <li>Baigę užverkite kortelę arba langą. Svetainės slapukai ir duomenys ištrinami, kai tik jos neberodo jokia kortelė.</li>
+</ol>
+<p>Pagrindiniame lange <b>Nauja kortelė</b> (arba <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) atveria dar vieną kortelę privačiame lange, o laukas viršuje atveria adresą arba paiešką naujoje kortelėje.</p>
+<div class="callout tip">Užvėrus pagrindinį langą Vapr nesustoja; ji toliau veikia pranešimų srityje. Norėdami išeiti, naudokite <b>Vapr &gt; Išeiti</b>.</div>
+
+<h2>Privatus langas ir jo kortelės</h2>
+<p>Vapr turi <b>vieną privatų langą</b>; viskas, ką atveriate, jame gauna savo kortelę. Puslapius piešia Servo variklis (atvirojo kodo variklis, parašytas Rust kalba), kuris viską laiko atmintyje.</p>
+<div class="defs">
+  <dl>
+    <dt>Kortelės</dt><dd>Svetainė gali laikyti savo slapukus atmintyje tik tol, kol ją rodo kuri nors jūsų kortelė; kai užveriate paskutinę svetainės kortelę arba einate kitur, jos slapukai ir saugykla ištrinami. Trečiųjų šalių slapukai visada blokuojami. Patikimos svetainės slapukus išlaiko, kol užveriamas privatus langas.</dd>
+    <dt>Iškylantieji langai</dt><dd>Kito puslapio atvertas puslapis (nuoroda su nauju tikslu, prisijungimo langas) atsiveria naujoje kortelėje. Visos kortelės naudoja tuos pačius atmintyje esančius slapukus, todėl prisijungimai veikia toliau.</dd>
+    <dt>Spyna</dt><dd>Spustelėkite spyną prie adreso, kad pamatytumėte, kaip šifruojamas ryšys ir kokį liudijimą turi svetainė: kam ir kas jį išdavė, kiek jis galioja ir koks jo atspaudas. Pateikiami ir už jį laiduojantys liudijimai.</dd>
+    <dt>Puslapio kraštas</dt><dd>Puslapio sritis didėja po 200 x 100 pikselių, aplink yra pilkas kraštas, kad lango dydis jūsų neišduotų.</dd>
+    <dt>Atvertos kortelės</dt><dd>Pagrindinis langas išvardija atvertas korteles. Spustelėkite kortelę, kad ją parodytumėte, arba paspauskite <b>Užverti</b>, kad ją užvertumėte.</dd>
+    <dt>Sudeginimas</dt><dd>Iš karto užveria privatų langą ir visas jo korteles: liepsnos mygtukas lange, <b>Sudeginti viską</b> pagrindiniame lange arba <b>Sudeginti visas korteles</b> meniu <b>Vapr</b>.</dd>
+    <dt>Atsiuntimai</dt><dd>Vapr dar negali atsisiųsti failų. Puslapiuose dar nėra ir kontekstinio meniu ar failų parinkiklio.</dd>
+  </dl>
+</div>
+<div class="callout note">Puslapiai niekada neprašo kameros, mikrofono, vietos ar pranešimų: Vapr atmeta kiekvieną tokį prašymą.</div>
+
+<h2>Žymės</h2>
+<p>Paspauskite <b>žvaigždutę</b> prie adreso juostos (arba <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>), kad pridėtumėte dabartinį puslapį prie žymių. Pasirinkite pavadinimą ir aplanką arba iškart sukurkite naują aplanką. Užpildyta žvaigždutė reiškia, kad puslapis jau yra žymėse; paspauskite ją, kad žymę pakeistumėte arba pašalintumėte.</p>
+<div class="defs">
+  <dl>
+    <dt>Žymių juosta</dt><dd>Rodo žymes ir aplankus po adreso juosta. Spustelėkite žymę, kad ją atvertumėte, viduriniu mygtuku – kad atvertumėte naujoje kortelėje, o aplanką – kad pamatytumėte jo turinį. Jei juosta per ilga, virš jos sukite pelės ratuką.</dd>
+    <dt>Dešinysis mygtukas</dt><dd>Atveria žymę naujoje kortelėje, ją keičia, pervadina arba pašalina.</dd>
+    <dt>Tvarkyti žymes</dt><dd>Privataus lango meniu arba pagrindinio lango <b>Vapr &gt; Žymės</b>: pridėkite žymes ir aplankus, perkelkite juos aukštyn ir žemyn, keiskite (taip pat norėdami perkelti į kitą aplanką) ir šalinkite. Dvigubas spustelėjimas atveria žymę.</dd>
+    <dt>Juostos slėpimas arba rodymas</dt><dd>Ctrl+Shift+B arba privataus lango meniu.</dd>
+  </dl>
+</div>
+<div class="callout note">Žymės yra vieninteliai naršymo duomenys, kuriuos Vapr išsaugo. Jos įrašomos šifruotos, todėl kitos Windows paskyros negali jų perskaityti, bet kiekvienas, kas naudojasi jūsų Windows paskyra, gali jas matyti. Pašalinus Vapr, jos ištrinamos.</div>
+
+<h2>Slapukai: blokavimas, patikimos svetainės ir masalai</h2>
+<p><b>Trečiųjų šalių slapukai niekada neleidžiami</b>, todėl įterptas sekiklis negali jais sekti jūsų iš svetainės į svetainę. Svetainės savi slapukai laikomi <b>tik atmintyje, kol svetainę rodo kuri nors jūsų kortelė</b>, todėl prisijungimai ir pirkinių krepšeliai veikia. Kai užveriate paskutinę svetainės kortelę arba einate kitur, jos slapukai ir saugykla ištrinami.</p>
+<p>Jei svetainė turi jus prisiminti kiek ilgiau, pridėkite ją pagrindiniame lange prie sąrašo <b>Patikimos svetainės (slapukai)</b> (pavyzdžiui, <span style="color:{{accent}}">example.com</span>; padomeniai įtraukiami). Patikima svetainė išlaiko slapukus, kai ją paliekate, bet vis tiek su ribomis:</p>
+<ul>
+  <li>jie yra tik atmintyje ir dingsta užvėrus privatų langą,</li>
+  <li>jie niekada nerašomi į diską,</li>
+  <li>trečiųjų šalių slapukai visada blokuojami, net ir patikimose svetainėse.</li>
+</ul>
+<p>Analizės sekikliai (pavyzdžiui, Google Analytics arba Meta pikselis) gauna <b>masalo slapukus</b>: naujus atsitiktinius identifikatorius su kiekviena užklausa. Jų scenarijai veikia toliau, bet surinkti duomenys beverčiai. Norėdami šiuos sekiklius visiškai blokuoti, išjunkite tai nuostatose.</p>
+<h3>Visų slapukų blokavimas</h3>
+<p>Nuostatose įjunkite <b>Blokuoti visus slapukus</b>, kad atmestumėte visus slapukus, net ir patikimų svetainių. Atmintyje esantys slapukai iškart ištrinami, o analizės sekikliai blokuojami, užuot gavę masalus.</p>
+<div class="callout note">Be slapukų negalite prisijungti ar naudotis pirkinių krepšeliu, slapukų pranešimai gali grįžti kiekviename puslapyje, o kai kurios svetainės gali nuolat įsikelti iš naujo arba neatsiverti. Tokioms svetainėms nuostatą vėl išjunkite.</div>
+<h3>Slapukų pranešimai</h3>
+<p>Vapr už jus atsako į slapukų pranešimus <b>mažiausiu sutikimu</b>: įprastuose pranešimuose spusteli <i>Atmesti visus</i> arba <i>Tik būtini</i>. Atsakymas laikomas kaip kiti svetainės slapukai, todėl pranešimas negrįžta kiekviename puslapyje. Jis <b>ribotas</b>:</p>
+<ul>
+  <li>jis yra tik atmintyje, kol svetainę rodo kortelė,</li>
+  <li>jis ištrinamas kartu su kitais svetainės slapukais, kai užveriate paskutinę jos kortelę.</li>
+</ul>
+<div class="callout tip">Jei pranešimo pirmame lange nėra atmetimo mygtuko, vieną kartą atsakykite patys. Vapr prisimena atsakymą, kol svetainę rodo kortelė.</div>
+<div class="callout ok">Patikimų svetainių pakeitimai galioja iškart, net ir atvertoms kortelėms. Pridėkite svetainę prieš ją palikdami, kitaip jos slapukų jau nebebus.</div>
+
+<h2>Tinklo perėmiklis</h2>
+<p>Visas naršyklės srautas eina per Vapr tinklo perėmiklį jūsų kompiuteryje. Pagrindinis langas tiesiogiai rodo, ką jis daro, su skaitikliais viršuje. Žurnalas yra tik atmintyje ir ištrinamas išėjus iš Vapr.</p>
+<div class="defs">
+  <dl>
+    <dt>leista</dt><dd>Atvertas saugus ryšys. Rodomas maršrutas (adresas arba SOCKS5).</dd>
+    <dt>užblokuota</dt><dd>Filtras sustabdė užklausą prieš atveriant ryšį (reklamos, sekikliai, kasėjai, kenkėjai arba vietiniai adresai) arba buvo atmestas leidimo prašymas.</dd>
+    <dt>nesaugu</dt><dd>Nešifruota (HTTP) užklausa pakeista į HTTPS arba atmesta, arba serveris neatitiko TLS reikalavimo.</dd>
+    <dt>slapukai pašalinti</dt><dd>Svetainės slapukai ir saugykla ištrinti, nes jos neberodo jokia kortelė, arba slapukai užblokuoti (trečiųjų šalių arba visi, jei taip pasirinkote nuostatose).</dd>
+    <dt>masalas</dt><dd>Sekiklis vietoj tikrų slapukų gavo masalo slapukus.</dd>
+    <dt>seansas</dt><dd>Privatus langas atvertas arba užvertas, arba pasikeitė tinklo maršrutas.</dd>
+    <dt>klaida</dt><dd>Ryšys nepavyko, pavyzdžiui, todėl, kad nepavyko nustatyti vardo.</dd>
+  </dl>
+</div>
+<p>Išskleidžiamuoju sąrašu virš žurnalo galite rodyti tik vienos rūšies įvykius, o mygtuku <b>Išvalyti</b> – ištuštinti žurnalą.</p>
+
+<h2>Kaip Vapr jus saugo</h2>
+<div class="defs">
+  <dl>
+    <dt>Jokio saugojimo</dt><dd>Išsaugomos tik nuostatos, patikimos svetainės, žymės ir VPN profiliai (pastarieji du šifruoti). Slapukai, HTTP podėlis, vietinė saugykla ir IndexedDB lieka atmintyje. Service worker, strigčių ataskaitos ir foninės tarnybos išjungtos. Ką variklis vis dėlto įrašo, sunaikinama išėjus iš Vapr ir dar kartą kitą kartą paleidus.</dd>
+    <dt>Tik HTTPS</dt><dd>HTTP puslapiai perjungiami į HTTPS; nesaugūs papildomi ištekliai ir duomenys be TLS atmetami. Numatytai TLS 1.2 arba naujesnis (tik TLS 1.3, jei įjungsite).</dd>
+    <dt>Privatus DNS</dt><dd>DNS per HTTPS į Cloudflare arba Quad9 arba nuotolinis DNS per Tor. Naudojant VPN, tunelio viduje atsako jo paties DNS serveris. Vardai, rodantys į jūsų pačių kompiuterį, atmetami (DNS rebinding).</dd>
+    <dt>Užklausų filtras</dt><dd>Integruotas sąrašas stabdo reklamas, sekiklius, kriptovaliutų kasėjus ir kenkėjiškus domenus naršyklėje ir dar kartą perėmiklyje.</dd>
+    <dt>Naršyklės atspaudas</dt><dd>Vienodas profilis visiems (User-Agent, kalba, ekrano dydis, aparatinė įranga, platforma), puslapio kraštas, lengvas triukšmas skaitant canvas, WebGL ir garsą; WebRTC, baterija, Bluetooth, USB, HID, nuoseklieji prievadai ir įrenginių sąrašai pašalinti. Tik YouTube iš User-Agent sužino tikrąjį variklį (Servo), nes kitaip stabdo vaizdo įrašus.</dd>
+    <dt>Izoliacija</dt><dd>Servo parašytas Rust, atmintį saugančia kalba, todėl išvengiama daugelio atminties klaidų, kuriomis remiasi atakos.</dd>
+    <dt>Užrakintas tinklas</dt><dd>Naršyklė susieta su perėmikliu: kito kelio į tinklą ji neturi ir niekada nebendrauja su naujinimų, telemetrijos ar saugaus naršymo serveriais.</dd>
+  </dl>
+</div>
+
+<h2>Nuostatos</h2>
+<p>Atverkite <b>Vapr &gt; Nuostatos</b> (arba pranešimų srities meniu). Kiekvienas pakeitimas galioja iškart ir prisimenamas kitam paleidimui.</p>
+<div class="defs">
+  <dl>
+    <dt>Kalba</dt><dd>Viena iš 24 oficialiųjų Europos Sąjungos kalbų. Pirmą kartą paleidus tai Windows kalba arba anglų. Svetainės jos nemato.</dd>
+    <dt>Tamsusis režimas</dt><dd>Perjungia Vapr langus tarp šviesios ir tamsios temos.</dd>
+    <dt>Maršrutas</dt><dd>Tiesioginis (su DNS per HTTPS), Tor Browser (127.0.0.1:9150), Tor tarnyba (127.0.0.1:9050), jūsų SOCKS5 įgaliotasis serveris arba integruotas VPN.</dd>
+    <dt>DNS per HTTPS tarnyba</dt><dd>Cloudflare arba Quad9; jį naudoja tiesioginis maršrutas ir jūsų VPN serverio paieška.</dd>
+    <dt>Griežtai tik TLS 1.3</dt><dd>Numatytai išjungta, kad atsivertų svetainės su TLS 1.2 arba naujesniu. Įjunkite, kad priimtumėte tik TLS 1.3; senos svetainės be TLS 1.3 tada neatsivers.</dd>
+    <dt>Blokuoti visus slapukus</dt><dd>Numatytai išjungta. Įjunkite, kad atmestumėte visus slapukus, net ir patikimų svetainių; atmintyje esantys slapukai iškart ištrinami. Prisijungimai ir krepšeliai tada neveikia, o kai kurios svetainės gali neatsiverti.</dd>
+    <dt>Masalo slapukai</dt><dd>Duoti analizės sekikliams atsitiktinių masalų (įjungta) arba juos blokuoti (išjungta). Jie blokuojami ir tada, kai blokuojami visi slapukai.</dd>
+  </dl>
+</div>
+<p>Vapr prisimena ir pagrindinio bei privataus lango dydį ir kitą kartą jį panaudoja. Iki tol jie atsiveria 85 % ekrano dydžio. Išsaugomas tik dydis, niekada turinys.</p>
+<p>Yra tik vienas pagrindinis langas: paleidus dar kartą, į priekį iškeliama jau veikianti Vapr.</p>
+
+<h2>Tor naudojimas</h2>
+<p>Norėdami paslėpti savo IP adresą nuo lankomų svetainių, nukreipkite Vapr per Tor:</p>
+<ol>
+  <li>Paleiskite <b>Tor Browser</b> (laikykite atvertą) arba <b>Tor tarnybą</b>.</li>
+  <li>Skiltyje <b>Nuostatos &gt; Maršrutas</b> pasirinkite <i>Tor Browser</i> arba <i>Tor tarnyba</i>.</li>
+  <li>Nauji ryšiai dabar eina per Tor; svetainių vardus taip pat nustato Tor.</li>
+</ol>
+<div class="callout note">Jei Tor neveikia, ryšiai nepavyksta, o žurnalas praneša, kad SOCKS5 įgaliotasis serveris nepasiekiamas. Vapr niekada nepereina prie tiesioginio ryšio.</div>
+
+<h2>VPN naudojimas</h2>
+<p>Vapr turi integruotą WireGuard VPN. Jis slepia jūsų IP adresą nuo lankomų svetainių, o svetaines nuo jūsų tinklo. Reikia paskyros pas VPN teikėją:</p>
+<ol>
+  <li>Skiltyje <b>Nuostatos &gt; Maršrutas</b> pasirinkite <i>VPN (integruotas WireGuard)</i> ir paspauskite <b>VPN profiliai...</b>, tada <b>Pridėti profilį</b>.</li>
+  <li>Pasirinkite teikėją. Vapr parodo, kur rasti jo WireGuard konfigūracijos failą.</li>
+  <li>Atsisiųskite failą kita naršykle (Vapr failų atsisiųsti negali) ir paspauskite <b>Importuoti failą...</b> arba įklijuokite jo tekstą.</li>
+  <li>Paspauskite <b>Įrašyti</b>. Pagrindinis langas prie <b>Maršrutas</b> rodo <i>VPN: prisijungta</i>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Veikia su WireGuard konfigūracijos failu iš jūsų paskyros puslapio. Galite turėti kelis profilius, pavyzdžiui, po vieną kiekvienai šaliai.</dd>
+    <dt>ExpressVPN</dt><dd>Neturi WireGuard failų kitoms programoms. Vietoj to prisijunkite ExpressVPN programoje ir palikite tiesioginį maršrutą.</dd>
+    <dt>Kita</dt><dd>Tinka bet kuris WireGuard serveris, taip pat jūsų ar jūsų įmonės.</dd>
+  </dl>
+</div>
+<div class="callout note">Šį VPN naudoja tik Vapr, kitos programos ne. Jei VPN serveris neatsako, niekas nesijungia: Vapr niekada nepereina prie tiesioginio ryšio.</div>
+<div class="callout tip">Konfigūracijos faile yra jūsų privatusis raktas. Importavę jį ištrinkite: Vapr turi savo kopiją, užšifruotą jūsų Windows paskyrai.</div>
+
+<h2>Nutekėjimų tikrinimas</h2>
+<p>Nepriklausomose bandymų svetainėse galite patikrinti, ką svetainė dar gali apie jus sužinoti. Atverkite jas kortelėje:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: tikrina sekiklių blokavimą ir atspaudo unikalumą.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: išsamūs bandymai: WebRTC, canvas, WebGL, TLS ir šriftai.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: lygina jūsų atspaudą su daugeliu kitų naršyklių.</dd>
+  </dl>
+</div>
+<div class="callout tip">Tikslas nėra „unikalus“ rezultatas, kuris keičiasi per kiekvieną apsilankymą, o toks, kuris visiems Vapr naudotojams vienodas.</div>
+
+<h2>Ko Vapr negali</h2>
+<p>Jokia naršyklė nepadaro jūsų nematomų. Turėkite omenyje šias ribas:</p>
+<div class="trust" level="high">Slapukai, istorija, podėliai ir svetainių duomenys: tik atmintyje, niekada diske.</div>
+<div class="trust" level="high">Jūsų tinklas ir interneto teikėjas nemato lankomų svetainių vardų (DNS per HTTPS, Tor arba VPN).</div>
+<div class="trust" level="medium">Be Tor ar VPN svetainės vis tiek mato jūsų IP adresą, o interneto teikėjas mato, prie kurių IP adresų jungiatės.</div>
+<div class="trust" level="medium">Prisijungus prie svetainės, ji jus atpažįsta kiekvienoje kortelėje, kuri ją rodo.</div>
+<div class="trust" level="medium">Laiko juosta ir įdiegti šriftai nepaslėpti, o web worker scenarijai mato tikras aparatinės įrangos reikšmes.</div>
+<div class="trust" level="low">Variklis atlaisvina atmintį jos neperrašydamas; kenkėjiška programinė įranga kompiuteryje, ekrano įrašymas ir Windows puslapiavimo failas yra už Vapr kontrolės ribų.</div>
+
+<h2>Klaviatūra ir pelė</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Nauja kortelė / užverti kortelę.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Kita / ankstesnė kortelė.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Eiti į adreso juostą.</dd>
+    <dt>Ctrl+D</dt><dd>Pridėti puslapį prie žymių arba keisti jo žymę.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Rodyti arba slėpti žymių juostą.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Tvarkyti žymes.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Įkelti iš naujo. <b>Esc</b> sustabdo įkėlimą.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Atgal / pirmyn.</dd>
+    <dt>Ctrl+F</dt><dd>Ieškoti puslapyje.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Didinti / mažinti / tikrasis dydis (ir skaitmenų klaviatūroje). Procentai rodomi dvi sekundes.</dd>
+    <dt>Ctrl+pelės ratukas</dt><dd>Didinti ir mažinti; čia taip pat rodomi procentai.</dd>
+    <dt>Pelės ratukas</dt><dd>Slenka puslapį aukštyn ir žemyn; pakreipkite ratuką, kad slinktumėte į šonus.</dd>
+    <dt>Ctrl+,</dt><dd>Nuostatos (pagrindiniame lange).</dd>
+    <dt>F1</dt><dd>Šis žinynas.</dd>
+  </dl>
+</div>
+
+<h2>Trikčių šalinimas</h2>
+<div class="defs">
+  <dl>
+    <dt>„Tinklo perėmiklis neveikia“</dt><dd>Vapr negalėjo atverti savo vietinio įgaliotojo serverio. Paleiskite Vapr iš naujo; be perėmiklio neatsiveria joks langas, todėl niekas negali jo apeiti.</dd>
+    <dt>Svetainė neįkeliama</dt><dd>Pažiūrėkite į perėmiklio žurnalą. Įrašas <i>užblokuota</i> rodo filtro taisyklę, įrašas <i>klaida</i> – kodėl nepavyko ryšys.</dd>
+    <dt>Svetainė rodo ryšio klaidą</dt><dd>Jei įjungta <b>Griežtai tik TLS 1.3</b>, svetainė gali nepalaikyti TLS 1.3: išjunkite tai nuostatose ir įkelkite iš naujo.</dd>
+    <dt>VPN neprisijungia</dt><dd>Priežastis rodoma pagrindiniame lange. Išbandykite kitą savo teikėjo serverį arba atsisiųskite naują konfigūracijos failą: senasis gali būti nebegaliojantis. Kol VPN neveikia, niekas nesijungia.</dd>
+    <dt>Svetainė nuolat įkeliama iš naujo</dt><dd>Jai gali reikėti slapukų. Jei įjungta <b>Blokuoti visus slapukus</b>, išjunkite tai nuostatose ir įkelkite iš naujo.</dd>
+    <dt>Neišlieku prisijungęs</dt><dd>Patikrinkite, ar nuostatose išjungta <b>Blokuoti visus slapukus</b>. Laikykite atvertą svetainės kortelę arba pridėkite ją prie patikimų svetainių: tada jos slapukai lieka, kol užversite privatų langą.</dd>
+    <dt>Neveikia vaizdo įrašas arba žaidimas</dt><dd>YouTube vaizdo įrašai rodomi iki 1080p. Leistuvės, siūlančios tik WebM, VP9 arba AV1, neveikia. DRM (apsaugoto vaizdo), WebRTC ir prieigos prie įrenginių nėra sąmoningai, nes pagal juos jus galima atpažinti.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

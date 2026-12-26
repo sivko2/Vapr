@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Aide de Vapr</title>
+</head>
+<body>
+
+<h2>Bienvenue dans Vapr</h2>
+<p>Vapr est un <b>navigateur privé sans trace</b>. Son nom dit ce qu'il fait : <i style="color:{{accent}}">tout disparaît dès que vous le fermez</i>. Vapr garde votre navigation en mémoire, tient les cookies en laisse, n'autorise que les connexions sécurisées et fait ressembler votre navigateur à tous les autres Vapr.</p>
+<div class="cards">
+  <div class="card"><h3>Rien n'est enregistré</h3><p>L'historique, les cookies, les caches et les données des sites restent uniquement en mémoire ; seuls les favoris et les profils VPN que vous ajoutez sont conservés. Les cookies d'un site sont effacés dès qu'aucun onglet ne l'affiche plus.</p></div>
+  <div class="card"><h3>Les cookies sous contrôle</h3><p>Les cookies tiers sont toujours bloqués. Les cookies propres à un site ne durent que tant qu'un onglet l'affiche. Les bannières de cookies sont refusées pour vous. Les traqueurs d'audience ne reçoivent que des leurres aléatoires. Vous pouvez aussi bloquer tous les cookies.</p></div>
+  <div class="card"><h3>Connexions sécurisées uniquement</h3><p>Le HTTP non chiffré ne quitte jamais votre ordinateur. TLS 1.2 ou plus récent est obligatoire, et vous pouvez exiger TLS 1.3.</p></div>
+  <div class="card"><h3>DNS privé</h3><p>Les noms des sites sont recherchés par DNS sur HTTPS (ou par Tor ou votre VPN), jamais par le résolveur de votre réseau.</p></div>
+  <div class="card"><h3>Blocage avant la connexion</h3><p>Les publicités, traqueurs, mineurs de cryptomonnaie et domaines malveillants sont arrêtés avant même l'ouverture d'une connexion.</p></div>
+  <div class="card"><h3>Une empreinte commune</h3><p>Chaque Vapr annonce le même profil de navigateur générique : vous vous fondez dans la masse au lieu de vous distinguer.</p></div>
+</div>
+
+<h2>Premiers pas</h2>
+<p>Au démarrage, Vapr affiche son introduction pendant deux secondes puis attend dans la <b>zone de notification</b> (les icônes près de l'horloge), et la fenêtre privée s'ouvre aussitôt. Une courte notification vous l'indique et disparaît après deux secondes. Cliquez sur l'icône de Vapr pour ouvrir la fenêtre principale, ou faites un clic droit pour le menu.</p>
+<ol>
+  <li>Saisissez une adresse ou des mots à rechercher dans la barre d'adresse de la fenêtre privée et appuyez sur <b>Entrée</b>.</li>
+  <li>Ouvrez d'autres onglets avec <b>+</b> (ou <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). Le curseur est déjà dans la barre d'adresse, vous pouvez taper tout de suite.</li>
+  <li>Tournez la <b>molette</b> vers le bas pour descendre dans la page et vers le haut pour remonter. Une molette inclinable défile aussi sur le côté.</li>
+  <li>Quand vous avez terminé, fermez l'onglet ou la fenêtre. Les cookies et données d'un site sont effacés dès qu'aucun onglet ne l'affiche plus.</li>
+</ol>
+<p>Dans la fenêtre principale, <b>Nouvel onglet</b> (ou <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) ouvre un autre onglet dans la fenêtre privée, et le champ du haut ouvre une adresse ou une recherche dans un nouvel onglet.</p>
+<div class="callout tip">Fermer la fenêtre principale n'arrête pas Vapr ; il continue dans la zone de notification. Pour quitter, utilisez <b>Vapr &gt; Quitter</b>.</div>
+
+<h2>La fenêtre privée et ses onglets</h2>
+<p>Vapr a <b>une seule fenêtre privée</b> ; tout ce que vous ouvrez y reçoit son propre onglet. Les pages sont dessinées par le moteur Servo (un moteur open source écrit en Rust), qui garde tout en mémoire.</p>
+<div class="defs">
+  <dl>
+    <dt>Onglets</dt><dd>Un site peut garder ses propres cookies en mémoire uniquement tant qu'un de vos onglets l'affiche ; quand vous fermez le dernier onglet du site ou allez ailleurs, ses cookies et son stockage sont effacés. Les cookies tiers sont toujours bloqués. Les sites de votre liste de confiance gardent leurs cookies jusqu'à la fermeture de la fenêtre privée.</dd>
+    <dt>Fenêtres surgissantes</dt><dd>Une page ouverte par une autre page (un lien vers une nouvelle cible, une fenêtre de connexion) s'ouvre dans un nouvel onglet. Tous les onglets partagent les mêmes cookies en mémoire, les connexions continuent donc de fonctionner.</dd>
+    <dt>Cadenas</dt><dd>Cliquez sur le cadenas à côté de l'adresse pour voir comment la connexion est chiffrée et quel certificat possède le site : à qui et par qui il a été délivré, sa durée de validité et son empreinte. Les certificats qui s'en portent garants sont aussi indiqués.</dd>
+    <dt>Letterboxing</dt><dd>La zone de la page grandit par pas de 200 x 100 pixels, avec une marge grise autour, pour que la taille de votre fenêtre ne vous identifie pas.</dd>
+    <dt>Onglets ouverts</dt><dd>La fenêtre principale liste les onglets ouverts. Cliquez sur l'un d'eux pour l'afficher, ou sur <b>Fermer</b> pour le fermer.</dd>
+    <dt>Brûler</dt><dd>Ferme d'un coup la fenêtre privée et tous ses onglets : le bouton flamme de la fenêtre, <b>Tout brûler</b> dans la fenêtre principale ou <b>Brûler tous les onglets</b> dans le menu <b>Vapr</b>.</dd>
+    <dt>Téléchargements</dt><dd>Vapr ne peut pas encore télécharger de fichiers. Les pages n'ont pas non plus de menu contextuel ni de sélecteur de fichiers.</dd>
+  </dl>
+</div>
+<div class="callout note">Les pages ne vous demandent jamais l'accès à la caméra, au micro, à la position ou aux notifications : Vapr refuse toutes ces demandes.</div>
+
+<h2>Favoris</h2>
+<p>Cliquez sur l'<b>étoile</b> à côté de la barre d'adresse (ou <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>) pour ajouter la page affichée aux favoris. Choisissez un nom et un dossier, ou créez un dossier sur place. Une étoile pleine signifie que la page est déjà dans les favoris ; cliquez dessus pour modifier ou supprimer le favori.</p>
+<div class="defs">
+  <dl>
+    <dt>Barre de favoris</dt><dd>Affiche vos favoris et dossiers sous la barre d'adresse. Cliquez sur un favori pour l'ouvrir, cliquez avec le bouton du milieu pour l'ouvrir dans un nouvel onglet, et cliquez sur un dossier pour voir son contenu. Si la barre est trop longue, tournez la molette dessus.</dd>
+    <dt>Clic droit</dt><dd>Ouvre un favori dans un nouvel onglet, le modifie, le renomme ou le supprime.</dd>
+    <dt>Organiser les favoris</dt><dd>Dans le menu de la fenêtre privée ou <b>Vapr &gt; Favoris</b> dans la fenêtre principale : ajoutez des favoris et des dossiers, déplacez-les vers le haut ou le bas, modifiez-les (aussi pour les changer de dossier) et supprimez-les. Un double-clic ouvre un favori.</dd>
+    <dt>Masquer ou afficher la barre</dt><dd>Ctrl+Maj+B, ou le menu de la fenêtre privée.</dd>
+  </dl>
+</div>
+<div class="callout note">Les favoris sont les seules données de navigation que Vapr conserve. Ils sont enregistrés chiffrés, les autres comptes Windows ne peuvent donc pas les lire, mais toute personne utilisant votre compte Windows peut les voir. Désinstaller Vapr les supprime.</div>
+
+<h2>Cookies : blocage, liste de confiance et leurres</h2>
+<p><b>Les cookies tiers ne sont jamais autorisés</b> : un traqueur intégré ne peut pas s'en servir pour vous suivre de site en site. Les cookies propres à un site sont gardés <b>uniquement en mémoire, tant qu'un de vos onglets affiche le site</b>, pour que les connexions et les paniers fonctionnent. Quand vous fermez le dernier onglet du site ou allez ailleurs, ses cookies et son stockage sont effacés.</p>
+<p>Si un site doit se souvenir de vous un peu plus longtemps, ajoutez-le à la <b>Liste de confiance des cookies</b> dans la fenêtre principale (par exemple <span style="color:{{accent}}">example.com</span> ; ses sous-domaines sont inclus). Un site approuvé garde ses cookies quand vous le quittez, mais toujours avec des limites :</p>
+<ul>
+  <li>ils restent uniquement en mémoire et disparaissent à la fermeture de la fenêtre privée,</li>
+  <li>ils ne sont jamais écrits sur le disque,</li>
+  <li>les cookies tiers sont toujours bloqués, même pour les sites approuvés.</li>
+</ul>
+<p>Les traqueurs d'audience (par exemple Google Analytics ou le pixel Meta) reçoivent des <b>cookies leurres</b> : de nouveaux identifiants aléatoires à chaque requête. Leurs scripts continuent de fonctionner, mais les données recueillies sont inutiles. Désactivez cela dans les paramètres pour bloquer complètement ces traqueurs.</p>
+<h3>Bloquer tous les cookies</h3>
+<p>Activez <b>Bloquer tous les cookies</b> dans les paramètres pour refuser tous les cookies, même ceux des sites de votre liste de confiance. Les cookies déjà en mémoire sont effacés aussitôt, et les traqueurs d'audience sont bloqués au lieu de recevoir des leurres.</p>
+<div class="callout note">Sans cookies, vous ne pouvez pas vous connecter à un compte ni utiliser un panier, les bannières de cookies peuvent revenir à chaque page, et certains sites peuvent se recharger sans cesse ou ne pas s'ouvrir. Désactivez de nouveau l'option pour ces sites.</div>
+<h3>Bannières de cookies</h3>
+<p>Vapr répond pour vous aux bannières de cookies avec le <b>moins de consentement possible</b> : il clique sur <i>Tout refuser</i> ou <i>Uniquement nécessaires</i> dans les bannières courantes. La réponse est gardée comme les autres cookies du site, la bannière ne revient donc pas à chaque page. Elle est <b>limitée</b> :</p>
+<ul>
+  <li>elle est gardée uniquement en mémoire, tant qu'un onglet affiche le site,</li>
+  <li>elle est effacée avec les autres cookies du site quand vous fermez le dernier onglet du site.</li>
+</ul>
+<div class="callout tip">Si une bannière n'a pas de bouton de refus sur son premier écran, répondez-y une fois vous-même. Vapr se souvient de votre réponse tant qu'un onglet affiche le site.</div>
+<div class="callout ok">Les changements de la liste de confiance s'appliquent aussitôt, même aux onglets déjà ouverts. Approuvez un site avant de le quitter, sinon ses cookies auront déjà disparu.</div>
+
+<h2>L'intercepteur réseau</h2>
+<p>Tout le trafic du navigateur passe par l'intercepteur réseau de Vapr, sur votre propre ordinateur. La fenêtre principale montre en direct ce qu'il fait, avec des compteurs en haut. Le journal est uniquement en mémoire et effacé à la fermeture de Vapr.</p>
+<div class="defs">
+  <dl>
+    <dt>autorisé</dt><dd>Une connexion sécurisée a été ouverte. La route (adresse ou SOCKS5) est indiquée.</dd>
+    <dt>bloqué</dt><dd>Le filtre a arrêté une requête avant l'ouverture d'une connexion (publicités, traqueurs, mineurs, logiciels malveillants ou adresses locales), ou une demande d'autorisation a été refusée.</dd>
+    <dt>non sécurisé</dt><dd>Une requête non chiffrée (HTTP) a été passée en HTTPS ou rejetée, ou un serveur ne respectait pas l'exigence TLS.</dd>
+    <dt>cookies retirés</dt><dd>Les cookies et le stockage d'un site ont été effacés parce qu'aucun onglet ne l'affiche plus, ou des cookies ont été bloqués (tiers, ou tous si vous l'avez choisi dans les paramètres).</dd>
+    <dt>leurre</dt><dd>Un traqueur a reçu des cookies leurres au lieu de vrais.</dd>
+    <dt>session</dt><dd>La fenêtre privée s'est ouverte ou fermée, ou la route réseau a changé.</dd>
+    <dt>erreur</dt><dd>Une connexion a échoué, par exemple parce qu'un nom n'a pas pu être résolu.</dd>
+  </dl>
+</div>
+<p>Utilisez la liste déroulante au-dessus du journal pour n'afficher qu'un type d'événement, et <b>Effacer</b> pour effacer le journal.</p>
+
+<h2>Comment Vapr vous protège</h2>
+<div class="defs">
+  <dl>
+    <dt>Aucun enregistrement</dt><dd>Seuls les paramètres, la liste de confiance, vos favoris et vos profils VPN (ces deux derniers chiffrés) sont conservés. Les cookies, le cache HTTP, le stockage local et IndexedDB restent en mémoire. Les service workers, rapports de plantage et services d'arrière-plan sont désactivés. Tout ce que le moteur écrit malgré tout est détruit à la fermeture de Vapr et de nouveau au démarrage suivant.</dd>
+    <dt>HTTPS uniquement</dt><dd>Les chargements de pages en HTTP passent en HTTPS, les sous-ressources non sécurisées et les données non TLS sont rejetées. TLS 1.2 ou plus récent par défaut (TLS 1.3 seul si vous l'activez).</dd>
+    <dt>DNS privé</dt><dd>DNS sur HTTPS vers Cloudflare ou Quad9, ou DNS distant par Tor. Avec le VPN, c'est son propre serveur DNS qui répond dans le tunnel. Les noms qui mènent à votre propre ordinateur sont refusés (DNS rebinding).</dd>
+    <dt>Filtre de requêtes</dt><dd>Une liste intégrée arrête publicités, traqueurs, mineurs de cryptomonnaie et domaines malveillants, dans le navigateur et une seconde fois dans l'intercepteur.</dd>
+    <dt>Empreinte du navigateur</dt><dd>Un profil uniforme pour tous (User-Agent, langue, taille d'écran, matériel, plateforme), letterboxing, léger bruit à la lecture de canvas, WebGL et audio ; WebRTC, batterie, Bluetooth, USB, HID, ports série et listes d'appareils sont retirés. Seul YouTube apprend le vrai moteur (Servo) dans le User-Agent, car sinon il arrête les vidéos.</dd>
+    <dt>Isolation</dt><dd>Servo est écrit en Rust, un langage sûr pour la mémoire, ce qui exclut beaucoup des erreurs de mémoire sur lesquelles reposent les attaques.</dd>
+    <dt>Réseau verrouillé</dt><dd>Le navigateur est lié à l'intercepteur : il n'a aucun autre accès au réseau et ne contacte jamais de serveurs de mise à jour, de télémétrie ou de navigation sécurisée.</dd>
+  </dl>
+</div>
+
+<h2>Paramètres</h2>
+<p>Ouvrez <b>Vapr &gt; Paramètres</b> (ou le menu de la zone de notification). Chaque changement s'applique aussitôt et est mémorisé pour le prochain démarrage.</p>
+<div class="defs">
+  <dl>
+    <dt>Langue</dt><dd>L'une des 24 langues officielles de l'Union européenne. Au premier démarrage, c'est la langue de Windows, ou l'anglais. Les sites web ne la voient pas.</dd>
+    <dt>Mode sombre</dt><dd>Fait passer les fenêtres de Vapr du thème clair au thème sombre.</dd>
+    <dt>Route</dt><dd>Directe (avec DNS sur HTTPS), Tor Browser (127.0.0.1:9150), le service Tor (127.0.0.1:9050), votre propre proxy SOCKS5 ou le VPN intégré.</dd>
+    <dt>Résolveur DNS sur HTTPS</dt><dd>Cloudflare ou Quad9, utilisé par la route directe et pour trouver le serveur de votre VPN.</dd>
+    <dt>TLS 1.3 strict uniquement</dt><dd>Désactivé par défaut, pour que les sites en TLS 1.2 ou plus récent s'ouvrent. Activez pour n'accepter que TLS 1.3 ; les anciens sites sans TLS 1.3 ne s'ouvrent alors plus.</dd>
+    <dt>Bloquer tous les cookies</dt><dd>Désactivé par défaut. Activez pour refuser tous les cookies, même ceux des sites de la liste de confiance ; les cookies en mémoire sont effacés aussitôt. Les connexions aux comptes et les paniers ne fonctionnent alors plus, et certains sites peuvent ne pas s'ouvrir.</dd>
+    <dt>Cookies leurres</dt><dd>Donner aux traqueurs d'audience des leurres aléatoires (activé) ou les bloquer (désactivé). Ils sont aussi bloqués quand tous les cookies sont bloqués.</dd>
+  </dl>
+</div>
+<p>Vapr se souvient aussi de la taille de sa fenêtre principale et de sa fenêtre privée et la réutilise la fois suivante. En attendant, elles s'ouvrent à 85 % de l'écran. Seule la taille est conservée, jamais le contenu.</p>
+<p>Il n'y a qu'une fenêtre principale : relancer Vapr ramène au premier plan celui qui fonctionne déjà.</p>
+
+<h2>Utiliser Tor</h2>
+<p>Pour cacher votre adresse IP aux sites que vous visitez, faites passer Vapr par Tor :</p>
+<ol>
+  <li>Lancez <b>Tor Browser</b> (gardez-le ouvert) ou le <b>service Tor</b>.</li>
+  <li>Dans <b>Paramètres &gt; Route</b>, choisissez <i>Tor Browser</i> ou <i>Service Tor</i>.</li>
+  <li>Les nouvelles connexions passent maintenant par Tor ; les noms des sites sont aussi résolus par Tor.</li>
+</ol>
+<div class="callout note">Si Tor n'est pas en marche, les connexions échouent et le journal signale que le proxy SOCKS5 est inaccessible. Vapr ne revient jamais à une connexion directe.</div>
+
+<h2>Utiliser un VPN</h2>
+<p>Vapr a un VPN WireGuard intégré. Il cache votre adresse IP aux sites que vous visitez, et les sites à votre réseau. Il vous faut un compte chez un fournisseur VPN :</p>
+<ol>
+  <li>Dans <b>Paramètres &gt; Route</b>, choisissez <i>VPN (WireGuard intégré)</i> et cliquez sur <b>Profils VPN...</b>, puis sur <b>Ajouter un profil</b>.</li>
+  <li>Choisissez votre fournisseur. Vapr indique où trouver son fichier de configuration WireGuard.</li>
+  <li>Téléchargez le fichier avec un autre navigateur (Vapr ne peut pas télécharger de fichiers) et cliquez sur <b>Importer un fichier...</b>, ou collez son texte.</li>
+  <li>Cliquez sur <b>Enregistrer</b>. La fenêtre principale indique <i>VPN : connecté</i> à côté de <b>Route</b>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Fonctionnent avec le fichier de configuration WireGuard de votre page de compte. Vous pouvez garder plusieurs profils, par exemple un par pays.</dd>
+    <dt>ExpressVPN</dt><dd>N'a pas de fichiers WireGuard pour d'autres programmes. Connectez plutôt l'application ExpressVPN et laissez la route sur Directe.</dd>
+    <dt>Autre</dt><dd>Tout serveur WireGuard convient, y compris le vôtre ou celui de votre entreprise.</dd>
+  </dl>
+</div>
+<div class="callout note">Seul Vapr utilise ce VPN, pas les autres programmes. Si le serveur VPN ne répond pas, rien ne se connecte : Vapr ne revient jamais à une connexion directe.</div>
+<div class="callout tip">Le fichier de configuration contient votre clé privée. Supprimez-le après l'importation : Vapr garde sa propre copie, chiffrée pour votre compte Windows.</div>
+
+<h2>Rechercher des fuites</h2>
+<p>Des sites de test indépendants vous montrent ce qu'un site peut encore apprendre sur vous. Ouvrez-les dans un onglet :</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org : teste le blocage des traqueurs et l'unicité de l'empreinte.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com : tests détaillés de WebRTC, canvas, WebGL, TLS et des polices.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org : compare votre empreinte à celle de nombreux autres navigateurs.</dd>
+  </dl>
+</div>
+<div class="callout tip">Le but n'est pas un résultat « unique » qui change à chaque visite, mais un résultat identique pour tous les utilisateurs de Vapr.</div>
+
+<h2>Ce que Vapr ne peut pas faire</h2>
+<p>Aucun navigateur ne vous rend invisible. Gardez ces limites à l'esprit :</p>
+<div class="trust" level="high">Cookies, historique, caches et données des sites : uniquement en mémoire, jamais sur le disque.</div>
+<div class="trust" level="high">Votre réseau et votre fournisseur d'accès ne voient pas les noms des sites que vous visitez (DNS sur HTTPS, Tor ou VPN).</div>
+<div class="trust" level="medium">Sans Tor ni VPN, les sites voient toujours votre adresse IP, et votre fournisseur d'accès voit à quelles adresses IP vous vous connectez.</div>
+<div class="trust" level="medium">Vous connecter à un site vous identifie auprès de ce site, dans chaque onglet qui l'affiche.</div>
+<div class="trust" level="medium">Votre fuseau horaire et les polices installées ne sont pas cachés, et les scripts des web workers voient les vraies valeurs du matériel.</div>
+<div class="trust" level="low">Le moteur libère la mémoire sans l'écraser ; les logiciels malveillants sur votre ordinateur, les enregistreurs d'écran et le fichier d'échange de Windows échappent au contrôle de Vapr.</div>
+
+<h2>Clavier et souris</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Nouvel onglet / fermer l'onglet.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Onglet suivant / précédent.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Aller à la barre d'adresse.</dd>
+    <dt>Ctrl+D</dt><dd>Ajouter cette page aux favoris ou modifier son favori.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Afficher ou masquer la barre de favoris.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Organiser les favoris.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Actualiser. <b>Échap</b> arrête le chargement.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Précédent / suivant.</dd>
+    <dt>Ctrl+F</dt><dd>Rechercher dans la page.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Zoom avant / arrière / taille réelle (aussi sur le pavé numérique). Le pourcentage s'affiche pendant deux secondes.</dd>
+    <dt>Ctrl+molette</dt><dd>Zoom avant et arrière ; le pourcentage s'affiche aussi.</dd>
+    <dt>Molette</dt><dd>Fait défiler la page ; inclinez la molette pour défiler sur le côté.</dd>
+    <dt>Ctrl+,</dt><dd>Paramètres (dans la fenêtre principale).</dd>
+    <dt>F1</dt><dd>Cette aide.</dd>
+  </dl>
+</div>
+
+<h2>Dépannage</h2>
+<div class="defs">
+  <dl>
+    <dt>« L'intercepteur réseau ne fonctionne pas »</dt><dd>Vapr n'a pas pu ouvrir son proxy local. Redémarrez Vapr ; sans l'intercepteur, aucune fenêtre ne s'ouvre, rien ne peut donc le contourner.</dd>
+    <dt>Un site ne se charge pas</dt><dd>Consultez le journal de l'intercepteur. Une ligne <i>bloqué</i> indique la règle du filtre ; une ligne <i>erreur</i> indique pourquoi la connexion a échoué.</dd>
+    <dt>Un site affiche une erreur de connexion</dt><dd>Si <b>TLS 1.3 strict uniquement</b> est activé, le site ne prend peut-être pas en charge TLS 1.3 : désactivez-le dans les paramètres et actualisez.</dd>
+    <dt>Le VPN ne se connecte pas</dt><dd>La fenêtre principale en indique la raison. Essayez un autre serveur de votre fournisseur ou téléchargez un nouveau fichier de configuration : l'ancien a peut-être expiré. Tant que le VPN ne fonctionne pas, rien ne se connecte.</dd>
+    <dt>Un site se recharge sans cesse</dt><dd>Il a peut-être besoin de cookies. Si <b>Bloquer tous les cookies</b> est activé, désactivez-le dans les paramètres et actualisez.</dd>
+    <dt>Je ne reste pas connecté</dt><dd>Vérifiez que <b>Bloquer tous les cookies</b> est désactivé dans les paramètres. Gardez un onglet du site ouvert, ou ajoutez le site à la liste de confiance : ses cookies restent alors jusqu'à la fermeture de la fenêtre privée.</dd>
+    <dt>Une vidéo ou un jeu ne fonctionne pas</dt><dd>Les vidéos YouTube sont lues jusqu'en 1080p. Les lecteurs qui ne proposent que des flux WebM, VP9 ou AV1 ne fonctionnent pas. Les DRM (vidéos protégées), WebRTC et l'accès aux appareils sont volontairement absents, car ils peuvent vous identifier.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

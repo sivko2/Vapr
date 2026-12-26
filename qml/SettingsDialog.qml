@@ -10,6 +10,9 @@ import Vapr.Core
 Window {
     id: dialog
 
+    // Main window (opens the VPN profiles)
+    property var host: null
+
     title: qsTr("Settings")
     width: 560
     height: 600
@@ -56,6 +59,15 @@ Window {
                     color: Material.accentColor
                 }
 
+                Label { text: qsTr("Language") }
+
+                ComboBox {
+                    model: Language.names
+                    currentIndex: Language.current
+                    onActivated: function(index) { Language.current = index }
+                    Layout.fillWidth: true
+                }
+
                 RowLayout {
                     Layout.fillWidth: true
 
@@ -100,6 +112,62 @@ Window {
                     Layout.fillWidth: true
                 }
 
+                ColumnLayout {
+                    visible: Settings.route === 4
+                    spacing: 4
+                    Layout.fillWidth: true
+
+                    RowLayout {
+                        spacing: 8
+                        Layout.fillWidth: true
+
+                        ComboBox {
+                            id: profileBox
+
+                            model: Vpn.profiles
+                            textRole: "name"
+                            valueRole: "id"
+                            enabled: count > 0
+                            displayText: currentIndex < 0 ? (count > 0 ? qsTr("Choose a profile") : qsTr("No profiles yet")) : currentText
+                            onActivated: Vpn.activeId = currentValue
+                            Layout.fillWidth: true
+
+                            // The list is rebuilt by every change, so the selection is put back
+                            function select() { currentIndex = indexOfValue(Vpn.activeId) }
+
+                            Component.onCompleted: select()
+                            onModelChanged: Qt.callLater(select)
+
+                            Connections {
+                                target: Vpn
+                                function onProfilesChanged() { Qt.callLater(profileBox.select) }
+                            }
+                        }
+
+                        PushButton {
+                            text: qsTr("VPN profiles...")
+                            onClicked: dialog.host.openWindow("vpn", "VpnWindow.qml", dialog, { host: dialog.host })
+                        }
+                    }
+
+                    Label {
+                        text: Vpn.statusText
+                        textFormat: Text.PlainText
+                        color: Vpn.connected ? Material.accentColor : Material.foreground
+                        wrapMode: Text.WordWrap
+                        font.pixelSize: 12
+                        Layout.fillWidth: true
+                    }
+
+                    Label {
+                        text: qsTr("Only Vapr uses this VPN, other programs do not. Without the VPN nothing connects: Vapr never falls back to a direct connection.")
+                        wrapMode: Text.WordWrap
+                        opacity: 0.7
+                        font.pixelSize: 12
+                        Layout.fillWidth: true
+                    }
+                }
+
                 RowLayout {
                     visible: Settings.route === 3
                     spacing: 8
@@ -132,7 +200,8 @@ Window {
                 ComboBox {
                     model: Settings.dohProviderNames
                     currentIndex: Settings.dohProvider
-                    enabled: Settings.route === 0
+                    // The VPN route uses it to find the VPN server
+                    enabled: Settings.route === 0 || Settings.route === 4
                     onActivated: function(index) { Settings.dohProvider = index }
                     Layout.fillWidth: true
                 }

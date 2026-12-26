@@ -13,9 +13,9 @@ class AppInfo : public QObject
     Q_PROPERTY(QString version READ version CONSTANT)
     Q_PROPERTY(QString fullTitle READ fullTitle CONSTANT)
     Q_PROPERTY(QString company READ company CONSTANT)
-    Q_PROPERTY(QString copyright READ copyright CONSTANT)
+    Q_PROPERTY(QString copyright READ copyright NOTIFY textsChanged)
     Q_PROPERTY(QString qtVersion READ qtVersion CONSTANT)
-    Q_PROPERTY(QString tagline READ tagline CONSTANT)
+    Q_PROPERTY(QString tagline READ tagline NOTIFY textsChanged)
     Q_PROPERTY(int buildRun READ buildRun CONSTANT)
 
 public:
@@ -71,4 +71,13 @@ public:
      * Returns: Build run number.
      */
     int buildRun() const;
+
+    /*
+     * Announces the texts again after the language changed.
+     */
+    void retranslate();
+
+signals:
+    // Emitted when the language of the texts changes
+    void textsChanged();
 };

@@ -29,6 +29,21 @@ ApplicationWindow {
     Material.accent: Material.Teal
     Material.primary: Material.Indigo
 
+    // Name of an interceptor event kind
+    function kindName(kind) {
+        switch (kind) {
+        case "allowed": return qsTr("allowed")
+        case "blocked": return qsTr("blocked")
+        case "insecure": return qsTr("insecure")
+        case "cookie-stripped": return qsTr("cookie-stripped")
+        case "decoy": return qsTr("decoy")
+        case "session": return qsTr("session")
+        case "error": return qsTr("error")
+        case "engine": return qsTr("engine")
+        default: return kind
+        }
+    }
+
     // Colour of an interceptor event kind
     function kindColor(kind) {
         switch (kind) {
@@ -95,7 +110,11 @@ ApplicationWindow {
         openWindow("bookmarks", "BookmarksWindow.qml", owner, { host: mainWindow })
     }
 
-    function openSettings() { openWindow("settings", "SettingsDialog.qml") }
+    function openSettings() {
+        var window = openWindow("settings", "SettingsDialog.qml")
+        if (window)
+            window.host = mainWindow
+    }
     function openHelp() { openWindow("help", "HelpDialog.qml") }
     function openAbout() { openWindow("about", "AboutDialog.qml") }
     function openExit() { openWindow("exit", "ExitDialog.qml") }
@@ -315,7 +334,7 @@ ApplicationWindow {
             spacing: 8
 
             Label {
-                text: qsTr("History, cookies and site data live in memory only. Vapr keeps just your settings, trust list and bookmarks.")
+                text: qsTr("History, cookies and site data live in memory only. Vapr keeps just your settings, trust list, bookmarks and VPN profiles.")
                 opacity: 0.7
                 font.pixelSize: 12
                 elide: Text.ElideRight
@@ -356,17 +375,30 @@ ApplicationWindow {
                 Layout.fillWidth: true
 
                 GridLayout {
+                    id: protectionGrid
                     columns: 2
                     columnSpacing: 12
                     rowSpacing: 6
                     Layout.fillWidth: true
 
+                    // Width of the names: the longest one, which depends on the language
+                    readonly property real nameWidth: Math.max(84, ...protectionRows.model.map(row => Math.ceil(nameMetrics.advanceWidth(row.name))))
+
+                    FontMetrics {
+                        id: nameMetrics
+                        font.family: mainWindow.font.family
+                        font.pixelSize: mainWindow.font.pixelSize
+                        font.weight: Font.DemiBold
+                    }
+
                     Repeater {
+                        id: protectionRows
                         model: [
                             { name: qsTr("Engine"), ok: true, value: Engine.engineName + qsTr(", hardened, written in Rust") },
                             { name: qsTr("Interceptor"), ok: Interceptor.running,
                               value: Interceptor.running ? qsTr("127.0.0.1:%1, %2 open connections").arg(Interceptor.port).arg(Interceptor.activeConnections) : qsTr("Not running") },
-                            { name: qsTr("Route"), ok: true, value: Settings.routeDescription },
+                            { name: qsTr("Route"), ok: Settings.route !== 4 || Vpn.connected,
+                              value: Settings.route === 4 ? Vpn.statusText : Settings.routeDescription },
                             { name: qsTr("Transport"), ok: true, value: Settings.strictTls13 ? qsTr("HTTPS only, TLS 1.3 only") : qsTr("HTTPS only, TLS 1.2 or newer") },
                             { name: qsTr("Filter"), ok: true, value: qsTr("%1 rules: ads, trackers, miners, malware").arg(RequestFilter.ruleCount) },
                             { name: qsTr("Storage"), ok: true, value: qsTr("Memory only, a site is wiped when no tab shows it") },
@@ -388,7 +420,7 @@ ApplicationWindow {
                             Label {
                                 text: modelData.name
                                 font.weight: Font.DemiBold
-                                Layout.preferredWidth: 84
+                                Layout.preferredWidth: protectionGrid.nameWidth
                             }
 
                             Label {
@@ -589,7 +621,8 @@ ApplicationWindow {
                 headerExtras: [
                     ComboBox {
                         id: filterBox
-                        width: 170
+                        // The texts differ in length between the languages
+                        implicitContentWidthPolicy: ComboBox.WidestText
                         textRole: "text"
                         valueRole: "value"
                         model: [
@@ -602,6 +635,8 @@ ApplicationWindow {
                             { text: qsTr("Sessions & errors"), value: "session" }
                         ]
                         onActivated: mainWindow.logFilter = currentValue
+                        // A new language rebuilds the list: the selection is put back
+                        onModelChanged: Qt.callLater(function() { currentIndex = Math.max(0, indexOfValue(mainWindow.logFilter)) })
                     },
                     PushButton {
                         text: qsTr("Clear")
@@ -657,7 +692,10 @@ ApplicationWindow {
 
                                 Label {
                                     anchors.centerIn: parent
-                                    text: kind
+                                    text: mainWindow.kindName(kind)
+                                    width: Math.min(implicitWidth, parent.width - 8)
+                                    fontSizeMode: Text.HorizontalFit
+                                    minimumPixelSize: 7
                                     font.pixelSize: 11
                                     font.weight: Font.DemiBold
                                     color: Settings.darkMode ? "#1b1b1b" : "white"

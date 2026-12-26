@@ -1,5 +1,6 @@
 #include "Bookmarks.h"
 
+#include "AccountCrypto.h"
 #include "Settings.h"
 
 #include <QJsonArray>
@@ -8,7 +9,6 @@
 #include <QUrl>
 
 #include <windows.h>
-#include <wincrypt.h>
 
 // Registry value of the encrypted bookmarks (Base64)
 static const char *const BOOKMARKS_KEY = "Bookmarks";
@@ -27,44 +27,6 @@ static const int MAX_TITLE = 200;
 
 // Longest address in characters
 static const int MAX_URL = 2048;
-
-/*
- * Encrypts or decrypts data for the Windows account (DPAPI).
- *
- * Parameters:
- * - input: Data to convert.
- * - encrypt: True to encrypt, false to decrypt.
- *
- * Returns: The converted data, or an empty array on failure.
- */
-static QByteArray protect(const QByteArray &input, bool encrypt)
-{
-    DATA_BLOB source;
-    source.cbData = static_cast<DWORD>(input.size());
-    source.pbData = reinterpret_cast<BYTE *>(const_cast<char *>(input.constData()));
-    DATA_BLOB target = { 0, nullptr };
-    BOOL done = FALSE;
-
-    if (encrypt)
-    {
-        done = CryptProtectData(&source, L"Vapr", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &target);
-    }
-    else
-    {
-        done = CryptUnprotectData(&source, nullptr, nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &target);
-    }
-
-    if (!done)
-    {
-        return QByteArray();
-    }
-
-    const QByteArray output(reinterpret_cast<const char *>(target.pbData), static_cast<qsizetype>(target.cbData));
-    SecureZeroMemory(target.pbData, target.cbData);
-    LocalFree(target.pbData);
-
-    return output;
-}
 
 /*
  * Loads the bookmarks.
@@ -559,7 +521,7 @@ void Bookmarks::load()
         return;
     }
 
-    QByteArray plain = protect(QByteArray::fromBase64(stored.toLatin1()), false);
+    QByteArray plain = AccountCrypto::decrypt(QByteArray::fromBase64(stored.toLatin1()));
     const QJsonDocument document = QJsonDocument::fromJson(plain);
     SecureZeroMemory(plain.data(), static_cast<SIZE_T>(plain.size()));
 
@@ -629,7 +591,7 @@ void Bookmarks::commit()
     else
     {
         QByteArray plain = QJsonDocument(entries).toJson(QJsonDocument::Compact);
-        const QByteArray encrypted = protect(plain, true);
+        const QByteArray encrypted = AccountCrypto::encrypt(plain);
         SecureZeroMemory(plain.data(), static_cast<SIZE_T>(plain.size()));
 
         // Never written unencrypted: on failure the last stored list stays

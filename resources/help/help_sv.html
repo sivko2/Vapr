@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Hjälp för Vapr</title>
+</head>
+<body>
+
+<h2>Välkommen till Vapr</h2>
+<p>Vapr är en <b>privat webbläsare utan spår</b>. Namnet säger vad den gör: <i style="color:{{accent}}">allt försvinner i samma stund som du stänger den</i>. Vapr håller ditt surfande i minnet, håller kakor i kort koppel, tillåter bara säkra anslutningar och får din webbläsare att se ut som alla andra Vapr.</p>
+<div class="cards">
+  <div class="card"><h3>Ingenting sparas</h3><p>Historik, kakor, cachar och webbplatsdata finns bara i minnet; endast bokmärken och VPN-profiler som du lägger till sparas. En webbplats kakor raderas så snart ingen flik visar den.</p></div>
+  <div class="card"><h3>Kakor under kontroll</h3><p>Tredjepartskakor är alltid blockerade. En webbplats egna kakor finns bara kvar medan en flik visar den. Kakbanners avvisas åt dig. Analysspårare får bara slumpmässiga lockbeten. Du kan också blockera alla kakor.</p></div>
+  <div class="card"><h3>Endast säkra anslutningar</h3><p>Okrypterad HTTP lämnar aldrig din dator. TLS 1.2 eller nyare krävs, och du kan kräva TLS 1.3.</p></div>
+  <div class="card"><h3>Privat DNS</h3><p>Namn på webbplatser slås upp via DNS över HTTPS (eller av Tor eller din VPN), aldrig av nätverkets resolver.</p></div>
+  <div class="card"><h3>Blockering före anslutning</h3><p>Annonser, spårare, kryptogrävare och skadliga domäner stoppas innan en anslutning ens öppnas.</p></div>
+  <div class="card"><h3>Ett gemensamt fingeravtryck</h3><p>Varje Vapr uppger samma allmänna webbläsarprofil, så du smälter in i stället för att sticka ut.</p></div>
+</div>
+
+<h2>Kom igång</h2>
+<p>När Vapr startar visas introt i två sekunder och sedan väntar den i <b>systemfältet</b> (ikonerna vid klockan); det privata fönstret öppnas direkt. En kort avisering berättar det och försvinner efter två sekunder. Klicka på Vapr-ikonen för att öppna huvudfönstret, eller högerklicka för menyn.</p>
+<ol>
+  <li>Skriv en adress eller sökord i adressfältet i det privata fönstret och tryck på <b>Enter</b>.</li>
+  <li>Öppna fler flikar med <b>+</b> (eller <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). Markören står redan i adressfältet, så du kan börja skriva.</li>
+  <li>Vrid <b>mushjulet</b> nedåt för att rulla ned på sidan och uppåt för att rulla tillbaka. Ett hjul som kan lutas rullar även i sidled.</li>
+  <li>När du är klar stänger du fliken eller fönstret. En webbplats kakor och data raderas så snart ingen flik visar den längre.</li>
+</ol>
+<p>I huvudfönstret öppnar <b>Ny flik</b> (eller <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) ännu en flik i det privata fönstret, och fältet högst upp öppnar en adress eller sökning i en ny flik.</p>
+<div class="callout tip">Vapr stannar inte när huvudfönstret stängs; den fortsätter i systemfältet. Använd <b>Vapr &gt; Avsluta</b> för att avsluta.</div>
+
+<h2>Det privata fönstret och dess flikar</h2>
+<p>Vapr har <b>ett enda privat fönster</b>; allt du öppnar får en egen flik i det. Sidorna ritas av Servo-motorn (en öppen källkodsmotor skriven i Rust), som håller allt i minnet.</p>
+<div class="defs">
+  <dl>
+    <dt>Flikar</dt><dd>En webbplats får behålla sina egna kakor i minnet bara medan någon av dina flikar visar den; när du stänger webbplatsens sista flik eller går någon annanstans raderas dess kakor och lagring. Tredjepartskakor är alltid blockerade. Betrodda webbplatser behåller sina kakor tills det privata fönstret stängs.</dd>
+    <dt>Popup-fönster</dt><dd>En sida som öppnas av en annan sida (en länk med nytt mål, ett inloggningsfönster) öppnas i en ny flik. Alla flikar delar samma kakor i minnet, så inloggningar fortsätter att fungera.</dd>
+    <dt>Hänglås</dt><dd>Klicka på hänglåset vid adressen för att se hur anslutningen är krypterad och vilket certifikat webbplatsen har: vem det är utfärdat till och av, hur länge det gäller och dess fingeravtryck. Certifikaten som går i god för det visas också.</dd>
+    <dt>Letterboxing</dt><dd>Sidans yta växer i steg om 200 x 100 bildpunkter med en grå marginal runt, så att fönstrets storlek inte avslöjar dig.</dd>
+    <dt>Öppna flikar</dt><dd>Huvudfönstret visar de öppna flikarna. Klicka på en för att visa den, eller på <b>Stäng</b> för att stänga den.</dd>
+    <dt>Bränn</dt><dd>Stänger det privata fönstret och alla dess flikar på en gång: flamknappen i fönstret, <b>Bränn allt</b> i huvudfönstret eller <b>Bränn alla flikar</b> i menyn <b>Vapr</b>.</dd>
+    <dt>Hämtningar</dt><dd>Vapr kan ännu inte hämta filer. Det finns inte heller någon snabbmeny eller filväljare på sidor ännu.</dd>
+  </dl>
+</div>
+<div class="callout note">Sidor ber dig aldrig om kamera, mikrofon, plats eller aviseringar: Vapr nekar varje sådan begäran.</div>
+
+<h2>Bokmärken</h2>
+<p>Klicka på <b>stjärnan</b> vid adressfältet (eller <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>) för att bokmärka den aktuella sidan. Välj ett namn och en mapp, eller skapa en ny mapp direkt. En fylld stjärna betyder att sidan redan är bokmärkt; klicka på den för att redigera eller ta bort bokmärket.</p>
+<div class="defs">
+  <dl>
+    <dt>Bokmärkesfält</dt><dd>Visar dina bokmärken och mappar under adressfältet. Klicka på ett bokmärke för att öppna det, med mittknappen för att öppna det i en ny flik, och på en mapp för att se vad som finns i den. Om fältet är för långt vrider du mushjulet över det.</dd>
+    <dt>Högerklick</dt><dd>Öppnar ett bokmärke i en ny flik, redigerar, byter namn på eller tar bort det.</dd>
+    <dt>Ordna bokmärken</dt><dd>I det privata fönstrets meny eller <b>Vapr &gt; Bokmärken</b> i huvudfönstret: lägg till bokmärken och mappar, flytta dem upp och ned, redigera dem (även för att flytta dem till en annan mapp) och ta bort dem. Ett dubbelklick öppnar ett bokmärke.</dd>
+    <dt>Dölja eller visa fältet</dt><dd>Ctrl+Skift+B eller det privata fönstrets meny.</dd>
+  </dl>
+</div>
+<div class="callout note">Bokmärken är de enda surfdata som Vapr sparar. De sparas krypterade så att andra Windows-konton inte kan läsa dem, men alla som använder ditt Windows-konto kan se dem. De tas bort när Vapr avinstalleras.</div>
+
+<h2>Kakor: blockering, betrodda webbplatser och lockbeten</h2>
+<p><b>Tredjepartskakor tillåts aldrig</b>, så en inbäddad spårare kan inte använda dem för att följa dig från webbplats till webbplats. En webbplats egna kakor behålls <b>bara i minnet, medan någon av dina flikar visar webbplatsen</b>, så att inloggningar och kundvagnar fungerar. När du stänger webbplatsens sista flik eller går någon annanstans raderas dess kakor och lagring.</p>
+<p>Om en webbplats ska minnas dig lite längre lägger du till den i <b>Betrodda webbplatser för kakor</b> i huvudfönstret (till exempel <span style="color:{{accent}}">example.com</span>; underdomäner ingår). En betrodd webbplats behåller sina kakor när du lämnar den, men fortfarande med gränser:</p>
+<ul>
+  <li>de finns bara i minnet och försvinner när det privata fönstret stängs,</li>
+  <li>de skrivs aldrig till disken,</li>
+  <li>tredjepartskakor är alltid blockerade, även för betrodda webbplatser.</li>
+</ul>
+<p>Analysspårare (till exempel Google Analytics eller Meta-pixeln) får <b>lockbeteskakor</b>: nya slumpmässiga id:n vid varje begäran. Deras skript fortsätter att fungera, men insamlade data är värdelösa. Stäng av detta i inställningarna för att blockera spårarna helt.</p>
+<h3>Blockera alla kakor</h3>
+<p>Slå på <b>Blockera alla kakor</b> i inställningarna för att neka alla kakor, även från betrodda webbplatser. Kakor i minnet raderas direkt, och analysspårare blockeras i stället för att få lockbeten.</p>
+<div class="callout note">Utan kakor kan du inte logga in eller använda en kundvagn, kakbanners kan komma tillbaka på varje sida och vissa webbplatser kan läsas in om och om igen eller inte öppnas. Stäng av inställningen igen för sådana webbplatser.</div>
+<h3>Kakbanners</h3>
+<p>Vapr besvarar kakbanners åt dig med <b>minsta möjliga samtycke</b>: den klickar på <i>Avvisa alla</i> eller <i>Endast nödvändiga</i> i vanliga banners. Svaret sparas som webbplatsens andra kakor, så bannern kommer inte tillbaka på varje sida. Det är <b>begränsat</b>:</p>
+<ul>
+  <li>det finns bara i minnet, medan en flik visar webbplatsen,</li>
+  <li>det raderas tillsammans med webbplatsens andra kakor när du stänger dess sista flik.</li>
+</ul>
+<div class="callout tip">Om en banner saknar avvisa-knapp på första skärmen svarar du själv en gång. Vapr minns svaret medan en flik visar webbplatsen.</div>
+<div class="callout ok">Ändringar av betrodda webbplatser gäller direkt, även för öppna flikar. Lita på en webbplats innan du lämnar den, annars är dess kakor redan borta.</div>
+
+<h2>Nätverksinterceptorn</h2>
+<p>All webbläsarens trafik går genom Vaprs nätverksinterceptor på din egen dator. Huvudfönstret visar direkt vad den gör, med räknare högst upp. Loggen finns bara i minnet och raderas när Vapr avslutas.</p>
+<div class="defs">
+  <dl>
+    <dt>tillåten</dt><dd>En säker anslutning öppnades. Vägen (adress eller SOCKS5) visas.</dd>
+    <dt>blockerad</dt><dd>Filtret stoppade en begäran innan en anslutning öppnades (annonser, spårare, kryptogrävare, skadlig kod eller lokala adresser), eller så nekades en behörighetsbegäran.</dd>
+    <dt>osäker</dt><dd>En okrypterad (HTTP-)begäran uppgraderades till HTTPS eller avvisades, eller så uppfyllde en server inte TLS-kravet.</dd>
+    <dt>kakor borttagna</dt><dd>En webbplats kakor och lagring raderades eftersom ingen flik visar den längre, eller så blockerades kakor (tredjeparts, eller alla om du valt det i inställningarna).</dd>
+    <dt>lockbete</dt><dd>En spårare fick lockbeteskakor i stället för riktiga.</dd>
+    <dt>session</dt><dd>Det privata fönstret öppnades eller stängdes, eller så ändrades nätverksvägen.</dd>
+    <dt>fel</dt><dd>En anslutning misslyckades, till exempel för att ett namn inte kunde slås upp.</dd>
+  </dl>
+</div>
+<p>Använd listrutan ovanför loggen för att bara visa en typ av händelser, och <b>Rensa</b> för att tömma loggen.</p>
+
+<h2>Så skyddar Vapr dig</h2>
+<div class="defs">
+  <dl>
+    <dt>Ingen lagring</dt><dd>Endast inställningar, betrodda webbplatser, dina bokmärken och dina VPN-profiler (de två sista krypterade) sparas. Kakor, HTTP-cache, lokal lagring och IndexedDB stannar i minnet. Service workers, kraschrapporter och bakgrundstjänster är avstängda. Det som motorn ändå skriver förstörs när Vapr avslutas och en gång till vid nästa start.</dd>
+    <dt>Endast HTTPS</dt><dd>Sidor över HTTP uppgraderas till HTTPS; osäkra underresurser och data utan TLS avvisas. TLS 1.2 eller nyare som standard (endast TLS 1.3 om du slår på det).</dd>
+    <dt>Privat DNS</dt><dd>DNS över HTTPS till Cloudflare eller Quad9, eller fjärr-DNS genom Tor. Med VPN svarar dess egen DNS-server inne i tunneln. Namn som pekar på din egen dator nekas (DNS-rebinding).</dd>
+    <dt>Filter för begäranden</dt><dd>En inbyggd lista stoppar annonser, spårare, kryptogrävare och skadliga domäner, i webbläsaren och en gång till i interceptorn.</dd>
+    <dt>Webbläsarens fingeravtryck</dt><dd>En enhetlig profil för alla (User-Agent, språk, skärmstorlek, maskinvara, plattform), letterboxing, svagt brus vid läsning av canvas, WebGL och ljud; WebRTC, batteri, Bluetooth, USB, HID, serieportar och enhetslistor är borttagna. Endast YouTube får veta den verkliga motorn (Servo) i User-Agent, eftersom det annars stoppar videor.</dd>
+    <dt>Isolering</dt><dd>Servo är skriven i Rust, ett minnessäkert språk, vilket utesluter många av de minnesfel som attacker bygger på.</dd>
+    <dt>Låst nätverk</dt><dd>Webbläsaren är låst till interceptorn: den har ingen annan väg till nätverket och talar aldrig med servrar för uppdateringar, telemetri eller säker surfning.</dd>
+  </dl>
+</div>
+
+<h2>Inställningar</h2>
+<p>Öppna <b>Vapr &gt; Inställningar</b> (eller menyn i systemfältet). Varje ändring gäller direkt och kommer ihåg till nästa start.</p>
+<div class="defs">
+  <dl>
+    <dt>Språk</dt><dd>Ett av Europeiska unionens 24 officiella språk. Vid första starten är det språket i Windows, eller engelska. Webbplatser ser det inte.</dd>
+    <dt>Mörkt läge</dt><dd>Växlar Vaprs fönster mellan ljust och mörkt tema.</dd>
+    <dt>Väg</dt><dd>Direkt (med DNS över HTTPS), Tor Browser (127.0.0.1:9150), Tor-tjänsten (127.0.0.1:9050), din egen SOCKS5-proxy eller den inbyggda VPN:en.</dd>
+    <dt>Resolver för DNS över HTTPS</dt><dd>Cloudflare eller Quad9, används av den direkta vägen och för att hitta servern för din VPN.</dd>
+    <dt>Strikt endast TLS 1.3</dt><dd>Av som standard, så att webbplatser med TLS 1.2 eller nyare öppnas. Slå på för att bara godta TLS 1.3; gamla webbplatser utan TLS 1.3 öppnas då inte.</dd>
+    <dt>Blockera alla kakor</dt><dd>Av som standard. Slå på för att neka alla kakor, även från betrodda webbplatser; kakor i minnet raderas direkt. Inloggning och kundvagnar slutar då fungera och vissa webbplatser kanske inte öppnas.</dd>
+    <dt>Lockbeteskakor</dt><dd>Ge analysspårare slumpmässiga lockbeten (på) eller blockera dem (av). De blockeras också medan alla kakor är blockerade.</dd>
+  </dl>
+</div>
+<p>Vapr minns också storleken på huvudfönstret och det privata fönstret och använder den nästa gång. Tills dess öppnas de med 85 % av skärmen. Bara storleken sparas, aldrig innehållet.</p>
+<p>Det finns bara ett huvudfönster: startar du Vapr igen visas den som redan körs.</p>
+
+<h2>Använda Tor</h2>
+<p>Om du vill dölja din IP-adress för webbplatserna du besöker leder du Vapr genom Tor:</p>
+<ol>
+  <li>Starta <b>Tor Browser</b> (låt den vara öppen) eller <b>Tor-tjänsten</b>.</li>
+  <li>Välj <i>Tor Browser</i> eller <i>Tor-tjänst</i> under <b>Inställningar &gt; Väg</b>.</li>
+  <li>Nya anslutningar går nu genom Tor; även webbplatsernas namn slås upp av Tor.</li>
+</ol>
+<div class="callout note">Om Tor inte körs misslyckas anslutningarna och loggen visar att SOCKS5-proxyn inte kan nås. Vapr faller aldrig tillbaka på en direkt anslutning.</div>
+
+<h2>Använda en VPN</h2>
+<p>Vapr har en inbyggd WireGuard-VPN. Den döljer din IP-adress för webbplatserna du besöker, och webbplatserna för ditt nätverk. Du behöver ett konto hos en VPN-leverantör:</p>
+<ol>
+  <li>Välj <i>VPN (inbyggd WireGuard)</i> under <b>Inställningar &gt; Väg</b> och klicka på <b>VPN-profiler...</b> och sedan <b>Lägg till profil</b>.</li>
+  <li>Välj din leverantör. Vapr visar var dess WireGuard-konfigurationsfil finns.</li>
+  <li>Hämta filen med en annan webbläsare (Vapr kan inte hämta filer) och klicka på <b>Importera fil...</b>, eller klistra in dess text.</li>
+  <li>Klicka på <b>Spara</b>. Huvudfönstret visar <i>VPN: ansluten</i> vid <b>Väg</b>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Fungerar med WireGuard-konfigurationsfilen från din kontosida. Du kan ha flera profiler, till exempel en per land.</dd>
+    <dt>ExpressVPN</dt><dd>Har inga WireGuard-filer för andra program. Anslut i stället i ExpressVPN-appen och låt vägen stå på Direkt.</dd>
+    <dt>Annat</dt><dd>Alla WireGuard-servrar fungerar, även din egen eller ditt företags.</dd>
+  </dl>
+</div>
+<div class="callout note">Endast Vapr använder denna VPN, andra program gör det inte. Om VPN-servern inte svarar ansluts ingenting: Vapr faller aldrig tillbaka på en direkt anslutning.</div>
+<div class="callout tip">Konfigurationsfilen innehåller din privata nyckel. Radera den efter importen: Vapr har en egen kopia, krypterad för ditt Windows-konto.</div>
+
+<h2>Testa efter läckor</h2>
+<p>Med oberoende testwebbplatser kan du se vad en webbplats fortfarande kan få veta om dig. Öppna dem i en flik:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: testar spårningsblockering och hur unikt fingeravtrycket är.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: detaljerade tester av WebRTC, canvas, WebGL, TLS och teckensnitt.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: jämför ditt fingeravtryck med många andra webbläsare.</dd>
+  </dl>
+</div>
+<div class="callout tip">Målet är inte ett ”unikt” resultat som ändras vid varje besök, utan ett som ser likadant ut för alla Vapr-användare.</div>
+
+<h2>Vad Vapr inte kan</h2>
+<p>Ingen webbläsare gör dig osynlig. Tänk på de här begränsningarna:</p>
+<div class="trust" level="high">Kakor, historik, cachar och webbplatsdata: bara i minnet, aldrig på disken.</div>
+<div class="trust" level="high">Ditt nätverk och din internetleverantör ser inte namnen på webbplatserna du besöker (DNS över HTTPS, Tor eller VPN).</div>
+<div class="trust" level="medium">Utan Tor eller VPN ser webbplatser fortfarande din IP-adress, och internetleverantören ser vilka IP-adresser du ansluter till.</div>
+<div class="trust" level="medium">Om du loggar in på en webbplats vet den vem du är, i varje flik som visar den.</div>
+<div class="trust" level="medium">Din tidszon och installerade teckensnitt är inte dolda, och skript i web workers ser de verkliga maskinvaruvärdena.</div>
+<div class="trust" level="low">Motorn frigör minne utan att skriva över det; skadlig kod på datorn, skärminspelare och Windows växlingsfil ligger utanför Vaprs kontroll.</div>
+
+<h2>Tangentbord och mus</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Ny flik / stäng flik.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Nästa / föregående flik.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Gå till adressfältet.</dd>
+    <dt>Ctrl+D</dt><dd>Bokmärk den här sidan eller redigera dess bokmärke.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Visa eller dölj bokmärkesfältet.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Ordna bokmärken.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Läs in igen. <b>Esc</b> stoppar inläsningen.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Bakåt / framåt.</dd>
+    <dt>Ctrl+F</dt><dd>Sök på sidan.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Zooma in / ut / verklig storlek (även på det numeriska tangentbordet). Procenttalet visas i två sekunder.</dd>
+    <dt>Ctrl+mushjul</dt><dd>Zooma in och ut; procenttalet visas även här.</dd>
+    <dt>Mushjul</dt><dd>Rullar sidan upp och ned; luta hjulet för att rulla i sidled.</dd>
+    <dt>Ctrl+,</dt><dd>Inställningar (i huvudfönstret).</dd>
+    <dt>F1</dt><dd>Den här hjälpen.</dd>
+  </dl>
+</div>
+
+<h2>Felsökning</h2>
+<div class="defs">
+  <dl>
+    <dt>”Nätverksinterceptorn körs inte”</dt><dd>Vapr kunde inte öppna sin lokala proxy. Starta om Vapr; utan interceptorn öppnas inget fönster, så ingenting kan kringgå den.</dd>
+    <dt>En webbplats läses inte in</dt><dd>Titta i interceptorns logg. En post <i>blockerad</i> visar filterregeln; en post <i>fel</i> visar varför anslutningen misslyckades.</dd>
+    <dt>En webbplats ger ett anslutningsfel</dt><dd>Om <b>Strikt endast TLS 1.3</b> är på stöder webbplatsen kanske inte TLS 1.3: stäng av det i inställningarna och läs in igen.</dd>
+    <dt>VPN ansluter inte</dt><dd>Huvudfönstret visar orsaken. Prova en annan server hos din leverantör eller hämta en ny konfigurationsfil: den gamla kan ha gått ut. Tills VPN fungerar ansluts ingenting.</dd>
+    <dt>En webbplats läses in om och om igen</dt><dd>Den kan behöva kakor. Om <b>Blockera alla kakor</b> är på stänger du av det i inställningarna och läser in igen.</dd>
+    <dt>Jag förblir inte inloggad</dt><dd>Kontrollera att <b>Blockera alla kakor</b> är av i inställningarna. Håll en flik med webbplatsen öppen eller lägg till den bland betrodda webbplatser: kakorna finns då kvar tills det privata fönstret stängs.</dd>
+    <dt>En video eller ett spel fungerar inte</dt><dd>YouTube-videor spelas upp till 1080p. Spelare som bara erbjuder WebM, VP9 eller AV1 fungerar inte. DRM (skyddad video), WebRTC och enhetsåtkomst saknas med avsikt, eftersom de kan identifiera dig.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

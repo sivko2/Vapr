@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Help voor Vapr</title>
+</head>
+<body>
+
+<h2>Welkom bij Vapr</h2>
+<p>Vapr is een <b>privébrowser zonder sporen</b>. De naam zegt wat hij doet: <i style="color:{{accent}}">alles verdwijnt zodra u hem sluit</i>. Vapr houdt uw surfgedrag in het geheugen, houdt cookies kort, staat alleen veilige verbindingen toe en laat uw browser eruitzien als elke andere Vapr.</p>
+<div class="cards">
+  <div class="card"><h3>Er wordt niets opgeslagen</h3><p>Geschiedenis, cookies, caches en sitegegevens staan alleen in het geheugen; alleen de bladwijzers en VPN-profielen die u toevoegt, worden bewaard. De cookies van een site worden gewist zodra geen tabblad die site toont.</p></div>
+  <div class="card"><h3>Cookies onder controle</h3><p>Cookies van derden worden altijd geblokkeerd. De eigen cookies van een site blijven alleen zolang een tabblad de site toont. Cookiebanners worden voor u geweigerd. Analysetrackers krijgen alleen willekeurige lokcookies. U kunt ook alle cookies blokkeren.</p></div>
+  <div class="card"><h3>Alleen veilige verbindingen</h3><p>Onversleuteld HTTP verlaat uw computer nooit. TLS 1.2 of nieuwer is vereist en u kunt TLS 1.3 eisen.</p></div>
+  <div class="card"><h3>Privé-DNS</h3><p>Namen van sites worden opgezocht via DNS over HTTPS (of door Tor of uw VPN), nooit door de resolver van uw netwerk.</p></div>
+  <div class="card"><h3>Blokkeren vóór het verbinden</h3><p>Advertenties, trackers, cryptominers en malwaredomeinen worden gestopt nog voordat er een verbinding wordt geopend.</p></div>
+  <div class="card"><h3>Eén gemeenschappelijke vingerafdruk</h3><p>Elke Vapr meldt hetzelfde algemene browserprofiel, zodat u opgaat in de massa in plaats van op te vallen.</p></div>
+</div>
+
+<h2>Aan de slag</h2>
+<p>Bij het starten toont Vapr twee seconden zijn intro en wacht daarna in het <b>systeemvak</b> (de pictogrammen naast de klok); het privévenster opent meteen. Een korte melding vertelt u dat en verdwijnt na twee seconden. Klik op het pictogram van Vapr om het hoofdvenster te openen, of klik met de rechtermuisknop voor het menu.</p>
+<ol>
+  <li>Typ een adres of zoekwoorden in de adresbalk van het privévenster en druk op <b>Enter</b>.</li>
+  <li>Open meer tabbladen met <b>+</b> (of <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). De cursor staat al in de adresbalk, dus u kunt meteen typen.</li>
+  <li>Draai het <b>muiswiel</b> omlaag om naar beneden te gaan op de pagina en omhoog om terug te gaan. Een kantelbaar wiel schuift ook opzij.</li>
+  <li>Sluit het tabblad of venster als u klaar bent. De cookies en gegevens van een site worden gewist zodra geen tabblad die nog toont.</li>
+</ol>
+<p>In het hoofdvenster opent <b>Nieuw tabblad</b> (of <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) nog een tabblad in het privévenster, en het veld bovenaan opent een adres of zoekopdracht in een nieuw tabblad.</p>
+<div class="callout tip">Het hoofdvenster sluiten stopt Vapr niet; het blijft actief in het systeemvak. Gebruik <b>Vapr &gt; Afsluiten</b> om te stoppen.</div>
+
+<h2>Het privévenster en zijn tabbladen</h2>
+<p>Vapr heeft <b>één privévenster</b>; alles wat u opent, krijgt daarin een eigen tabblad. Pagina's worden getekend door de Servo-engine (een opensource-engine geschreven in Rust), die alles in het geheugen houdt.</p>
+<div class="defs">
+  <dl>
+    <dt>Tabbladen</dt><dd>Een site mag zijn eigen cookies alleen in het geheugen houden zolang een van uw tabbladen de site toont; als u het laatste tabblad van de site sluit of ergens anders heen gaat, worden de cookies en siteopslag gewist. Cookies van derden worden altijd geblokkeerd. Vertrouwde sites houden hun cookies tot het privévenster sluit.</dd>
+    <dt>Pop-ups</dt><dd>Een pagina die door een andere pagina wordt geopend (een link met een nieuw doel, een aanmeldvenster), opent in een nieuw tabblad. Alle tabbladen delen dezelfde cookies in het geheugen, dus aanmeldingen blijven werken.</dd>
+    <dt>Hangslot</dt><dd>Klik op het hangslot naast het adres om te zien hoe de verbinding is versleuteld en welk certificaat de site heeft: aan wie en door wie het is uitgegeven, hoe lang het geldig is en de vingerafdruk ervan. Ook de certificaten die ervoor instaan worden vermeld.</dd>
+    <dt>Letterboxing</dt><dd>Het paginagebied groeit in stappen van 200 x 100 pixels met een grijze rand eromheen, zodat de grootte van uw venster u niet verraadt.</dd>
+    <dt>Open tabbladen</dt><dd>Het hoofdvenster toont de open tabbladen. Klik op een tabblad om het te tonen, of op <b>Sluiten</b> om het te sluiten.</dd>
+    <dt>Verbranden</dt><dd>Sluit het privévenster en alle tabbladen in één keer: de vlamknop in het venster, <b>Alles verbranden</b> in het hoofdvenster of <b>Alle tabbladen verbranden</b> in het menu <b>Vapr</b>.</dd>
+    <dt>Downloads</dt><dd>Vapr kan nog geen bestanden downloaden. Er is op pagina's ook nog geen contextmenu of bestandskiezer.</dd>
+  </dl>
+</div>
+<div class="callout note">Pagina's vragen u nooit om camera, microfoon, locatie of meldingen: Vapr weigert elk verzoek daartoe.</div>
+
+<h2>Bladwijzers</h2>
+<p>Klik op de <b>ster</b> naast de adresbalk (of <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>) om van de huidige pagina een bladwijzer te maken. Kies een naam en een map, of maak daar meteen een nieuwe map. Een gevulde ster betekent dat de pagina al een bladwijzer heeft; klik erop om die te bewerken of te verwijderen.</p>
+<div class="defs">
+  <dl>
+    <dt>Bladwijzerbalk</dt><dd>Toont uw bladwijzers en mappen onder de adresbalk. Klik op een bladwijzer om die te openen, met de middelste knop voor een nieuw tabblad, en op een map om te zien wat erin zit. Is de balk te lang, draai dan het muiswiel erboven.</dd>
+    <dt>Rechtermuisknop</dt><dd>Opent een bladwijzer in een nieuw tabblad, bewerkt, hernoemt of verwijdert die.</dd>
+    <dt>Bladwijzers beheren</dt><dd>In het menu van het privévenster of <b>Vapr &gt; Bladwijzers</b> in het hoofdvenster: voeg bladwijzers en mappen toe, verplaats ze omhoog en omlaag, bewerk ze (ook om ze naar een andere map te verplaatsen) en verwijder ze. Dubbelklikken opent een bladwijzer.</dd>
+    <dt>De balk verbergen of tonen</dt><dd>Ctrl+Shift+B, of het menu van het privévenster.</dd>
+  </dl>
+</div>
+<div class="callout note">Bladwijzers zijn de enige surfgegevens die Vapr bewaart. Ze worden versleuteld opgeslagen, zodat andere Windows-accounts ze niet kunnen lezen, maar iedereen die uw Windows-account gebruikt, kan ze zien. Als u Vapr verwijdert, verdwijnen ze.</div>
+
+<h2>Cookies: blokkeren, vertrouwde sites en lokcookies</h2>
+<p><b>Cookies van derden zijn nooit toegestaan</b>, dus een ingebedde tracker kan u daarmee niet van site naar site volgen. De eigen cookies van een site blijven <b>alleen in het geheugen, zolang een van uw tabbladen de site toont</b>, zodat aanmeldingen en winkelwagens werken. Als u het laatste tabblad van de site sluit of ergens anders heen gaat, worden de cookies en siteopslag gewist.</p>
+<p>Moet een site u wat langer onthouden, voeg die dan in het hoofdvenster toe aan <b>Vertrouwde sites voor cookies</b> (bijvoorbeeld <span style="color:{{accent}}">example.com</span>; subdomeinen horen erbij). Een vertrouwde site houdt zijn cookies als u weggaat, maar nog steeds met grenzen:</p>
+<ul>
+  <li>ze staan alleen in het geheugen en verdwijnen als het privévenster sluit,</li>
+  <li>ze worden nooit naar de schijf geschreven,</li>
+  <li>cookies van derden worden altijd geblokkeerd, ook bij vertrouwde sites.</li>
+</ul>
+<p>Analysetrackers (bijvoorbeeld Google Analytics of de Meta-pixel) krijgen <b>lokcookies</b>: nieuwe willekeurige kenmerken bij elk verzoek. Hun scripts blijven werken, maar de verzamelde gegevens zijn nutteloos. Zet dit uit in de instellingen om die trackers helemaal te blokkeren.</p>
+<h3>Alle cookies blokkeren</h3>
+<p>Zet <b>Alle cookies blokkeren</b> aan in de instellingen om elke cookie te weigeren, ook van vertrouwde sites. Cookies in het geheugen worden meteen gewist en analysetrackers worden geblokkeerd in plaats van lokcookies te krijgen.</p>
+<div class="callout note">Zonder cookies kunt u zich niet aanmelden en geen winkelwagen gebruiken, kunnen cookiebanners op elke pagina terugkomen en kunnen sommige sites blijven herladen of niet openen. Zet de instelling voor zulke sites weer uit.</div>
+<h3>Cookiebanners</h3>
+<p>Vapr beantwoordt cookiebanners voor u met de <b>minste toestemming</b>: het klikt bij gangbare banners op <i>Alles weigeren</i> of <i>Alleen noodzakelijk</i>. Het antwoord wordt bewaard zoals de andere cookies van de site, dus de banner komt niet op elke pagina terug. Het is <b>beperkt</b>:</p>
+<ul>
+  <li>het staat alleen in het geheugen, zolang een tabblad de site toont,</li>
+  <li>het wordt samen met de andere cookies van de site gewist als u het laatste tabblad van de site sluit.</li>
+</ul>
+<div class="callout tip">Heeft een banner op het eerste scherm geen weigerknop, geef dan één keer zelf antwoord. Vapr onthoudt het zolang een tabblad de site toont.</div>
+<div class="callout ok">Wijzigingen in de vertrouwde sites gelden meteen, ook voor tabbladen die al open zijn. Vertrouw een site voordat u weggaat, anders zijn de cookies al weg.</div>
+
+<h2>De netwerkinterceptor</h2>
+<p>Al het verkeer van de browser gaat door de netwerkinterceptor van Vapr op uw eigen computer. Het hoofdvenster toont live wat die doet, met tellers bovenaan. Het logboek staat alleen in het geheugen en wordt gewist als Vapr stopt.</p>
+<div class="defs">
+  <dl>
+    <dt>toegestaan</dt><dd>Er is een veilige verbinding geopend. De route (adres of SOCKS5) wordt getoond.</dd>
+    <dt>geblokkeerd</dt><dd>Het filter stopte een verzoek voordat er een verbinding werd geopend (advertenties, trackers, miners, malware of lokale adressen), of een verzoek om toestemming is geweigerd.</dd>
+    <dt>onveilig</dt><dd>Een onversleuteld (HTTP-)verzoek is omgezet naar HTTPS of geweigerd, of een server voldeed niet aan de TLS-eis.</dd>
+    <dt>cookies verwijderd</dt><dd>De cookies en opslag van een site zijn gewist omdat geen tabblad die nog toont, of cookies zijn geblokkeerd (van derden, of allemaal als u dat in de instellingen hebt gekozen).</dd>
+    <dt>lokcookie</dt><dd>Een tracker kreeg lokcookies in plaats van echte.</dd>
+    <dt>sessie</dt><dd>Het privévenster is geopend of gesloten, of de netwerkroute is gewijzigd.</dd>
+    <dt>fout</dt><dd>Een verbinding is mislukt, bijvoorbeeld omdat een naam niet kon worden gevonden.</dd>
+  </dl>
+</div>
+<p>Gebruik de keuzelijst boven het logboek om maar één soort gebeurtenis te tonen, en <b>Wissen</b> om het logboek te wissen.</p>
+
+<h2>Hoe Vapr u beschermt</h2>
+<div class="defs">
+  <dl>
+    <dt>Geen opslag</dt><dd>Alleen instellingen, vertrouwde sites, uw bladwijzers en uw VPN-profielen (de laatste twee versleuteld) worden bewaard. Cookies, HTTP-cache, lokale opslag en IndexedDB blijven in het geheugen. Service workers, crashrapporten en achtergronddiensten staan uit. Wat de engine toch nog schrijft, wordt vernietigd als Vapr stopt en nogmaals bij de volgende start.</dd>
+    <dt>Alleen HTTPS</dt><dd>Pagina's via HTTP worden omgezet naar HTTPS; onveilige subbronnen en niet-TLS-gegevens worden geweigerd. Standaard TLS 1.2 of nieuwer (alleen TLS 1.3 als u dat aanzet).</dd>
+    <dt>Privé-DNS</dt><dd>DNS over HTTPS naar Cloudflare of Quad9, of externe DNS via Tor. Met de VPN antwoordt de eigen DNS-server van de VPN binnen de tunnel. Namen die naar uw eigen computer verwijzen, worden geweigerd (DNS-rebinding).</dd>
+    <dt>Verzoekfilter</dt><dd>Een ingebouwde lijst stopt advertenties, trackers, cryptominers en malwaredomeinen, in de browser en nogmaals in de interceptor.</dd>
+    <dt>Browservingerafdruk</dt><dd>Eén profiel voor alle gebruikers (User-Agent, taal, schermgrootte, hardware, platform), letterboxing, lichte ruis bij het uitlezen van canvas, WebGL en audio; WebRTC, batterij, bluetooth, USB, HID, seriële poorten en apparaatlijsten zijn verwijderd. Alleen YouTube krijgt in de User-Agent de echte engine (Servo) te zien, omdat het anders video's stopt.</dd>
+    <dt>Isolatie</dt><dd>Servo is geschreven in Rust, een geheugenveilige taal, wat veel van de geheugenfouten uitsluit waar aanvallen op steunen.</dd>
+    <dt>Afgesloten netwerk</dt><dd>De browser zit vast aan de interceptor: er is geen andere weg naar het netwerk en er is nooit contact met servers voor updates, telemetrie of veilig browsen.</dd>
+  </dl>
+</div>
+
+<h2>Instellingen</h2>
+<p>Open <b>Vapr &gt; Instellingen</b> (of het menu in het systeemvak). Elke wijziging geldt meteen en wordt onthouden voor de volgende start.</p>
+<div class="defs">
+  <dl>
+    <dt>Taal</dt><dd>Een van de 24 officiële talen van de Europese Unie. Bij de eerste start is het de taal van Windows, of Engels. Websites zien de taal niet.</dd>
+    <dt>Donkere modus</dt><dd>Schakelt de vensters van Vapr tussen het lichte en het donkere thema.</dd>
+    <dt>Route</dt><dd>Direct (met DNS over HTTPS), Tor Browser (127.0.0.1:9150), de Tor-dienst (127.0.0.1:9050), uw eigen SOCKS5-proxy of de ingebouwde VPN.</dd>
+    <dt>DNS-over-HTTPS-resolver</dt><dd>Cloudflare of Quad9, gebruikt door de directe route en om de server van uw VPN te vinden.</dd>
+    <dt>Strikt alleen TLS 1.3</dt><dd>Standaard uit, zodat sites met TLS 1.2 of nieuwer openen. Zet aan om alleen TLS 1.3 te accepteren; oude sites zonder TLS 1.3 openen dan niet meer.</dd>
+    <dt>Alle cookies blokkeren</dt><dd>Standaard uit. Zet aan om elke cookie te weigeren, ook van vertrouwde sites; cookies in het geheugen worden meteen gewist. Aanmelden en winkelwagens werken dan niet meer en sommige sites openen mogelijk niet.</dd>
+    <dt>Lokcookies</dt><dd>Geef analysetrackers willekeurige lokcookies (aan) of blokkeer ze (uit). Ze worden ook geblokkeerd zolang alle cookies geblokkeerd zijn.</dd>
+  </dl>
+</div>
+<p>Vapr onthoudt ook de grootte van het hoofdvenster en het privévenster en gebruikt die de volgende keer. Tot dan openen ze op 85% van het scherm. Alleen de grootte wordt bewaard, nooit de inhoud.</p>
+<p>Er is maar één hoofdvenster: als u Vapr nogmaals start, komt de actieve Vapr naar voren.</p>
+
+<h2>Tor gebruiken</h2>
+<p>Leid Vapr via Tor om uw IP-adres te verbergen voor de sites die u bezoekt:</p>
+<ol>
+  <li>Start <b>Tor Browser</b> (laat die open) of de <b>Tor-dienst</b>.</li>
+  <li>Kies bij <b>Instellingen &gt; Route</b> <i>Tor Browser</i> of <i>Tor-dienst</i>.</li>
+  <li>Nieuwe verbindingen gaan nu via Tor; ook de namen van sites worden door Tor opgezocht.</li>
+</ol>
+<div class="callout note">Als Tor niet actief is, mislukken verbindingen en meldt het logboek dat de SOCKS5-proxy niet bereikbaar is. Vapr valt nooit terug op een directe verbinding.</div>
+
+<h2>Een VPN gebruiken</h2>
+<p>Vapr heeft een ingebouwde WireGuard-VPN. Die verbergt uw IP-adres voor de sites die u bezoekt, en de sites voor uw netwerk. U hebt een account bij een VPN-provider nodig:</p>
+<ol>
+  <li>Kies bij <b>Instellingen &gt; Route</b> <i>VPN (ingebouwde WireGuard)</i> en klik op <b>VPN-profielen...</b>, daarna op <b>Profiel toevoegen</b>.</li>
+  <li>Kies uw provider. Vapr toont waar het WireGuard-configuratiebestand te vinden is.</li>
+  <li>Download het bestand met een andere browser (Vapr kan geen bestanden downloaden) en klik op <b>Bestand importeren...</b>, of plak de tekst ervan.</li>
+  <li>Klik op <b>Opslaan</b>. Het hoofdvenster toont naast <b>Route</b> <i>VPN: verbonden</i>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Werken met het WireGuard-configuratiebestand van uw accountpagina. U kunt meerdere profielen bewaren, bijvoorbeeld één per land.</dd>
+    <dt>ExpressVPN</dt><dd>Heeft geen WireGuard-bestanden voor andere programma's. Maak verbinding in de ExpressVPN-app en laat de route op Direct staan.</dd>
+    <dt>Overig</dt><dd>Elke WireGuard-server werkt, ook die van uzelf of van uw bedrijf.</dd>
+  </dl>
+</div>
+<div class="callout note">Alleen Vapr gebruikt deze VPN, andere programma's niet. Als de VPN-server niet antwoordt, maakt niets verbinding: Vapr valt nooit terug op een directe verbinding.</div>
+<div class="callout tip">Het configuratiebestand bevat uw privésleutel. Verwijder het na het importeren: Vapr houdt een eigen kopie, versleuteld voor uw Windows-account.</div>
+
+<h2>Testen op lekken</h2>
+<p>Met onafhankelijke testsites kunt u nagaan wat een website nog over u te weten kan komen. Open ze in een tabblad:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: test het blokkeren van trackers en hoe uniek de vingerafdruk is.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: uitgebreide tests van WebRTC, canvas, WebGL, TLS en lettertypen.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: vergelijkt uw vingerafdruk met die van veel andere browsers.</dd>
+  </dl>
+</div>
+<div class="callout tip">Het doel is geen 'uniek' resultaat dat bij elk bezoek verandert, maar een resultaat dat voor elke Vapr-gebruiker hetzelfde is.</div>
+
+<h2>Wat Vapr niet kan</h2>
+<p>Geen enkele browser maakt u onzichtbaar. Houd rekening met deze grenzen:</p>
+<div class="trust" level="high">Cookies, geschiedenis, caches en sitegegevens: alleen in het geheugen, nooit op schijf.</div>
+<div class="trust" level="high">Uw netwerk en internetprovider zien de namen van de bezochte sites niet (DNS over HTTPS, Tor of VPN).</div>
+<div class="trust" level="medium">Zonder Tor of VPN zien sites nog steeds uw IP-adres, en ziet uw internetprovider met welke IP-adressen u verbinding maakt.</div>
+<div class="trust" level="medium">Als u zich aanmeldt bij een site, herkent die site u, in elk tabblad dat de site toont.</div>
+<div class="trust" level="medium">Uw tijdzone en geïnstalleerde lettertypen zijn niet verborgen, en scripts in web workers zien de echte hardwarewaarden.</div>
+<div class="trust" level="low">De engine geeft geheugen vrij zonder het te overschrijven; malware op uw computer, schermrecorders en het wisselbestand van Windows vallen buiten de controle van Vapr.</div>
+
+<h2>Toetsenbord en muis</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Nieuw tabblad / tabblad sluiten.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Volgend / vorig tabblad.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Naar de adresbalk.</dd>
+    <dt>Ctrl+D</dt><dd>Bladwijzer voor deze pagina maken of bewerken.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Bladwijzerbalk tonen of verbergen.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Bladwijzers beheren.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Vernieuwen. <b>Esc</b> stopt het laden.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Terug / vooruit.</dd>
+    <dt>Ctrl+F</dt><dd>Zoeken op pagina.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Inzoomen / uitzoomen / werkelijke grootte (ook op het numerieke toetsenblok). Het percentage wordt twee seconden getoond.</dd>
+    <dt>Ctrl+muiswiel</dt><dd>In- en uitzoomen; ook hier wordt het percentage getoond.</dd>
+    <dt>Muiswiel</dt><dd>Schuift de pagina omhoog en omlaag; kantel het wiel om opzij te schuiven.</dd>
+    <dt>Ctrl+,</dt><dd>Instellingen (in het hoofdvenster).</dd>
+    <dt>F1</dt><dd>Deze hulp.</dd>
+  </dl>
+</div>
+
+<h2>Problemen oplossen</h2>
+<div class="defs">
+  <dl>
+    <dt>'De netwerkinterceptor is niet actief'</dt><dd>Vapr kon zijn lokale proxy niet openen. Start Vapr opnieuw; zonder de interceptor opent er geen venster, dus niets kan eromheen.</dd>
+    <dt>Een site laadt niet</dt><dd>Kijk in het logboek van de interceptor. Een regel <i>geblokkeerd</i> toont de filterregel; een regel <i>fout</i> toont waarom de verbinding mislukte.</dd>
+    <dt>Een site geeft een verbindingsfout</dt><dd>Als <b>Strikt alleen TLS 1.3</b> aanstaat, ondersteunt de site misschien geen TLS 1.3: zet het uit in de instellingen en vernieuw.</dd>
+    <dt>De VPN maakt geen verbinding</dt><dd>Het hoofdvenster toont de reden. Probeer een andere server van uw aanbieder of download een nieuw configuratiebestand: het oude is misschien verlopen. Zolang de VPN niet werkt, maakt niets verbinding.</dd>
+    <dt>Een site blijft herladen</dt><dd>Misschien heeft de site cookies nodig. Als <b>Alle cookies blokkeren</b> aanstaat, zet het dan uit in de instellingen en vernieuw.</dd>
+    <dt>Ik blijf niet aangemeld</dt><dd>Controleer of <b>Alle cookies blokkeren</b> uitstaat in de instellingen. Houd een tabblad van de site open of voeg de site toe aan de vertrouwde sites: de cookies blijven dan tot het privévenster sluit.</dd>
+    <dt>Een video of spel werkt niet</dt><dd>YouTube-video's spelen tot 1080p. Spelers die alleen WebM, VP9 of AV1 aanbieden, werken niet. DRM (beveiligde video), WebRTC en toegang tot apparaten ontbreken met opzet, omdat ze u kunnen identificeren.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

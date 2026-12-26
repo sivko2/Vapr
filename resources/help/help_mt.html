@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="mt">
+<head>
+<meta charset="utf-8">
+<title>Għajnuna ta' Vapr</title>
+</head>
+<body>
+
+<h2>Merħba f'Vapr</h2>
+<p>Vapr huwa <b>browser privat bla traċċi</b>. L-isem jgħid x'jagħmel: <i style="color:{{accent}}">kollox jisparixxi fil-mument li tagħlqu</i>. Vapr iżomm l-ibbrawżjar fil-memorja, iżomm il-cookies taħt kontroll strett, jippermetti biss konnessjonijiet siguri, u jġiegħel il-browser tiegħek jidher bħal kull Vapr ieħor.</p>
+<div class="cards">
+  <div class="card"><h3>Ma jiġi ssejvjat xejn</h3><p>L-istorja, il-cookies, il-caches u d-data tas-siti jeżistu biss fil-memorja; jinżammu biss il-bookmarks u l-profili VPN li żżid int. Il-cookies ta' sit jitħassru hekk kif l-ebda tab ma turih.</p></div>
+  <div class="card"><h3>Cookies taħt kontroll</h3><p>Il-cookies ta' partijiet terzi huma dejjem imblukkati. Il-cookies tas-sit innifsu jdumu biss sakemm tab turih. Il-banners tal-cookies jiġu miċħuda f'ismek. It-trackers tal-analitika jirċievu biss lixki każwali. Tista' wkoll timblokka l-cookies kollha.</p></div>
+  <div class="card"><h3>Konnessjonijiet siguri biss</h3><p>HTTP mhux kriptat qatt ma joħroġ mill-kompjuter tiegħek. Huwa meħtieġ TLS 1.2 jew aktar ġdid, u tista' teżiġi TLS 1.3.</p></div>
+  <div class="card"><h3>DNS privat</h3><p>L-ismijiet tas-siti jitfittxu permezz ta' DNS fuq HTTPS (jew minn Tor jew mill-VPN tiegħek), qatt mis-server tal-ismijiet tan-netwerk tiegħek.</p></div>
+  <div class="card"><h3>Imblukkar qabel il-konnessjoni</h3><p>Reklami, trackers, minaturi tal-kripto u dominji malizzjużi jitwaqqfu qabel ma tinfetaħ konnessjoni.</p></div>
+  <div class="card"><h3>Marka waħda komuni</h3><p>Kull Vapr jirrapporta l-istess profil ġeneriku ta' browser, u għalhekk titħallat mal-oħrajn minflok ma tispikka.</p></div>
+</div>
+
+<h2>L-ewwel passi</h2>
+<p>Meta jibda, Vapr juri l-introduzzjoni għal żewġ sekondi u mbagħad jistenna fiż-<b>żona tan-notifiki</b> (l-ikoni ħdejn l-arloġġ); it-tieqa privata tinfetaħ mill-ewwel. Notifika qasira tgħidlek dan u tisparixxi wara żewġ sekondi. Ikklikkja l-ikona ta' Vapr biex tiftaħ it-tieqa ewlenija, jew ikklikkjaha bil-buttuna tal-lemin għall-menu.</p>
+<ol>
+  <li>Ikteb indirizz jew kliem ta' tfittxija fil-bar tal-indirizz tat-tieqa privata u agħfas <b>Enter</b>.</li>
+  <li>Iftaħ aktar tabs b'<b>+</b> (jew <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). Il-cursor ikun diġà fil-bar tal-indirizz, u għalhekk tista' tikteb mill-ewwel.</li>
+  <li>Dawwar ir-<b>rota tal-maws</b> 'l isfel biex tinżel fil-paġna u 'l fuq biex terġa' lura. Rota li titmejjel tiskrollja wkoll lejn il-ġenb.</li>
+  <li>Meta tkun lest, agħlaq it-tab jew it-tieqa. Il-cookies u d-data ta' sit jitħassru hekk kif l-ebda tab ma turih aktar.</li>
+</ol>
+<p>Fit-tieqa ewlenija, <b>Tab ġdida</b> (jew <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) jiftaħ tab oħra fit-tieqa privata, u l-kaxxa fuq nett tiftaħ indirizz jew tfittxija f'tab ġdida.</p>
+<div class="callout tip">L-għeluq tat-tieqa ewlenija ma jwaqqafx lil Vapr; ikompli fiż-żona tan-notifiki. Biex toħroġ uża <b>Vapr &gt; Oħroġ</b>.</div>
+
+<h2>It-tieqa privata u t-tabs tagħha</h2>
+<p>Vapr għandu <b>tieqa privata waħda</b>; kull ma tiftaħ jieħu t-tab tiegħu fiha. Il-paġni jpinġihom il-magna Servo (magna b'sors miftuħ miktuba f'Rust), li żżomm kollox fil-memorja.</p>
+<div class="defs">
+  <dl>
+    <dt>Tabs</dt><dd>Sit jista' jżomm il-cookies tiegħu fil-memorja biss sakemm waħda mit-tabs tiegħek turih; meta tagħlaq l-aħħar tab tas-sit jew tmur x'imkien ieħor, il-cookies u l-ħażna tiegħu jitħassru. Il-cookies ta' partijiet terzi huma dejjem imblukkati. Is-siti ta' fiduċja jżommu l-cookies tagħhom sakemm tingħalaq it-tieqa privata.</dd>
+    <dt>Pop-ups</dt><dd>Paġna miftuħa minn paġna oħra (link b'mira ġdida, tieqa tal-login) tinfetaħ f'tab ġdida. It-tabs kollha jaqsmu l-istess cookies fil-memorja, u għalhekk il-logins jibqgħu jaħdmu.</dd>
+    <dt>Katnazz</dt><dd>Ikklikkja l-katnazz ħdejn l-indirizz biex tara kif inhi kriptata l-konnessjoni u x'ċertifikat għandu s-sit: għal min u minn min inħareġ, kemm idum validu, u l-marka tiegħu. Jidhru wkoll iċ-ċertifikati li jiggarantixxuh.</dd>
+    <dt>Bordura tal-paġna</dt><dd>Iż-żona tal-paġna tikber f'passi ta' 200 x 100 pixel b'bordura griża madwarha, biex id-daqs tat-tieqa ma jikxfekx.</dd>
+    <dt>Tabs miftuħa</dt><dd>It-tieqa ewlenija telenka t-tabs miftuħa. Ikklikkja waħda biex turiha, jew agħfas <b>Agħlaq</b> biex tagħlaqha.</dd>
+    <dt>Ħruq</dt><dd>Jagħlaq f'daqqa t-tieqa privata u t-tabs kollha tagħha: il-buttuna tal-fjamma fit-tieqa, <b>Aħraq kollox</b> fit-tieqa ewlenija jew <b>Aħraq it-tabs kollha</b> fil-menu <b>Vapr</b>.</dd>
+    <dt>Downloads</dt><dd>Vapr għadu ma jistax iniżżel fajls. Fil-paġni għad m'hemmx lanqas menu tal-kuntest jew għażla ta' fajls.</dd>
+  </dl>
+</div>
+<div class="callout note">Il-paġni qatt ma jitolbuk kamera, mikrofonu, post jew notifiki: Vapr jiċħad kull talba bħal din.</div>
+
+<h2>Bookmarks</h2>
+<p>Agħfas l-<b>istilla</b> ħdejn il-bar tal-indirizz (jew <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>) biex iżżid il-paġna attwali mal-bookmarks. Agħżel isem u folder, jew oħloq folder ġdid hemm stess. Stilla mimlija tfisser li l-paġna diġà għandha bookmark; agħfasha biex teditjah jew tneħħih.</p>
+<div class="defs">
+  <dl>
+    <dt>Barra tal-bookmarks</dt><dd>Turi l-bookmarks u l-folders tiegħek taħt il-bar tal-indirizz. Ikklikkja bookmark biex tiftħu, bil-buttuna tan-nofs biex tiftħu f'tab ġdida, u folder biex tara x'fih. Jekk il-bar ikun twil wisq, dawwar ir-rota tal-maws fuqu.</dd>
+    <dt>Buttuna tal-lemin</dt><dd>Tiftaħ bookmark f'tab ġdida, teditjah, tibdillu ismu jew tneħħih.</dd>
+    <dt>Organizza l-bookmarks</dt><dd>Fil-menu tat-tieqa privata jew f'<b>Vapr &gt; Bookmarks</b> fit-tieqa ewlenija: żid bookmarks u folders, ċaqlaqhom 'il fuq u 'l isfel, editjahom (anke biex tressaqhom f'folder ieħor) u neħħihom. Klikk doppju jiftaħ bookmark.</dd>
+    <dt>Aħbi jew uri l-bar</dt><dd>Ctrl+Shift+B, jew il-menu tat-tieqa privata.</dd>
+  </dl>
+</div>
+<div class="callout note">Il-bookmarks huma l-unika data tal-ibbrawżjar li jżomm Vapr. Jiġu ssejvjati kriptati, u għalhekk kontijiet oħra tal-Windows ma jistgħux jaqrawhom, iżda kull min juża l-kont tal-Windows tiegħek jista' jarahom. Meta tneħħi l-installazzjoni ta' Vapr, jitneħħew.</div>
+
+<h2>Cookies: imblukkar, siti ta' fiduċja u lixki</h2>
+<p><b>Il-cookies ta' partijiet terzi qatt mhuma permessi</b>, u għalhekk tracker inkorporat ma jistax jużahom biex isegwik minn sit għal ieħor. Il-cookies tas-sit innifsu jinżammu <b>fil-memorja biss, sakemm waħda mit-tabs tiegħek turi s-sit</b>, biex il-logins u l-karretti tax-xiri jaħdmu. Meta tagħlaq l-aħħar tab tas-sit jew tmur x'imkien ieħor, il-cookies u l-ħażna tiegħu jitħassru.</p>
+<p>Jekk sit għandu jiftakrek ftit aktar, żidu mal-lista <b>Siti ta' fiduċja (cookies)</b> fit-tieqa ewlenija (pereżempju <span style="color:{{accent}}">example.com</span>; is-sottodominji huma inklużi). Sit ta' fiduċja jżomm il-cookies tiegħu meta titilqu, iżda xorta b'limiti:</p>
+<ul>
+  <li>jeżistu biss fil-memorja u jisparixxu meta tingħalaq it-tieqa privata,</li>
+  <li>qatt ma jinkitbu fuq id-disk,</li>
+  <li>il-cookies ta' partijiet terzi huma dejjem imblukkati, anke għal siti ta' fiduċja.</li>
+</ul>
+<p>It-trackers tal-analitika (pereżempju Google Analytics jew il-pixel ta' Meta) jirċievu <b>cookies lixka</b>: identifikaturi każwali ġodda ma' kull talba. L-iscripts tagħhom jibqgħu jaħdmu, iżda d-data miġbura ma tiswa xejn. Itfi dan fis-settings biex timblokka dawk it-trackers għalkollox.</p>
+<h3>Imblukkar tal-cookies kollha</h3>
+<p>Ixgħel <b>Ibblokka l-cookies kollha</b> fis-settings biex tirrifjuta kull cookie, anke minn siti ta' fiduċja. Il-cookies li hemm fil-memorja jitħassru mill-ewwel, u t-trackers tal-analitika jiġu mblukkati minflok ma jirċievu lixki.</p>
+<div class="callout note">Mingħajr cookies ma tistax tilloggja jew tuża karretta tax-xiri, il-banners tal-cookies jistgħu jerġgħu jitfaċċaw f'kull paġna, u xi siti jistgħu jibqgħu jerġgħu jitgħabbew jew ma jinfetħux. Erġa' itfi s-setting għal siti bħal dawn.</div>
+<h3>Banners tal-cookies</h3>
+<p>Vapr iwieġeb il-banners tal-cookies f'ismek bl-<b>inqas kunsens</b>: fil-banners komuni jikklikkja <i>Irrifjuta kollox</i> jew <i>Meħtieġa biss</i>. Ir-risposta tinżamm bħall-cookies l-oħra tas-sit, u għalhekk il-banner ma jerġax jitfaċċa f'kull paġna. Hija <b>limitata</b>:</p>
+<ul>
+  <li>tinżamm fil-memorja biss, sakemm tab turi s-sit,</li>
+  <li>titħassar flimkien mal-cookies l-oħra tas-sit meta tagħlaq l-aħħar tab tiegħu.</li>
+</ul>
+<div class="callout tip">Jekk banner ma jkollux buttuna ta' rifjut fl-ewwel skrin, wieġbu int darba. Vapr jiftakar ir-risposta sakemm tab turi s-sit.</div>
+<div class="callout ok">Il-bidliet fis-siti ta' fiduċja japplikaw mill-ewwel, anke għal tabs diġà miftuħa. Żid sit qabel ma titilqu, inkella l-cookies tiegħu jkunu diġà spiċċaw.</div>
+
+<h2>L-interċettur tan-netwerk</h2>
+<p>It-traffiku kollu tal-browser jgħaddi mill-interċettur tan-netwerk ta' Vapr fuq il-kompjuter tiegħek stess. It-tieqa ewlenija turi dirett x'inhu jagħmel, b'kontaturi fuq nett. Ir-reġistru jeżisti biss fil-memorja u jitħassar meta toħroġ minn Vapr.</p>
+<div class="defs">
+  <dl>
+    <dt>permess</dt><dd>Infetħet konnessjoni sigura. Tidher ir-rotta (indirizz jew SOCKS5).</dd>
+    <dt>imblukkat</dt><dd>Il-filtru waqqaf talba qabel ma nfetħet konnessjoni (reklami, trackers, minaturi, malware jew indirizzi lokali), jew ġiet miċħuda talba għal permess.</dd>
+    <dt>mhux sigur</dt><dd>Talba mhux kriptata (HTTP) inbidlet għal HTTPS jew ġiet miċħuda, jew server ma laħaqx ir-rekwiżit tat-TLS.</dd>
+    <dt>cookies imneħħija</dt><dd>Il-cookies u l-ħażna ta' sit tħassru għax l-ebda tab ma turih aktar, jew ġew imblukkati cookies (ta' partijiet terzi, jew kollha jekk għażilt hekk fis-settings).</dd>
+    <dt>lixka</dt><dd>Tracker irċieva cookies lixka minflok dawk veri.</dd>
+    <dt>sessjoni</dt><dd>It-tieqa privata nfetħet jew ingħalqet, jew inbidlet ir-rotta tan-netwerk.</dd>
+    <dt>żball</dt><dd>Konnessjoni falliet, pereżempju għax isem ma setax jinstab.</dd>
+  </dl>
+</div>
+<p>Uża l-lista fuq ir-reġistru biex turi tip wieħed biss ta' avvenimenti, u <b>Ħassar</b> biex tbattal ir-reġistru.</p>
+
+<h2>Kif jipproteġik Vapr</h2>
+<div class="defs">
+  <dl>
+    <dt>L-ebda ħażna</dt><dd>Jinżammu biss is-settings, is-siti ta' fiduċja, il-bookmarks u l-profili VPN (l-aħħar tnejn kriptati). Il-cookies, il-cache HTTP, il-ħażna lokali u IndexedDB jibqgħu fil-memorja. Is-service workers, ir-rapporti ta' ħsara u s-servizzi fl-isfond huma mitfija. Dak li l-magna xorta tikteb jinqered meta toħroġ minn Vapr u għal darb'oħra fil-bidu li jmiss.</dd>
+    <dt>HTTPS biss</dt><dd>Il-paġni bl-HTTP jinbidlu għal HTTPS; riżorsi sekondarji mhux siguri u data mingħajr TLS jiġu miċħuda. TLS 1.2 jew aktar ġdid b'mod awtomatiku (TLS 1.3 biss jekk tixegħlu).</dd>
+    <dt>DNS privat</dt><dd>DNS fuq HTTPS lejn Cloudflare jew Quad9, jew DNS remot minn Tor. Bil-VPN, jirrispondi s-server DNS tiegħu stess ġewwa l-mina. Ismijiet li jindikaw lejn il-kompjuter tiegħek stess jiġu miċħuda (DNS rebinding).</dd>
+    <dt>Filtru tat-talbiet</dt><dd>Lista inkorporata twaqqaf reklami, trackers, minaturi tal-kripto u dominji malizzjużi, fil-browser u għal darb'oħra fl-interċettur.</dd>
+    <dt>Marka tal-browser</dt><dd>Profil uniformi għal kulħadd (User-Agent, lingwa, daqs tal-iskrin, hardware, pjattaforma), bordura tal-paġna, storbju ħafif fil-qari ta' canvas, WebGL u awdjo; tneħħew WebRTC, batterija, Bluetooth, USB, HID, portijiet serjali u listi tal-apparat. YouTube biss isir jaf il-magna vera (Servo) mill-User-Agent, għax inkella jwaqqaf il-vidjos.</dd>
+    <dt>Iżolament</dt><dd>Servo hija miktuba f'Rust, lingwa sigura fil-memorja, u dan jeskludi ħafna mill-iżbalji tal-memorja li fuqhom jiddependu l-attakki.</dd>
+    <dt>Netwerk magħluq</dt><dd>Il-browser huwa marbut mal-interċettur: m'għandux triq oħra lejn in-netwerk u qatt ma jikkuntattja servers ta' aġġornamenti, telemetrija jew ibbrawżjar sigur.</dd>
+  </dl>
+</div>
+
+<h2>Settings</h2>
+<p>Iftaħ <b>Vapr &gt; Settings</b> (jew il-menu fiż-żona tan-notifiki). Kull bidla tapplika mill-ewwel u tibqa' mfakkra għall-bidu li jmiss.</p>
+<div class="defs">
+  <dl>
+    <dt>Lingwa</dt><dd>Waħda mill-24 lingwa uffiċjali tal-Unjoni Ewropea. Fl-ewwel bidu tkun il-lingwa tal-Windows, jew l-Ingliż. Is-siti web ma jarawhiex.</dd>
+    <dt>Modalità skura</dt><dd>Jaqleb it-twieqi ta' Vapr bejn it-tema ċara u dik skura.</dd>
+    <dt>Rotta</dt><dd>Diretta (b'DNS fuq HTTPS), Tor Browser (127.0.0.1:9150), is-servizz Tor (127.0.0.1:9050), proxy SOCKS5 tiegħek stess jew il-VPN inkorporat.</dd>
+    <dt>Servizz DNS fuq HTTPS</dt><dd>Cloudflare jew Quad9; tużah ir-rotta diretta u jintuża biex jinstab is-server tal-VPN tiegħek.</dd>
+    <dt>Strettament TLS 1.3 biss</dt><dd>Mitfi b'mod awtomatiku, biex jinfetħu siti b'TLS 1.2 jew aktar ġdid. Ixgħel biex taċċetta TLS 1.3 biss; siti antiki mingħajr TLS 1.3 imbagħad ma jinfetħux.</dd>
+    <dt>Ibblokka l-cookies kollha</dt><dd>Mitfi b'mod awtomatiku. Ixgħel biex tirrifjuta kull cookie, anke minn siti ta' fiduċja; il-cookies fil-memorja jitħassru mill-ewwel. Il-logins u l-karretti mbagħad ma jaħdmux, u xi siti jistgħu ma jinfetħux.</dd>
+    <dt>Cookies lixka</dt><dd>Agħti lixki każwali lit-trackers tal-analitika (mixgħul) jew imblukkahom (mitfi). Huma mblukkati wkoll sakemm il-cookies kollha jkunu mblukkati.</dd>
+  </dl>
+</div>
+<p>Vapr jiftakar ukoll id-daqs tat-tieqa ewlenija u ta' dik privata u jużah id-darba li jmiss. Sa dakinhar jinfetħu bi 85% tal-iskrin. Jinżamm id-daqs biss, qatt il-kontenut.</p>
+<p>Hemm tieqa ewlenija waħda biss: jekk terġa' tibda Vapr, jitla' fuq quddiem dak li diġà qed jaħdem.</p>
+
+<h2>L-użu ta' Tor</h2>
+<p>Biex taħbi l-indirizz IP tiegħek mis-siti li żżur, għaddi lil Vapr minn Tor:</p>
+<ol>
+  <li>Ibda <b>Tor Browser</b> (żommu miftuħ) jew is-<b>servizz Tor</b>.</li>
+  <li>F'<b>Settings &gt; Rotta</b> agħżel <i>Tor Browser</i> jew <i>Servizz Tor</i>.</li>
+  <li>Il-konnessjonijiet ġodda issa jgħaddu minn Tor; l-ismijiet tas-siti jsibhom Tor ukoll.</li>
+</ol>
+<div class="callout note">Jekk Tor ma jkunx qed jaħdem, il-konnessjonijiet ifallu u r-reġistru jgħid li l-proxy SOCKS5 ma jistax jintlaħaq. Vapr qatt ma jmur lura għal konnessjoni diretta.</div>
+
+<h2>L-użu ta' VPN</h2>
+<p>Vapr għandu VPN WireGuard inkorporat. Jaħbi l-indirizz IP tiegħek mis-siti li żżur, u s-siti min-netwerk tiegħek. Għandek bżonn kont ma' fornitur ta' VPN:</p>
+<ol>
+  <li>F'<b>Settings &gt; Rotta</b> agħżel <i>VPN (WireGuard inkorporat)</i> u agħfas <b>Profili VPN...</b>, imbagħad <b>Żid profil</b>.</li>
+  <li>Agħżel il-fornitur tiegħek. Vapr juri fejn jinsab il-fajl ta' konfigurazzjoni WireGuard tiegħu.</li>
+  <li>Niżżel il-fajl b'browser ieħor (Vapr ma jistax iniżżel fajls) u agħfas <b>Importa fajl...</b>, jew waħħal it-test tiegħu.</li>
+  <li>Agħfas <b>Issejvja</b>. It-tieqa ewlenija turi <i>VPN: ikkonnettjat</i> ħdejn <b>Rotta</b>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Jaħdmu bil-fajl ta' konfigurazzjoni WireGuard mill-paġna tal-kont tiegħek. Tista' żżomm diversi profili, pereżempju wieħed għal kull pajjiż.</dd>
+    <dt>ExpressVPN</dt><dd>M'għandux fajls WireGuard għal programmi oħra. Minflok ikkonnettja l-app ta' ExpressVPN u ħalli r-rotta fuq Diretta.</dd>
+    <dt>Oħrajn</dt><dd>Jaħdem kull server WireGuard, anke tiegħek stess jew tal-kumpanija tiegħek.</dd>
+  </dl>
+</div>
+<div class="callout note">Vapr biss juża din il-VPN, programmi oħra le. Jekk is-server tal-VPN ma jirrispondix, ma jikkonnettja xejn: Vapr qatt ma jmur lura għal konnessjoni diretta.</div>
+<div class="callout tip">Il-fajl ta' konfigurazzjoni fih iċ-ċavetta privata tiegħek. Ħassru wara l-importazzjoni: Vapr iżomm kopja tiegħu stess, kriptata għall-kont tal-Windows tiegħek.</div>
+
+<h2>Ittestja għal telf ta' data</h2>
+<p>B'siti tat-test indipendenti tista' tiċċekkja x'jista' jsir jaf sit dwarek. Iftaħhom f'tab:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: jittestja l-imblukkar tat-trackers u kemm hi unika l-marka.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: testijiet dettaljati ta' WebRTC, canvas, WebGL, TLS u fonts.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: iqabbel il-marka tiegħek ma' ħafna browsers oħra.</dd>
+  </dl>
+</div>
+<div class="callout tip">L-għan mhuwiex riżultat "uniku" li jinbidel ma' kull żjara, iżda wieħed li jkun l-istess għall-utenti kollha ta' Vapr.</div>
+
+<h2>X'ma jistax jagħmel Vapr</h2>
+<p>L-ebda browser ma jagħmlek inviżibbli. Żomm f'moħħok dawn il-limiti:</p>
+<div class="trust" level="high">Cookies, storja, caches u data tas-siti: fil-memorja biss, qatt fuq id-disk.</div>
+<div class="trust" level="high">In-netwerk u l-fornitur tal-internet tiegħek ma jarawx l-ismijiet tas-siti li żżur (DNS fuq HTTPS, Tor jew VPN).</div>
+<div class="trust" level="medium">Mingħajr Tor jew VPN, is-siti xorta jaraw l-indirizz IP tiegħek, u l-fornitur tal-internet jara ma' liema indirizzi IP tikkonnettja.</div>
+<div class="trust" level="medium">Jekk tilloggja f'sit, dak is-sit jagħrfek f'kull tab li turih.</div>
+<div class="trust" level="medium">Iż-żona tal-ħin u l-fonts installati mhumiex moħbija, u l-iscripts f'web workers jaraw il-valuri veri tal-hardware.</div>
+<div class="trust" level="low">Il-magna teħles il-memorja mingħajr ma tikteb fuqha; malware fuq il-kompjuter tiegħek, reġistraturi tal-iskrin u l-paging file tal-Windows huma barra mill-kontroll ta' Vapr.</div>
+
+<h2>Tastiera u maws</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Tab ġdida / agħlaq it-tab.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>It-tab li jmiss / ta' qabel.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Mur fil-bar tal-indirizz.</dd>
+    <dt>Ctrl+D</dt><dd>Żid din il-paġna mal-bookmarks jew editja l-bookmark tagħha.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Uri jew aħbi l-bar tal-bookmarks.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Organizza l-bookmarks.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Erġa' għabbi. <b>Esc</b> iwaqqaf it-tagħbija.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Lura / 'il quddiem.</dd>
+    <dt>Ctrl+F</dt><dd>Fittex fil-paġna.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Kabbar / ċekken / daqs reali (anke fuq it-tastiera numerika). Il-perċentwal jidher għal żewġ sekondi.</dd>
+    <dt>Ctrl+rota tal-maws</dt><dd>Kabbar u ċekken; il-perċentwal jidher hawn ukoll.</dd>
+    <dt>Rota tal-maws</dt><dd>Tiskrollja l-paġna 'l fuq u 'l isfel; mejjel ir-rota biex tiskrollja lejn il-ġenb.</dd>
+    <dt>Ctrl+,</dt><dd>Settings (fit-tieqa ewlenija).</dd>
+    <dt>F1</dt><dd>Din l-għajnuna.</dd>
+  </dl>
+</div>
+
+<h2>Soluzzjoni tal-problemi</h2>
+<div class="defs">
+  <dl>
+    <dt>"L-interċettur tan-netwerk mhux qed jaħdem"</dt><dd>Vapr ma setax jiftaħ il-proxy lokali tiegħu. Erġa' ibda Vapr; mingħajr l-interċettur ma tinfetaħ l-ebda tieqa, u għalhekk xejn ma jista' jevitah.</dd>
+    <dt>Sit ma jitgħabbiex</dt><dd>Ħares lejn ir-reġistru tal-interċettur. Entrata <i>imblukkat</i> turi r-regola tal-filtru; entrata <i>żball</i> turi għaliex falliet il-konnessjoni.</dd>
+    <dt>Sit jagħti żball ta' konnessjoni</dt><dd>Jekk <b>Strettament TLS 1.3 biss</b> ikun mixgħul, is-sit jista' ma jappoġġjax TLS 1.3: itfih fis-settings u erġa' għabbi.</dd>
+    <dt>Il-VPN ma jikkonnettjax</dt><dd>It-tieqa ewlenija turi r-raġuni. Ipprova server ieħor tal-fornitur tiegħek, jew niżżel fajl ta' konfigurazzjoni ġdid: il-qadim jista' jkun skada. Sakemm il-VPN jaħdem, ma jikkonnettja xejn.</dd>
+    <dt>Sit jibqa' jerġa' jitgħabba</dt><dd>Jista' jkollu bżonn il-cookies. Jekk <b>Ibblokka l-cookies kollha</b> ikun mixgħul, itfih fis-settings u erġa' għabbi.</dd>
+    <dt>Ma nibqax illoggjat</dt><dd>Iċċekkja li <b>Ibblokka l-cookies kollha</b> ikun mitfi fis-settings. Żomm tab tas-sit miftuħa, jew żid is-sit mas-siti ta' fiduċja: il-cookies tiegħu mbagħad jibqgħu sakemm tingħalaq it-tieqa privata.</dd>
+    <dt>Vidjo jew logħba ma jaħdmux</dt><dd>Il-vidjos ta' YouTube jaħdmu sa 1080p. Players li joffru biss WebM, VP9 jew AV1 ma jaħdmux. DRM (vidjo protett), WebRTC u l-aċċess għall-apparat huma nieqsa apposta, għax jistgħu jidentifikawk.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

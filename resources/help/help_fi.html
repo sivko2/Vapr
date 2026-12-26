@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Vaprin ohje</title>
+</head>
+<body>
+
+<h2>Tervetuloa Vapriin</h2>
+<p>Vapr on <b>yksityinen selain, joka ei jätä jälkiä</b>. Nimi kertoo, mitä se tekee: <i style="color:{{accent}}">kaikki katoaa sillä hetkellä, kun suljet sen</i>. Vapr pitää selaamisen muistissa, rajoittaa evästeitä tiukasti, sallii vain suojatut yhteydet ja saa selaimesi näyttämään samalta kuin mikä tahansa muu Vapr.</p>
+<div class="cards">
+  <div class="card"><h3>Mitään ei tallenneta</h3><p>Historia, evästeet, välimuistit ja sivustojen tiedot ovat vain muistissa; vain lisäämäsi kirjanmerkit ja VPN-profiilit säilyvät. Sivuston evästeet poistetaan heti, kun mikään välilehti ei näytä sitä.</p></div>
+  <div class="card"><h3>Evästeet hallinnassa</h3><p>Kolmannen osapuolen evästeet estetään aina. Sivuston omat evästeet säilyvät vain niin kauan kuin jokin välilehti näyttää sivuston. Evästeilmoitukset hylätään puolestasi. Analytiikkaseuraimet saavat vain satunnaisia harhautuksia. Voit myös estää kaikki evästeet.</p></div>
+  <div class="card"><h3>Vain suojatut yhteydet</h3><p>Salaamaton HTTP ei koskaan lähde tietokoneeltasi. TLS 1.2 tai uudempi vaaditaan, ja voit vaatia TLS 1.3:n.</p></div>
+  <div class="card"><h3>Yksityinen DNS</h3><p>Sivustojen nimet haetaan DNS:llä HTTPS:n yli (tai Torin tai VPN:si kautta), ei koskaan verkkosi nimipalvelimelta.</p></div>
+  <div class="card"><h3>Esto ennen yhteyttä</h3><p>Mainokset, seuraimet, kryptolouhijat ja haitalliset verkkotunnukset pysäytetään ennen kuin yhteyttä edes avataan.</p></div>
+  <div class="card"><h3>Yksi yhteinen sormenjälki</h3><p>Jokainen Vapr ilmoittaa saman yleisen selainprofiilin, joten sulaudut joukkoon etkä erotu siitä.</p></div>
+</div>
+
+<h2>Aloittaminen</h2>
+<p>Käynnistyessään Vapr näyttää esittelyn kahden sekunnin ajan ja jää sitten <b>ilmoitusalueelle</b> (kellon vieressä olevat kuvakkeet); yksityinen ikkuna avautuu heti. Lyhyt ilmoitus kertoo siitä ja katoaa kahden sekunnin kuluttua. Avaa pääikkuna napsauttamalla Vaprin kuvaketta tai valikko napsauttamalla sitä hiiren oikealla painikkeella.</p>
+<ol>
+  <li>Kirjoita osoite tai hakusanoja yksityisen ikkunan osoiteriville ja paina <b>Enter</b>.</li>
+  <li>Avaa lisää välilehtiä painikkeella <b>+</b> (tai <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). Kohdistin on jo osoiterivillä, joten voit alkaa kirjoittaa.</li>
+  <li>Vieritä sivua alas pyörittämällä <b>hiiren rullaa</b> alaspäin ja takaisin pyörittämällä ylöspäin. Kallistuva rulla vierittää myös sivusuunnassa.</li>
+  <li>Kun olet valmis, sulje välilehti tai ikkuna. Sivuston evästeet ja tiedot poistetaan heti, kun mikään välilehti ei enää näytä sitä.</li>
+</ol>
+<p>Pääikkunassa <b>Uusi välilehti</b> (tai <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) avaa uuden välilehden yksityiseen ikkunaan, ja yläreunan kenttä avaa osoitteen tai haun uuteen välilehteen.</p>
+<div class="callout tip">Pääikkunan sulkeminen ei pysäytä Vapria, vaan se jatkaa ilmoitusalueella. Lopeta valitsemalla <b>Vapr &gt; Lopeta</b>.</div>
+
+<h2>Yksityinen ikkuna ja sen välilehdet</h2>
+<p>Vaprissa on <b>yksi yksityinen ikkuna</b>; kaikki avaamasi saa siinä oman välilehden. Sivut piirtää Servo-moottori (Rust-kielellä kirjoitettu avoimen lähdekoodin moottori), joka pitää kaiken muistissa.</p>
+<div class="defs">
+  <dl>
+    <dt>Välilehdet</dt><dd>Sivusto saa pitää omat evästeensä muistissa vain niin kauan kuin jokin välilehtesi näyttää sen; kun suljet sivuston viimeisen välilehden tai siirryt muualle, sen evästeet ja tallennetut tiedot poistetaan. Kolmannen osapuolen evästeet estetään aina. Luotetut sivustot pitävät evästeensä, kunnes yksityinen ikkuna suljetaan.</dd>
+    <dt>Ponnahdusikkunat</dt><dd>Toisen sivun avaama sivu (linkki uuteen kohteeseen, kirjautumisikkuna) avautuu uuteen välilehteen. Kaikki välilehdet käyttävät samoja muistissa olevia evästeitä, joten kirjautumiset toimivat edelleen.</dd>
+    <dt>Lukko</dt><dd>Napsauta osoitteen vieressä olevaa lukkoa nähdäksesi, miten yhteys on salattu ja millainen varmenne sivustolla on: kenelle ja kenen toimesta se on myönnetty, kuinka kauan se on voimassa ja mikä on sen sormenjälki. Myös sen takaavat varmenteet näytetään.</dd>
+    <dt>Sivun reunus</dt><dd>Sivun alue kasvaa 200 x 100 kuvapisteen askelin, ja sen ympärillä on harmaa reunus, jotta ikkunan koko ei paljasta sinua.</dd>
+    <dt>Avoimet välilehdet</dt><dd>Pääikkuna luettelee avoimet välilehdet. Näytä välilehti napsauttamalla sitä tai sulje se painikkeella <b>Sulje</b>.</dd>
+    <dt>Poltto</dt><dd>Sulkee yksityisen ikkunan ja kaikki sen välilehdet kerralla: ikkunan liekkipainike, pääikkunan <b>Polta kaikki</b> tai <b>Vapr</b>-valikon <b>Polta kaikki välilehdet</b>.</dd>
+    <dt>Lataukset</dt><dd>Vapr ei vielä osaa ladata tiedostoja. Sivuilla ei ole vielä myöskään pikavalikkoa eikä tiedostonvalitsinta.</dd>
+  </dl>
+</div>
+<div class="callout note">Sivut eivät koskaan pyydä sinulta kameraa, mikrofonia, sijaintia tai ilmoituksia: Vapr hylkää kaikki tällaiset pyynnöt.</div>
+
+<h2>Kirjanmerkit</h2>
+<p>Lisää nykyinen sivu kirjanmerkkeihin painamalla osoiterivin vieressä olevaa <b>tähteä</b> (tai <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>). Valitse nimi ja kansio tai luo samalla uusi kansio. Täytetty tähti tarkoittaa, että sivu on jo kirjanmerkeissä; muokkaa tai poista kirjanmerkki painamalla sitä.</p>
+<div class="defs">
+  <dl>
+    <dt>Kirjanmerkkipalkki</dt><dd>Näyttää kirjanmerkit ja kansiot osoiterivin alla. Avaa kirjanmerkki napsauttamalla sitä, avaa se uuteen välilehteen keskipainikkeella ja katso kansion sisältö napsauttamalla kansiota. Jos palkki on liian pitkä, pyöritä hiiren rullaa sen päällä.</dd>
+    <dt>Oikea painike</dt><dd>Avaa kirjanmerkin uuteen välilehteen, muokkaa sitä, nimeää sen uudelleen tai poistaa sen.</dd>
+    <dt>Järjestä kirjanmerkkejä</dt><dd>Yksityisen ikkunan valikossa tai pääikkunan kohdassa <b>Vapr &gt; Kirjanmerkit</b>: lisää kirjanmerkkejä ja kansioita, siirrä niitä ylös ja alas, muokkaa niitä (myös siirtääksesi ne toiseen kansioon) ja poista niitä. Kaksoisnapsautus avaa kirjanmerkin.</dd>
+    <dt>Palkin piilottaminen tai näyttäminen</dt><dd>Ctrl+Vaihto+B tai yksityisen ikkunan valikko.</dd>
+  </dl>
+</div>
+<div class="callout note">Kirjanmerkit ovat ainoat selaustiedot, jotka Vapr säilyttää. Ne tallennetaan salattuina, joten muut Windows-tilit eivät voi lukea niitä, mutta jokainen, joka käyttää Windows-tiliäsi, voi nähdä ne. Vaprin asennuksen poistaminen poistaa ne.</div>
+
+<h2>Evästeet: esto, luotetut sivustot ja harhautukset</h2>
+<p><b>Kolmannen osapuolen evästeitä ei sallita koskaan</b>, joten upotettu seurain ei voi niiden avulla seurata sinua sivustolta toiselle. Sivuston omat evästeet säilyvät <b>vain muistissa, niin kauan kuin jokin välilehtesi näyttää sivuston</b>, joten kirjautumiset ja ostoskorit toimivat. Kun suljet sivuston viimeisen välilehden tai siirryt muualle, sen evästeet ja tallennetut tiedot poistetaan.</p>
+<p>Jos sivuston pitää muistaa sinut hieman pidempään, lisää se pääikkunassa kohtaan <b>Luotetut sivustot (evästeet)</b> (esimerkiksi <span style="color:{{accent}}">example.com</span>; aliverkkotunnukset sisältyvät siihen). Luotettu sivusto pitää evästeensä, kun poistut siltä, mutta silti rajoituksin:</p>
+<ul>
+  <li>ne ovat vain muistissa ja katoavat, kun yksityinen ikkuna suljetaan,</li>
+  <li>niitä ei koskaan kirjoiteta levylle,</li>
+  <li>kolmannen osapuolen evästeet estetään aina, myös luotetuilla sivustoilla.</li>
+</ul>
+<p>Analytiikkaseuraimet (esimerkiksi Google Analytics tai Metan pikseli) saavat <b>harhautusevästeitä</b>: uudet satunnaiset tunnisteet jokaisessa pyynnössä. Niiden komentosarjat toimivat edelleen, mutta kerätyt tiedot ovat hyödyttömiä. Jos haluat estää nämä seuraimet kokonaan, poista toiminto käytöstä asetuksissa.</p>
+<h3>Kaikkien evästeiden estäminen</h3>
+<p>Ota asetuksissa käyttöön <b>Estä kaikki evästeet</b>, jos haluat hylätä kaikki evästeet, myös luotettujen sivustojen. Muistissa olevat evästeet poistetaan heti, ja analytiikkaseuraimet estetään sen sijaan, että ne saisivat harhautuksia.</p>
+<div class="callout note">Ilman evästeitä et voi kirjautua sisään tai käyttää ostoskoria, evästeilmoitukset voivat palata joka sivulla ja jotkin sivustot voivat latautua jatkuvasti uudelleen tai jäädä avautumatta. Poista asetus taas käytöstä tällaisia sivustoja varten.</div>
+<h3>Evästeilmoitukset</h3>
+<p>Vapr vastaa evästeilmoituksiin puolestasi <b>mahdollisimman suppealla suostumuksella</b>: tavallisissa ilmoituksissa se valitsee <i>Hylkää kaikki</i> tai <i>Vain välttämättömät</i>. Vastaus säilyy kuten sivuston muut evästeet, joten ilmoitus ei palaa joka sivulla. Se on <b>rajoitettu</b>:</p>
+<ul>
+  <li>se on vain muistissa, niin kauan kuin välilehti näyttää sivuston,</li>
+  <li>se poistetaan sivuston muiden evästeiden kanssa, kun suljet sivuston viimeisen välilehden.</li>
+</ul>
+<div class="callout tip">Jos ilmoituksen ensimmäisessä näkymässä ei ole hylkäyspainiketta, vastaa itse kerran. Vapr muistaa vastauksen niin kauan kuin välilehti näyttää sivuston.</div>
+<div class="callout ok">Luotettujen sivustojen muutokset tulevat voimaan heti, myös avoimissa välilehdissä. Merkitse sivusto luotetuksi ennen kuin poistut siltä, muuten sen evästeet ovat jo kadonneet.</div>
+
+<h2>Verkkosieppari</h2>
+<p>Kaikki selaimen liikenne kulkee Vaprin verkkosiepparin kautta omalla tietokoneellasi. Pääikkuna näyttää reaaliajassa, mitä se tekee, ja yläreunassa on laskurit. Loki on vain muistissa ja poistetaan, kun Vapr lopetetaan.</p>
+<div class="defs">
+  <dl>
+    <dt>sallittu</dt><dd>Suojattu yhteys avattiin. Reitti (osoite tai SOCKS5) näytetään.</dd>
+    <dt>estetty</dt><dd>Suodatin pysäytti pyynnön ennen yhteyden avaamista (mainokset, seuraimet, louhijat, haittaohjelmat tai paikalliset osoitteet), tai lupapyyntö hylättiin.</dd>
+    <dt>suojaamaton</dt><dd>Salaamaton (HTTP) pyyntö vaihdettiin HTTPS:ään tai hylättiin, tai palvelin ei täyttänyt TLS-vaatimusta.</dd>
+    <dt>evästeet poistettu</dt><dd>Sivuston evästeet ja tiedot poistettiin, koska mikään välilehti ei enää näytä sitä, tai evästeitä estettiin (kolmannen osapuolen tai kaikki, jos valitsit niin asetuksissa).</dd>
+    <dt>harhautus</dt><dd>Seurain sai harhautusevästeitä oikeiden sijaan.</dd>
+    <dt>istunto</dt><dd>Yksityinen ikkuna avattiin tai suljettiin, tai verkkoreitti vaihtui.</dd>
+    <dt>virhe</dt><dd>Yhteys epäonnistui, esimerkiksi koska nimeä ei voitu selvittää.</dd>
+  </dl>
+</div>
+<p>Näytä vain yhdenlaiset tapahtumat lokin yläpuolella olevasta luettelosta ja tyhjennä loki painikkeella <b>Tyhjennä</b>.</p>
+
+<h2>Miten Vapr suojaa sinua</h2>
+<div class="defs">
+  <dl>
+    <dt>Ei tallennusta</dt><dd>Vain asetukset, luotetut sivustot, kirjanmerkit ja VPN-profiilit säilyvät (kaksi viimeistä salattuina). Evästeet, HTTP-välimuisti, paikallinen tallennustila ja IndexedDB pysyvät muistissa. Service workerit, kaatumisraportit ja taustapalvelut ovat pois käytöstä. Mitä moottori silti kirjoittaa, tuhotaan Vaprin lopetuksessa ja uudelleen seuraavassa käynnistyksessä.</dd>
+    <dt>Vain HTTPS</dt><dd>HTTP-sivut vaihdetaan HTTPS:ään; suojaamattomat aliresurssit ja TLS:ttömät tiedot hylätään. Oletuksena TLS 1.2 tai uudempi (vain TLS 1.3, jos otat sen käyttöön).</dd>
+    <dt>Yksityinen DNS</dt><dd>DNS HTTPS:n yli Cloudflarelle tai Quad9:lle tai etä-DNS Torin kautta. VPN:ää käytettäessä sen oma DNS-palvelin vastaa tunnelin sisällä. Omaan tietokoneeseesi osoittavat nimet hylätään (DNS rebinding).</dd>
+    <dt>Pyyntösuodatin</dt><dd>Sisäinen luettelo pysäyttää mainokset, seuraimet, kryptolouhijat ja haitalliset verkkotunnukset selaimessa ja vielä kerran siepparissa.</dd>
+    <dt>Selaimen sormenjälki</dt><dd>Yhtenäinen profiili kaikille (User-Agent, kieli, näytön koko, laitteisto, alusta), sivun reunus sekä lievä kohina canvasin, WebGL:n ja äänen lukemisessa; WebRTC, akku, Bluetooth, USB, HID, sarjaportit ja laiteluettelot on poistettu. Vain YouTube saa User-Agentista tietää todellisen moottorin (Servo), koska muuten se pysäyttää videot.</dd>
+    <dt>Eristys</dt><dd>Servo on kirjoitettu Rustilla, muistiturvallisella kielellä, mikä sulkee pois monet muistivirheistä, joihin hyökkäykset perustuvat.</dd>
+    <dt>Lukittu verkko</dt><dd>Selain on sidottu sieppariin: sillä ei ole muuta tietä verkkoon, eikä se koskaan ota yhteyttä päivitys-, telemetria- tai turvallisen selauksen palvelimiin.</dd>
+  </dl>
+</div>
+
+<h2>Asetukset</h2>
+<p>Avaa <b>Vapr &gt; Asetukset</b> (tai ilmoitusalueen valikko). Jokainen muutos tulee voimaan heti ja muistetaan seuraavaa käynnistystä varten.</p>
+<div class="defs">
+  <dl>
+    <dt>Kieli</dt><dd>Yksi Euroopan unionin 24 virallisesta kielestä. Ensimmäisellä käynnistyksellä se on Windowsin kieli tai englanti. Sivustot eivät näe sitä.</dd>
+    <dt>Tumma tila</dt><dd>Vaihtaa Vaprin ikkunat vaalean ja tumman teeman välillä.</dd>
+    <dt>Reitti</dt><dd>Suora (DNS HTTPS:n yli), Tor Browser (127.0.0.1:9150), Tor-palvelu (127.0.0.1:9050), oma SOCKS5-välityspalvelin tai sisäänrakennettu VPN.</dd>
+    <dt>DNS HTTPS:n yli -palvelu</dt><dd>Cloudflare tai Quad9; suora reitti ja VPN-palvelimesi haku käyttävät sitä.</dd>
+    <dt>Tiukasti vain TLS 1.3</dt><dd>Oletuksena pois käytöstä, jotta TLS 1.2:ta tai uudempaa käyttävät sivustot avautuvat. Ota käyttöön, jos haluat hyväksyä vain TLS 1.3:n; vanhat sivustot ilman TLS 1.3:a eivät silloin avaudu.</dd>
+    <dt>Estä kaikki evästeet</dt><dd>Oletuksena pois käytöstä. Ota käyttöön, jos haluat hylätä kaikki evästeet, myös luotettujen sivustojen; muistissa olevat evästeet poistetaan heti. Kirjautuminen ja ostoskorit lakkaavat toimimasta, eivätkä jotkin sivustot ehkä avaudu.</dd>
+    <dt>Harhautusevästeet</dt><dd>Anna analytiikkaseuraimille satunnaisia harhautuksia (käytössä) tai estä ne (pois). Ne estetään myös silloin, kun kaikki evästeet on estetty.</dd>
+  </dl>
+</div>
+<p>Vapr muistaa myös pääikkunan ja yksityisen ikkunan koon ja käyttää sitä seuraavalla kerralla. Siihen asti ne avautuvat 85 prosentin kokoisina näytöstä. Vain koko säilyy, ei koskaan sisältö.</p>
+<p>Pääikkunoita on vain yksi: uusi käynnistys tuo käynnissä olevan Vaprin esiin.</p>
+
+<h2>Torin käyttö</h2>
+<p>Jos haluat piilottaa IP-osoitteesi sivustoilta, ohjaa Vapr Torin kautta:</p>
+<ol>
+  <li>Käynnistä <b>Tor Browser</b> (pidä se auki) tai <b>Tor-palvelu</b>.</li>
+  <li>Valitse kohdassa <b>Asetukset &gt; Reitti</b> <i>Tor Browser</i> tai <i>Tor-palvelu</i>.</li>
+  <li>Uudet yhteydet kulkevat nyt Torin kautta; Tor selvittää myös sivustojen nimet.</li>
+</ol>
+<div class="callout note">Jos Tor ei ole käynnissä, yhteydet epäonnistuvat ja loki kertoo, ettei SOCKS5-välityspalvelimeen saada yhteyttä. Vapr ei koskaan siirry suoraan yhteyteen.</div>
+
+<h2>VPN:n käyttö</h2>
+<p>Vaprissa on sisäänrakennettu WireGuard-VPN. Se piilottaa IP-osoitteesi sivustoilta ja sivustot verkoltasi. Tarvitset tilin VPN-palveluntarjoajalta:</p>
+<ol>
+  <li>Valitse kohdassa <b>Asetukset &gt; Reitti</b> <i>VPN (sisäänrakennettu WireGuard)</i> ja paina <b>VPN-profiilit...</b> ja sitten <b>Lisää profiili</b>.</li>
+  <li>Valitse palveluntarjoajasi. Vapr näyttää, mistä sen WireGuard-asetustiedosto löytyy.</li>
+  <li>Lataa tiedosto toisella selaimella (Vapr ei osaa ladata tiedostoja) ja paina <b>Tuo tiedosto...</b> tai liitä sen teksti.</li>
+  <li>Paina <b>Tallenna</b>. Pääikkuna näyttää kohdan <b>Reitti</b> vieressä <i>VPN: yhdistetty</i>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Toimivat tilisivultasi saatavalla WireGuard-asetustiedostolla. Voit pitää useita profiileja, esimerkiksi yhden maata kohden.</dd>
+    <dt>ExpressVPN</dt><dd>Ei tarjoa WireGuard-tiedostoja muille ohjelmille. Yhdistä sen sijaan ExpressVPN-sovellus ja jätä reitiksi Suora.</dd>
+    <dt>Muu</dt><dd>Mikä tahansa WireGuard-palvelin käy, myös omasi tai yrityksesi.</dd>
+  </dl>
+</div>
+<div class="callout note">Vain Vapr käyttää tätä VPN:ää, muut ohjelmat eivät. Jos VPN-palvelin ei vastaa, mikään ei muodosta yhteyttä: Vapr ei koskaan siirry suoraan yhteyteen.</div>
+<div class="callout tip">Asetustiedosto sisältää yksityisen avaimesi. Poista se tuonnin jälkeen: Vaprilla on oma kopio, joka on salattu Windows-tilillesi.</div>
+
+<h2>Vuotojen testaaminen</h2>
+<p>Riippumattomilla testisivustoilla voit tarkistaa, mitä sivusto voi yhä saada sinusta selville. Avaa ne välilehteen:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: testaa seuraimien eston ja sormenjäljen ainutlaatuisuuden.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: yksityiskohtaiset testit: WebRTC, canvas, WebGL, TLS ja fontit.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: vertaa sormenjälkeäsi moniin muihin selaimiin.</dd>
+  </dl>
+</div>
+<div class="callout tip">Tavoitteena ei ole joka käynnillä muuttuva ”ainutlaatuinen” tulos vaan tulos, joka on sama kaikilla Vaprin käyttäjillä.</div>
+
+<h2>Mihin Vapr ei pysty</h2>
+<p>Mikään selain ei tee sinusta näkymätöntä. Pidä nämä rajat mielessä:</p>
+<div class="trust" level="high">Evästeet, historia, välimuistit ja sivustojen tiedot: vain muistissa, ei koskaan levyllä.</div>
+<div class="trust" level="high">Verkkosi ja internetpalveluntarjoajasi eivät näe käymiesi sivustojen nimiä (DNS HTTPS:n yli, Tor tai VPN).</div>
+<div class="trust" level="medium">Ilman Toria tai VPN:ää sivustot näkevät yhä IP-osoitteesi, ja internetpalveluntarjoajasi näkee, mihin IP-osoitteisiin otat yhteyttä.</div>
+<div class="trust" level="medium">Sivustolle kirjautuminen paljastaa sinut kyseiselle sivustolle jokaisessa välilehdessä, joka näyttää sen.</div>
+<div class="trust" level="medium">Aikavyöhykettä ja asennettuja fontteja ei piiloteta, ja web workerien komentosarjat näkevät todelliset laitteistoarvot.</div>
+<div class="trust" level="low">Moottori vapauttaa muistia ylikirjoittamatta sitä; tietokoneen haittaohjelmat, näytön tallentimet ja Windowsin sivutustiedosto eivät ole Vaprin hallinnassa.</div>
+
+<h2>Näppäimistö ja hiiri</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Uusi välilehti / sulje välilehti.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Seuraava / edellinen välilehti.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Siirry osoiteriville.</dd>
+    <dt>Ctrl+D</dt><dd>Lisää sivu kirjanmerkkeihin tai muokkaa sen kirjanmerkkiä.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Näytä tai piilota kirjanmerkkipalkki.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Järjestä kirjanmerkkejä.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Lataa uudelleen. <b>Esc</b> pysäyttää latauksen.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Takaisin / eteenpäin.</dd>
+    <dt>Ctrl+F</dt><dd>Etsi sivulta.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Lähennä / loitonna / todellinen koko (myös numeronäppäimistöllä). Prosenttiluku näkyy kaksi sekuntia.</dd>
+    <dt>Ctrl+hiiren rulla</dt><dd>Lähennä ja loitonna; prosenttiluku näkyy tässäkin.</dd>
+    <dt>Hiiren rulla</dt><dd>Vierittää sivua ylös ja alas; kallista rullaa vierittääksesi sivusuunnassa.</dd>
+    <dt>Ctrl+,</dt><dd>Asetukset (pääikkunassa).</dd>
+    <dt>F1</dt><dd>Tämä ohje.</dd>
+  </dl>
+</div>
+
+<h2>Vianmääritys</h2>
+<div class="defs">
+  <dl>
+    <dt>”Verkkosieppari ei ole käynnissä”</dt><dd>Vapr ei voinut avata paikallista välityspalvelintaan. Käynnistä Vapr uudelleen; ilman siepparia mikään ikkuna ei avaudu, joten mikään ei voi ohittaa sitä.</dd>
+    <dt>Sivusto ei lataudu</dt><dd>Katso siepparin lokia. Merkintä <i>estetty</i> näyttää suodatussäännön, merkintä <i>virhe</i> syyn yhteyden epäonnistumiseen.</dd>
+    <dt>Sivusto antaa yhteysvirheen</dt><dd>Jos <b>Tiukasti vain TLS 1.3</b> on käytössä, sivusto ei ehkä tue TLS 1.3:a: poista asetus käytöstä ja lataa sivu uudelleen.</dd>
+    <dt>VPN ei muodosta yhteyttä</dt><dd>Pääikkuna näyttää syyn. Kokeile palveluntarjoajasi toista palvelinta tai lataa uusi asetustiedosto: vanha on voinut vanhentua. Ennen kuin VPN toimii, mikään ei muodosta yhteyttä.</dd>
+    <dt>Sivusto latautuu jatkuvasti uudelleen</dt><dd>Se voi tarvita evästeitä. Jos <b>Estä kaikki evästeet</b> on käytössä, poista asetus käytöstä ja lataa sivu uudelleen.</dd>
+    <dt>En pysy kirjautuneena</dt><dd>Tarkista, että <b>Estä kaikki evästeet</b> on pois käytöstä asetuksissa. Pidä sivuston välilehti auki tai lisää sivusto luotettuihin: sen evästeet säilyvät silloin, kunnes yksityinen ikkuna suljetaan.</dd>
+    <dt>Video tai peli ei toimi</dt><dd>YouTube-videot toistuvat 1080p-tarkkuuteen asti. Soittimet, jotka tarjoavat vain WebM-, VP9- tai AV1-virtoja, eivät toimi. DRM (suojattu video), WebRTC ja laitteiden käyttö puuttuvat tarkoituksella, koska ne voivat paljastaa sinut.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

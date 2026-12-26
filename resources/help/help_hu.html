@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Vapr súgó</title>
+</head>
+<body>
+
+<h2>Üdvözli a Vapr</h2>
+<p>A Vapr <b>nyom nélküli privát böngésző</b>. A neve elárulja, mit tesz: <i style="color:{{accent}}">minden eltűnik abban a pillanatban, amikor bezárja</i>. A Vapr a böngészést a memóriában tartja, szigorúan korlátozza a sütiket, csak biztonságos kapcsolatot enged, és az Ön böngészőjét ugyanolyannak mutatja, mint bármely más Vaprt.</p>
+<div class="cards">
+  <div class="card"><h3>Semmi sem mentődik el</h3><p>Az előzmények, a sütik, a gyorsítótárak és a webhelyadatok csak a memóriában vannak; csak az Ön által hozzáadott könyvjelzők és VPN-profilok maradnak meg. Egy webhely sütijei törlődnek, amint egyetlen lap sem mutatja.</p></div>
+  <div class="card"><h3>Sütik felügyelet alatt</h3><p>A harmadik féltől származó sütik mindig le vannak tiltva. Egy webhely saját sütijei csak addig élnek, amíg egy lap mutatja. A sütisávokat a Vapr elutasítja Ön helyett. Az analitikai nyomkövetők csak véletlenszerű csalikat kapnak. Az összes sütit is letilthatja.</p></div>
+  <div class="card"><h3>Csak biztonságos kapcsolatok</h3><p>Titkosítatlan HTTP soha nem hagyja el a számítógépét. TLS 1.2 vagy újabb szükséges, és megkövetelheti a TLS 1.3-at.</p></div>
+  <div class="card"><h3>Privát DNS</h3><p>A webhelyek nevét DNS HTTPS-en át (vagy a Tor, illetve az Ön VPN-je) keresi ki, soha nem a hálózat névfeloldója.</p></div>
+  <div class="card"><h3>Letiltás a kapcsolódás előtt</h3><p>A hirdetések, nyomkövetők, kriptobányászok és kártékony tartományok még a kapcsolat megnyitása előtt fennakadnak.</p></div>
+  <div class="card"><h3>Egyetlen közös ujjlenyomat</h3><p>Minden Vapr ugyanazt az általános böngészőprofilt jelenti, így Ön beleolvad a tömegbe, nem pedig kitűnik belőle.</p></div>
+</div>
+
+<h2>Első lépések</h2>
+<p>Indításkor a Vapr két másodpercig mutatja a bevezetőt, majd az <b>értesítési területen</b> várakozik (az óra melletti ikonok); a privát ablak azonnal megnyílik. Erről rövid értesítés tájékoztat, amely két másodperc múlva eltűnik. A főablakhoz kattintson a Vapr ikonjára, a menühöz kattintson rá a jobb gombbal.</p>
+<ol>
+  <li>Írjon be egy címet vagy keresőszavakat a privát ablak címsorába, és nyomja meg az <b>Enter</b> billentyűt.</li>
+  <li>További lapokat a <b>+</b> gombbal (vagy <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) nyithat. A kurzor már a címsorban van, azonnal gépelhet.</li>
+  <li>Görgesse az <b>egérgörgőt</b> lefelé, hogy lejjebb menjen az oldalon, felfelé, hogy visszatérjen. A dönthető görgő oldalra is görget.</li>
+  <li>Ha végzett, zárja be a lapot vagy az ablakot. Egy webhely sütijei és adatai törlődnek, amint már egyetlen lap sem mutatja.</li>
+</ol>
+<p>A főablakban a(z) <b>Új lap</b> (vagy <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) újabb lapot nyit a privát ablakban, a felső mező pedig új lapon nyit meg egy címet vagy keresést.</p>
+<div class="callout tip">A főablak bezárása nem állítja le a Vaprt; az értesítési területen fut tovább. Kilépés: <b>Vapr &gt; Kilépés</b>.</div>
+
+<h2>A privát ablak és a lapjai</h2>
+<p>A Vaprnak <b>egyetlen privát ablaka</b> van; minden, amit megnyit, saját lapot kap benne. Az oldalakat a Servo motor rajzolja (Rust nyelven írt, nyílt forráskódú motor), amely mindent a memóriában tart.</p>
+<div class="defs">
+  <dl>
+    <dt>Lapok</dt><dd>Egy webhely csak addig tarthatja meg saját sütijeit a memóriában, amíg az Ön valamelyik lapja mutatja; ha bezárja a webhely utolsó lapját, vagy máshová megy, a sütijei és a tárhelye törlődnek. A harmadik féltől származó sütik mindig le vannak tiltva. A megbízható webhelyek a privát ablak bezárásáig megtartják a sütijeiket.</dd>
+    <dt>Előugró ablakok</dt><dd>A más oldal által megnyitott oldal (új célú hivatkozás, bejelentkezési ablak) új lapon nyílik meg. Minden lap ugyanazokat a memóriában lévő sütiket használja, ezért a bejelentkezések tovább működnek.</dd>
+    <dt>Lakat</dt><dd>Kattintson a cím melletti lakatra, hogy lássa, hogyan van titkosítva a kapcsolat, és milyen tanúsítványa van a webhelynek: kinek és ki állította ki, meddig érvényes, és mi az ujjlenyomata. A mögötte álló tanúsítványok is láthatók.</dd>
+    <dt>Oldalkeret</dt><dd>Az oldal területe 200 x 100 képpontos lépésekben nő, szürke szegéllyel, hogy az ablak mérete ne árulja el Önt.</dd>
+    <dt>Nyitott lapok</dt><dd>A főablak felsorolja a nyitott lapokat. Kattintson egyre a megjelenítéséhez, vagy a(z) <b>Bezárás</b> gombra a bezárásához.</dd>
+    <dt>Elégetés</dt><dd>Egyszerre bezárja a privát ablakot és minden lapját: a lángos gomb az ablakban, a(z) <b>Összes elégetése</b> a főablakban vagy a(z) <b>Minden lap elégetése</b> a <b>Vapr</b> menüben.</dd>
+    <dt>Letöltések</dt><dd>A Vapr még nem tud fájlokat letölteni. Az oldalakon egyelőre helyi menü és fájlválasztó sincs.</dd>
+  </dl>
+</div>
+<div class="callout note">Az oldalak soha nem kérik a kamerát, a mikrofont, a helyadatokat vagy az értesítéseket: a Vapr minden ilyen kérést elutasít.</div>
+
+<h2>Könyvjelzők</h2>
+<p>Kattintson a címsor melletti <b>csillagra</b> (vagy <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>) az aktuális oldal könyvjelzőzéséhez. Válasszon nevet és mappát, vagy hozzon létre rögtön egy új mappát. A kitöltött csillag azt jelzi, hogy az oldalnak már van könyvjelzője; kattintson rá a szerkesztéséhez vagy eltávolításához.</p>
+<div class="defs">
+  <dl>
+    <dt>Könyvjelzősáv</dt><dd>A címsor alatt mutatja a könyvjelzőket és mappákat. Kattintson egy könyvjelzőre a megnyitásához, a középső gombbal új lapon nyílik meg, mappára kattintva pedig a tartalma látható. Ha a sáv túl hosszú, görgessen felette.</dd>
+    <dt>Jobb gomb</dt><dd>Új lapon nyit meg egy könyvjelzőt, szerkeszti, átnevezi vagy eltávolítja.</dd>
+    <dt>Könyvjelzők rendezése</dt><dd>A privát ablak menüjében vagy a főablak <b>Vapr &gt; Könyvjelzők</b> pontjában: vegyen fel könyvjelzőket és mappákat, mozgassa őket fel és le, szerkessze (más mappába is így helyezheti át) és távolítsa el őket. Dupla kattintás megnyitja a könyvjelzőt.</dd>
+    <dt>A sáv elrejtése vagy megjelenítése</dt><dd>Ctrl+Shift+B vagy a privát ablak menüje.</dd>
+  </dl>
+</div>
+<div class="callout note">A könyvjelzők az egyetlen böngészési adatok, amelyeket a Vapr megőriz. Titkosítva tárolja őket, így más Windows-fiókok nem olvashatják, de bárki láthatja, aki az Ön Windows-fiókját használja. A Vapr eltávolításakor törlődnek.</div>
+
+<h2>Sütik: letiltás, megbízható webhelyek és csalik</h2>
+<p><b>Harmadik féltől származó sütik soha nem engedélyezettek</b>, így egy beágyazott nyomkövető nem követheti velük Önt webhelyről webhelyre. Egy webhely saját sütijei <b>csak a memóriában maradnak, amíg az Ön valamelyik lapja mutatja a webhelyet</b>, így a bejelentkezések és a bevásárlókosarak működnek. Ha bezárja a webhely utolsó lapját, vagy máshová megy, a sütijei és a tárhelye törlődnek.</p>
+<p>Ha egy webhelynek kicsit tovább kell emlékeznie Önre, vegye fel a főablakban ide: <b>Megbízható webhelyek (sütik)</b> (például <span style="color:{{accent}}">example.com</span>; az aldomainek is beletartoznak). A megbízható webhely megtartja a sütijeit, amikor elhagyja, de továbbra is korlátokkal:</p>
+<ul>
+  <li>csak a memóriában vannak, és a privát ablak bezárásakor eltűnnek,</li>
+  <li>soha nem kerülnek a lemezre,</li>
+  <li>a harmadik féltől származó sütik a megbízható webhelyeken is mindig le vannak tiltva.</li>
+</ul>
+<p>Az analitikai nyomkövetők (például a Google Analytics vagy a Meta pixel) <b>csali sütiket</b> kapnak: minden kérésnél új, véletlenszerű azonosítókat. A szkriptjeik tovább működnek, de a gyűjtött adatok használhatatlanok. Ha ezeket a nyomkövetőket teljesen le szeretné tiltani, kapcsolja ki ezt a beállításokban.</p>
+<h3>Minden süti letiltása</h3>
+<p>Kapcsolja be a beállításokban a(z) <b>Minden süti letiltása</b> lehetőséget, ha minden sütit el szeretne utasítani, a megbízható webhelyekét is. A memóriában lévő sütik azonnal törlődnek, az analitikai nyomkövetők pedig csalik helyett tiltást kapnak.</p>
+<div class="callout note">Sütik nélkül nem tud bejelentkezni vagy bevásárlókosarat használni, a sütisávok minden oldalon visszatérhetnek, egyes webhelyek pedig folyton újratöltődhetnek vagy nem nyílnak meg. Az ilyen webhelyekhez kapcsolja ki újra a beállítást.</div>
+<h3>Sütisávok</h3>
+<p>A Vapr Ön helyett válaszol a sütisávokra a <b>legkevesebb hozzájárulással</b>: a szokásos sávokon <i>Az összes elutasítása</i> vagy a <i>Csak a szükségesek</i> gombra kattint. A válasz a webhely többi sütijéhez hasonlóan megmarad, ezért a sáv nem tér vissza minden oldalon. A válasz <b>korlátozott</b>:</p>
+<ul>
+  <li>csak a memóriában van, amíg egy lap mutatja a webhelyet,</li>
+  <li>a webhely többi sütijével együtt törlődik, amikor bezárja a webhely utolsó lapját.</li>
+</ul>
+<div class="callout tip">Ha egy sáv első képernyőjén nincs elutasító gomb, válaszoljon egyszer Ön. A Vapr emlékszik a válaszra, amíg egy lap mutatja a webhelyet.</div>
+<div class="callout ok">A megbízható webhelyek módosításai azonnal érvényesek, a már nyitott lapokra is. Vegye fel a webhelyet, mielőtt elhagyja, különben a sütijei már eltűntek.</div>
+
+<h2>A hálózati elfogó</h2>
+<p>A böngésző teljes forgalma a Vapr hálózati elfogóján halad át az Ön számítógépén. A főablak élőben mutatja, mit csinál, felül számlálókkal. A napló csak a memóriában van, és a Vapr bezárásakor törlődik.</p>
+<div class="defs">
+  <dl>
+    <dt>engedélyezve</dt><dd>Biztonságos kapcsolat nyílt meg. Az útvonal (cím vagy SOCKS5) látható.</dd>
+    <dt>letiltva</dt><dd>A szűrő a kapcsolat megnyitása előtt leállított egy kérést (hirdetések, nyomkövetők, bányászok, kártevők vagy helyi címek), vagy egy engedélykérés el lett utasítva.</dd>
+    <dt>nem biztonságos</dt><dd>Egy titkosítatlan (HTTP) kérés HTTPS-re váltott vagy el lett vetve, vagy egy kiszolgáló nem felelt meg a TLS-követelménynek.</dd>
+    <dt>süti eltávolítva</dt><dd>Egy webhely sütijei és tárhelye törlődtek, mert már egyetlen lap sem mutatja, vagy sütik lettek letiltva (harmadik féltől származók, illetve mind, ha a beállításokban ezt választotta).</dd>
+    <dt>csali</dt><dd>Egy nyomkövető valódi sütik helyett csali sütiket kapott.</dd>
+    <dt>munkamenet</dt><dd>A privát ablak megnyílt vagy bezárult, vagy a hálózati útvonal megváltozott.</dd>
+    <dt>hiba</dt><dd>Egy kapcsolat nem sikerült, például mert egy nevet nem lehetett feloldani.</dd>
+  </dl>
+</div>
+<p>A napló feletti legördülő listával csak egyféle eseményt jeleníthet meg, a(z) <b>Törlés</b> gombbal pedig kiürítheti a naplót.</p>
+
+<h2>Hogyan védi Önt a Vapr</h2>
+<div class="defs">
+  <dl>
+    <dt>Nincs tárolás</dt><dd>Csak a beállítások, a megbízható webhelyek, a könyvjelzők és a VPN-profilok maradnak meg (az utóbbi kettő titkosítva). A sütik, a HTTP-gyorsítótár, a helyi tárhely és az IndexedDB a memóriában marad. A service workerek, a hibajelentések és a háttérszolgáltatások ki vannak kapcsolva. Amit a motor mégis kiír, az a Vapr bezárásakor és a következő indításkor megsemmisül.</dd>
+    <dt>Csak HTTPS</dt><dd>A HTTP-oldalak HTTPS-re váltanak; a nem biztonságos alárendelt erőforrásokat és a TLS nélküli adatokat a Vapr eldobja. Alapértelmezés szerint TLS 1.2 vagy újabb (csak TLS 1.3, ha bekapcsolja).</dd>
+    <dt>Privát DNS</dt><dd>DNS HTTPS-en át a Cloudflare vagy a Quad9 felé, vagy távoli DNS a Toron keresztül. VPN esetén annak saját DNS-kiszolgálója válaszol az alagúton belül. Az Ön saját gépére mutató neveket elutasítja (DNS rebinding).</dd>
+    <dt>Kérésszűrő</dt><dd>Beépített lista állítja meg a hirdetéseket, nyomkövetőket, kriptobányászokat és kártékony tartományokat, a böngészőben és az elfogóban is.</dd>
+    <dt>Böngésző-ujjlenyomat</dt><dd>Egységes profil mindenkinek (User-Agent, nyelv, képernyőméret, hardver, platform), oldalkeret, enyhe zaj a canvas, a WebGL és a hang olvasásakor; a WebRTC, az akkumulátor, a Bluetooth, az USB, a HID, a soros portok és az eszközlisták el vannak távolítva. Csak a YouTube tudja meg a User-Agentből a valódi motort (Servo), mert különben leállítja a videókat.</dd>
+    <dt>Elszigetelés</dt><dd>A Servo a memóriabiztos Rust nyelven készült, ami kizárja a támadások alapjául szolgáló memóriahibák nagy részét.</dd>
+    <dt>Lezárt hálózat</dt><dd>A böngésző az elfogóhoz van kötve: nincs más útja a hálózatra, és soha nem beszél frissítési, telemetriai vagy biztonságos böngészési kiszolgálókkal.</dd>
+  </dl>
+</div>
+
+<h2>Beállítások</h2>
+<p>Nyissa meg a <b>Vapr &gt; Beállítások</b> pontot (vagy az értesítési terület menüjét). Minden módosítás azonnal érvényes, és a következő indításkor is megmarad.</p>
+<div class="defs">
+  <dl>
+    <dt>Nyelv</dt><dd>Az Európai Unió 24 hivatalos nyelvének egyike. Első indításkor a Windows nyelve, vagy az angol. A webhelyek nem látják.</dd>
+    <dt>Sötét mód</dt><dd>A Vapr ablakait világos és sötét téma között váltja.</dd>
+    <dt>Útvonal</dt><dd>Közvetlen (DNS HTTPS-en át), Tor Browser (127.0.0.1:9150), a Tor-szolgáltatás (127.0.0.1:9050), saját SOCKS5-proxy vagy a beépített VPN.</dd>
+    <dt>DNS HTTPS-en át: feloldó</dt><dd>Cloudflare vagy Quad9; a közvetlen útvonal és az Ön VPN-kiszolgálójának megkeresése használja.</dd>
+    <dt>Szigorúan csak TLS 1.3</dt><dd>Alapértelmezés szerint kikapcsolva, hogy a TLS 1.2-t vagy újabbat használó webhelyek megnyíljanak. Kapcsolja be, ha csak TLS 1.3-at fogadna el; a TLS 1.3 nélküli régi webhelyek ekkor nem nyílnak meg.</dd>
+    <dt>Minden süti letiltása</dt><dd>Alapértelmezés szerint kikapcsolva. Kapcsolja be, ha minden sütit elutasítana, a megbízható webhelyekét is; a memóriában lévő sütik azonnal törlődnek. A bejelentkezés és a kosarak ekkor nem működnek, és egyes webhelyek talán nem nyílnak meg.</dd>
+    <dt>Csali sütik</dt><dd>Véletlenszerű csalik az analitikai nyomkövetőknek (be) vagy a letiltásuk (ki). Akkor is le vannak tiltva, amikor minden süti le van tiltva.</dd>
+  </dl>
+</div>
+<p>A Vapr megjegyzi a főablak és a privát ablak méretét is, és legközelebb azt használja. Addig a képernyő 85%-án nyílnak meg. Csak a méret marad meg, a tartalom soha.</p>
+<p>Csak egy főablak van: az újraindítás a már futó Vaprt hozza előtérbe.</p>
+
+<h2>A Tor használata</h2>
+<p>Ha el szeretné rejteni az IP-címét a meglátogatott webhelyek elől, vezesse a Vaprt a Toron keresztül:</p>
+<ol>
+  <li>Indítsa el a <b>Tor Browsert</b> (hagyja nyitva) vagy a <b>Tor-szolgáltatást</b>.</li>
+  <li>A <b>Beállítások &gt; Útvonal</b> pontban válassza a <i>Tor Browser</i> vagy a <i>Tor-szolgáltatás</i> lehetőséget.</li>
+  <li>Az új kapcsolatok most a Toron mennek keresztül; a webhelyek nevét is a Tor oldja fel.</li>
+</ol>
+<div class="callout note">Ha a Tor nem fut, a kapcsolatok nem sikerülnek, és a napló jelzi, hogy a SOCKS5-proxy nem érhető el. A Vapr soha nem vált közvetlen kapcsolatra.</div>
+
+<h2>VPN használata</h2>
+<p>A Vaprnak beépített WireGuard VPN-je van. Elrejti az IP-címét a meglátogatott webhelyek elől, a webhelyeket pedig a hálózata elől. Egy VPN-szolgáltatónál kell fiókkal rendelkeznie:</p>
+<ol>
+  <li>A <b>Beállítások &gt; Útvonal</b> pontban válassza a(z) <i>VPN (beépített WireGuard)</i> lehetőséget, kattintson a(z) <b>VPN-profilok...</b>, majd a(z) <b>Profil hozzáadása</b> gombra.</li>
+  <li>Válassza ki a szolgáltatót. A Vapr megmutatja, hol található a WireGuard-konfigurációs fájlja.</li>
+  <li>Töltse le a fájlt egy másik böngészővel (a Vapr nem tud fájlokat letölteni), és kattintson a(z) <b>Fájl importálása...</b> gombra, vagy illessze be a szövegét.</li>
+  <li>Kattintson a(z) <b>Mentés</b> gombra. A főablakban a(z) <b>Útvonal</b> mellett megjelenik: <i>VPN: kapcsolódva</i>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>A fiókoldalán található WireGuard-konfigurációs fájllal működnek. Több profilja is lehet, például országonként egy.</dd>
+    <dt>ExpressVPN</dt><dd>Nincsenek WireGuard-fájljai más programokhoz. Ehelyett kapcsolódjon az ExpressVPN alkalmazásban, és hagyja az útvonalat közvetlenen.</dd>
+    <dt>Egyéb</dt><dd>Bármely WireGuard-kiszolgáló megfelel, a saját vagy a cége kiszolgálója is.</dd>
+  </dl>
+</div>
+<div class="callout note">Ezt a VPN-t csak a Vapr használja, más programok nem. Ha a VPN-kiszolgáló nem válaszol, semmi sem kapcsolódik: a Vapr soha nem vált közvetlen kapcsolatra.</div>
+<div class="callout tip">A konfigurációs fájl tartalmazza a privát kulcsát. Importálás után törölje: a Vapr saját másolatot tart, az Ön Windows-fiókjához titkosítva.</div>
+
+<h2>Szivárgások ellenőrzése</h2>
+<p>Független teszthelyeken ellenőrizheti, mit tudhat meg még Önről egy webhely. Nyissa meg őket egy lapon:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: a nyomkövetők letiltását és az ujjlenyomat egyediségét vizsgálja.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: részletes tesztek: WebRTC, canvas, WebGL, TLS és betűtípusok.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: sok más böngészővel veti össze az ujjlenyomatát.</dd>
+  </dl>
+</div>
+<div class="callout tip">A cél nem egy minden látogatáskor változó „egyedi” eredmény, hanem egy olyan, amely minden Vapr-felhasználónál azonos.</div>
+
+<h2>Amire a Vapr nem képes</h2>
+<p>Egyetlen böngésző sem teszi Önt láthatatlanná. Tartsa szem előtt ezeket a korlátokat:</p>
+<div class="trust" level="high">Sütik, előzmények, gyorsítótárak és webhelyadatok: csak a memóriában, soha a lemezen.</div>
+<div class="trust" level="high">A hálózata és az internetszolgáltatója nem látja a meglátogatott webhelyek nevét (DNS HTTPS-en át, Tor vagy VPN).</div>
+<div class="trust" level="medium">Tor vagy VPN nélkül a webhelyek továbbra is látják az IP-címét, az internetszolgáltató pedig látja, mely IP-címekhez kapcsolódik.</div>
+<div class="trust" level="medium">Ha bejelentkezik egy webhelyre, az a webhely azonosítja Önt minden lapon, amely mutatja.</div>
+<div class="trust" level="medium">Az időzóna és a telepített betűtípusok nincsenek elrejtve, a web workerekben futó szkriptek pedig a valódi hardverértékeket látják.</div>
+<div class="trust" level="low">A motor felülírás nélkül szabadítja fel a memóriát; a számítógépen lévő kártevők, a képernyőrögzítők és a Windows lapozófájlja kívül esnek a Vapr hatókörén.</div>
+
+<h2>Billentyűzet és egér</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Új lap / lap bezárása.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Következő / előző lap.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Ugrás a címsorra.</dd>
+    <dt>Ctrl+D</dt><dd>Könyvjelző az oldalhoz vagy a könyvjelző szerkesztése.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>A könyvjelzősáv megjelenítése vagy elrejtése.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Könyvjelzők rendezése.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Újratöltés. Az <b>Esc</b> leállítja a betöltést.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Vissza / előre.</dd>
+    <dt>Ctrl+F</dt><dd>Keresés az oldalon.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Nagyítás / kicsinyítés / tényleges méret (a számbillentyűzeten is). A százalék két másodpercig látható.</dd>
+    <dt>Ctrl+egérgörgő</dt><dd>Nagyítás és kicsinyítés; a százalék itt is látható.</dd>
+    <dt>Egérgörgő</dt><dd>Az oldal görgetése fel és le; a görgő döntésével oldalra.</dd>
+    <dt>Ctrl+,</dt><dd>Beállítások (a főablakban).</dd>
+    <dt>F1</dt><dd>Ez a súgó.</dd>
+  </dl>
+</div>
+
+<h2>Hibaelhárítás</h2>
+<div class="defs">
+  <dl>
+    <dt>„A hálózati elfogó nem fut”</dt><dd>A Vapr nem tudta megnyitni a helyi proxyt. Indítsa újra a Vaprt; az elfogó nélkül egyetlen ablak sem nyílik meg, így semmi sem kerülheti meg.</dd>
+    <dt>Egy webhely nem töltődik be</dt><dd>Nézze meg az elfogó naplóját. A(z) <i>letiltva</i> bejegyzés a szűrőszabályt, a(z) <i>hiba</i> bejegyzés a sikertelen kapcsolat okát mutatja.</dd>
+    <dt>Egy webhely kapcsolati hibát jelez</dt><dd>Ha a(z) <b>Szigorúan csak TLS 1.3</b> be van kapcsolva, a webhely talán nem támogatja a TLS 1.3-at: kapcsolja ki a beállításokban, és töltse újra az oldalt.</dd>
+    <dt>A VPN nem kapcsolódik</dt><dd>A főablak mutatja az okot. Próbálja ki a szolgáltató egy másik kiszolgálóját, vagy töltsön le új konfigurációs fájlt: a régi talán lejárt. Amíg a VPN nem működik, semmi sem kapcsolódik.</dd>
+    <dt>Egy webhely folyton újratöltődik</dt><dd>Lehet, hogy sütikre van szüksége. Ha a(z) <b>Minden süti letiltása</b> be van kapcsolva, kapcsolja ki a beállításokban, és töltse újra az oldalt.</dd>
+    <dt>Nem maradok bejelentkezve</dt><dd>Ellenőrizze, hogy a(z) <b>Minden süti letiltása</b> ki van-e kapcsolva a beállításokban. Tartsa nyitva a webhely egyik lapját, vagy vegye fel a megbízható webhelyek közé: a sütijei ekkor a privát ablak bezárásáig megmaradnak.</dd>
+    <dt>Egy videó vagy játék nem működik</dt><dd>A YouTube-videók legfeljebb 1080p felbontásban játszhatók le. A csak WebM, VP9 vagy AV1 formátumot kínáló lejátszók nem működnek. A DRM (védett videó), a WebRTC és az eszközhozzáférés szándékosan hiányzik, mert azonosíthatja Önt.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

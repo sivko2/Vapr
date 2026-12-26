@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Ajutor Vapr</title>
+</head>
+<body>
+
+<h2>Bun venit în Vapr</h2>
+<p>Vapr este un <b>browser privat fără urme</b>. Numele spune ce face: <i style="color:{{accent}}">totul dispare în clipa în care îl închideți</i>. Vapr ține navigarea în memorie, limitează strict cookie-urile, permite numai conexiuni securizate și face ca browserul dvs. să arate la fel ca orice alt Vapr.</p>
+<div class="cards">
+  <div class="card"><h3>Nu se salvează nimic</h3><p>Istoricul, cookie-urile, memoriile cache și datele site-urilor există doar în memorie; se păstrează numai marcajele și profilurile VPN adăugate de dvs. Cookie-urile unui site sunt șterse imediat ce nicio filă nu îl mai afișează.</p></div>
+  <div class="card"><h3>Cookie-uri sub control</h3><p>Cookie-urile terțe sunt întotdeauna blocate. Cookie-urile proprii ale unui site durează numai cât timp o filă îl afișează. Bannerele de cookie-uri sunt refuzate în locul dvs. Urmăritorii de analiză primesc doar momeli aleatorii. Puteți bloca și toate cookie-urile.</p></div>
+  <div class="card"><h3>Numai conexiuni securizate</h3><p>HTTP-ul necriptat nu părăsește niciodată computerul. Este necesar TLS 1.2 sau mai nou și puteți cere TLS 1.3.</p></div>
+  <div class="card"><h3>DNS privat</h3><p>Numele site-urilor sunt căutate prin DNS prin HTTPS (sau de Tor ori de VPN-ul dvs.), niciodată de serverul de nume al rețelei.</p></div>
+  <div class="card"><h3>Blocare înainte de conectare</h3><p>Reclamele, urmăritorii, minerii de criptomonede și domeniile malware sunt oprite înainte de a se deschide vreo conexiune.</p></div>
+  <div class="card"><h3>O amprentă comună</h3><p>Fiecare Vapr raportează același profil generic de browser, astfel încât vă pierdeți în mulțime în loc să ieșiți în evidență.</p></div>
+</div>
+
+<h2>Primii pași</h2>
+<p>La pornire, Vapr își arată introducerea două secunde, apoi așteaptă în <b>zona de notificare</b> (pictogramele de lângă ceas), iar fereastra privată se deschide imediat. O scurtă notificare vă anunță și dispare după două secunde. Faceți clic pe pictograma Vapr pentru a deschide fereastra principală sau clic dreapta pentru meniu.</p>
+<ol>
+  <li>Introduceți o adresă sau cuvinte de căutat în bara de adrese a ferestrei private și apăsați <b>Enter</b>.</li>
+  <li>Deschideți mai multe file cu <b>+</b> (sau <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). Cursorul este deja în bara de adrese, deci puteți scrie imediat.</li>
+  <li>Rotiți <b>rotița mouse-ului</b> în jos pentru a coborî în pagină și în sus pentru a reveni. O rotiță care se înclină derulează și lateral.</li>
+  <li>Când ați terminat, închideți fila sau fereastra. Cookie-urile și datele unui site sunt șterse imediat ce nicio filă nu îl mai afișează.</li>
+</ol>
+<p>În fereastra principală, <b>Filă nouă</b> (sau <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) deschide încă o filă în fereastra privată, iar câmpul de sus deschide o adresă sau o căutare într-o filă nouă.</p>
+<div class="callout tip">Închiderea ferestrei principale nu oprește Vapr; el continuă în zona de notificare. Pentru a ieși, folosiți <b>Vapr &gt; Ieșire</b>.</div>
+
+<h2>Fereastra privată și filele ei</h2>
+<p>Vapr are <b>o singură fereastră privată</b>; tot ce deschideți primește în ea propria filă. Paginile sunt desenate de motorul Servo (un motor open source scris în Rust), care ține totul în memorie.</p>
+<div class="defs">
+  <dl>
+    <dt>File</dt><dd>Un site își poate păstra propriile cookie-uri în memorie numai cât timp îl afișează una dintre filele dvs.; când închideți ultima filă a site-ului sau mergeți altundeva, cookie-urile și datele lui sunt șterse. Cookie-urile terțe sunt întotdeauna blocate. Site-urile de încredere își păstrează cookie-urile până la închiderea ferestrei private.</dd>
+    <dt>Ferestre pop-up</dt><dd>O pagină deschisă de altă pagină (un link cu o țintă nouă, o fereastră de autentificare) se deschide într-o filă nouă. Toate filele folosesc aceleași cookie-uri din memorie, deci autentificările funcționează în continuare.</dd>
+    <dt>Lacăt</dt><dd>Faceți clic pe lacătul de lângă adresă pentru a vedea cum este criptată conexiunea și ce certificat are site-ul: cui și de către cine a fost emis, cât este valabil și amprenta lui. Sunt afișate și certificatele care garantează pentru el.</dd>
+    <dt>Marginea paginii</dt><dd>Zona paginii crește în pași de 200 x 100 pixeli, cu o margine gri, astfel încât dimensiunea ferestrei să nu vă trădeze.</dd>
+    <dt>File deschise</dt><dd>Fereastra principală listează filele deschise. Faceți clic pe una pentru a o afișa sau apăsați <b>Închidere</b> pentru a o închide.</dd>
+    <dt>Ardere</dt><dd>Închide deodată fereastra privată și toate filele ei: butonul cu flacără din fereastră, <b>Arde tot</b> din fereastra principală sau <b>Arde toate filele</b> din meniul <b>Vapr</b>.</dd>
+    <dt>Descărcări</dt><dd>Vapr nu poate încă descărca fișiere. Paginile nu au încă nici meniu contextual, nici selector de fișiere.</dd>
+  </dl>
+</div>
+<div class="callout note">Paginile nu vă cer niciodată camera, microfonul, locația sau notificările: Vapr refuză orice astfel de cerere.</div>
+
+<h2>Marcaje</h2>
+<p>Apăsați <b>steaua</b> de lângă bara de adrese (sau <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>) pentru a marca pagina curentă. Alegeți un nume și un dosar sau creați pe loc un dosar nou. O stea plină înseamnă că pagina este deja marcată; apăsați-o pentru a edita sau elimina marcajul.</p>
+<div class="defs">
+  <dl>
+    <dt>Bara de marcaje</dt><dd>Afișează marcajele și dosarele sub bara de adrese. Faceți clic pe un marcaj pentru a-l deschide, cu butonul din mijloc pentru o filă nouă, iar pe un dosar pentru a vedea ce conține. Dacă bara este prea lungă, rotiți rotița mouse-ului deasupra ei.</dd>
+    <dt>Clic dreapta</dt><dd>Deschide un marcaj într-o filă nouă, îl editează, îl redenumește sau îl elimină.</dd>
+    <dt>Organizare marcaje</dt><dd>În meniul ferestrei private sau în <b>Vapr &gt; Marcaje</b> din fereastra principală: adăugați marcaje și dosare, mutați-le în sus și în jos, editați-le (și pentru a le muta în alt dosar) și eliminați-le. Un dublu clic deschide un marcaj.</dd>
+    <dt>Ascunderea sau afișarea barei</dt><dd>Ctrl+Shift+B sau meniul ferestrei private.</dd>
+  </dl>
+</div>
+<div class="callout note">Marcajele sunt singurele date de navigare pe care le păstrează Vapr. Sunt salvate criptat, deci alte conturi Windows nu le pot citi, dar oricine folosește contul dvs. Windows le poate vedea. Dezinstalarea Vapr le elimină.</div>
+
+<h2>Cookie-uri: blocare, site-uri de încredere și momeli</h2>
+<p><b>Cookie-urile terțe nu sunt permise niciodată</b>, deci un urmăritor încorporat nu le poate folosi pentru a vă urmări de la un site la altul. Cookie-urile proprii ale unui site se păstrează <b>numai în memorie, cât timp una dintre filele dvs. afișează site-ul</b>, astfel încât autentificările și coșurile de cumpărături funcționează. Când închideți ultima filă a site-ului sau mergeți altundeva, cookie-urile și datele lui sunt șterse.</p>
+<p>Dacă un site trebuie să vă țină minte puțin mai mult, adăugați-l în fereastra principală la <b>Site-uri de încredere (cookie-uri)</b> (de exemplu <span style="color:{{accent}}">example.com</span>; subdomeniile sunt incluse). Un site de încredere își păstrează cookie-urile când îl părăsiți, dar tot cu limite:</p>
+<ul>
+  <li>există numai în memorie și dispar la închiderea ferestrei private,</li>
+  <li>nu sunt scrise niciodată pe disc,</li>
+  <li>cookie-urile terțe sunt întotdeauna blocate, chiar și pentru site-urile de încredere.</li>
+</ul>
+<p>Urmăritorii de analiză (de exemplu Google Analytics sau pixelul Meta) primesc <b>cookie-uri momeală</b>: identificatori aleatorii noi la fiecare cerere. Scripturile lor funcționează în continuare, dar datele colectate sunt inutile. Dezactivați această opțiune în setări pentru a bloca complet acești urmăritori.</p>
+<h3>Blocarea tuturor cookie-urilor</h3>
+<p>Activați <b>Blochează toate cookie-urile</b> în setări pentru a refuza orice cookie, inclusiv de la site-urile de încredere. Cookie-urile din memorie sunt șterse imediat, iar urmăritorii de analiză sunt blocați în loc să primească momeli.</p>
+<div class="callout note">Fără cookie-uri nu vă puteți autentifica și nu puteți folosi un coș de cumpărături, bannerele de cookie-uri pot reveni pe fiecare pagină, iar unele site-uri se pot reîncărca la nesfârșit sau nu se deschid. Pentru astfel de site-uri dezactivați din nou opțiunea.</div>
+<h3>Bannere de cookie-uri</h3>
+<p>Vapr răspunde în locul dvs. la bannerele de cookie-uri cu <b>cel mai mic consimțământ</b>: în bannerele obișnuite apasă <i>Respinge tot</i> sau <i>Numai necesare</i>. Răspunsul este păstrat ca celelalte cookie-uri ale site-ului, deci bannerul nu revine pe fiecare pagină. Este <b>limitat</b>:</p>
+<ul>
+  <li>se păstrează numai în memorie, cât timp o filă afișează site-ul,</li>
+  <li>este șters împreună cu celelalte cookie-uri ale site-ului când închideți ultima lui filă.</li>
+</ul>
+<div class="callout tip">Dacă un banner nu are buton de respingere pe primul ecran, răspundeți o dată dvs. Vapr ține minte răspunsul cât timp o filă afișează site-ul.</div>
+<div class="callout ok">Modificările site-urilor de încredere se aplică imediat, și filelor deja deschise. Marcați un site ca fiind de încredere înainte de a-l părăsi, altfel cookie-urile lui vor fi deja șterse.</div>
+
+<h2>Interceptorul de rețea</h2>
+<p>Tot traficul browserului trece prin interceptorul de rețea Vapr de pe computerul dvs. Fereastra principală arată în direct ce face, cu contoare în partea de sus. Jurnalul există numai în memorie și este șters la ieșirea din Vapr.</p>
+<div class="defs">
+  <dl>
+    <dt>permis</dt><dd>S-a deschis o conexiune securizată. Este afișată ruta (adresa sau SOCKS5).</dd>
+    <dt>blocat</dt><dd>Filtrul a oprit o cerere înainte de deschiderea unei conexiuni (reclame, urmăritori, mineri, malware sau adrese locale) sau o cerere de permisiune a fost refuzată.</dd>
+    <dt>nesigur</dt><dd>O cerere necriptată (HTTP) a fost trecută pe HTTPS sau respinsă, ori un server nu a îndeplinit cerința TLS.</dd>
+    <dt>cookie-uri șterse</dt><dd>Cookie-urile și datele unui site au fost șterse fiindcă nicio filă nu îl mai afișează sau au fost blocate cookie-uri (terțe ori toate, dacă ați ales astfel în setări).</dd>
+    <dt>momeală</dt><dd>Un urmăritor a primit cookie-uri momeală în locul celor reale.</dd>
+    <dt>sesiune</dt><dd>Fereastra privată s-a deschis sau s-a închis ori ruta de rețea s-a schimbat.</dd>
+    <dt>eroare</dt><dd>O conexiune a eșuat, de exemplu pentru că un nume nu a putut fi rezolvat.</dd>
+  </dl>
+</div>
+<p>Folosiți lista derulantă de deasupra jurnalului pentru a afișa un singur tip de eveniment și <b>Golire</b> pentru a goli jurnalul.</p>
+
+<h2>Cum vă protejează Vapr</h2>
+<div class="defs">
+  <dl>
+    <dt>Fără stocare</dt><dd>Se păstrează numai setările, site-urile de încredere, marcajele și profilurile VPN (ultimele două criptate). Cookie-urile, memoria cache HTTP, stocarea locală și IndexedDB rămân în memorie. Service worker-ii, rapoartele de erori și serviciile de fundal sunt dezactivate. Orice scrie totuși motorul este distrus la ieșirea din Vapr și din nou la următoarea pornire.</dd>
+    <dt>Numai HTTPS</dt><dd>Paginile prin HTTP trec pe HTTPS; subresursele nesecurizate și datele fără TLS sunt respinse. Implicit TLS 1.2 sau mai nou (numai TLS 1.3 dacă activați opțiunea).</dd>
+    <dt>DNS privat</dt><dd>DNS prin HTTPS către Cloudflare sau Quad9 ori DNS la distanță prin Tor. Cu VPN-ul răspunde propriul lui server DNS, în interiorul tunelului. Numele care duc la propriul computer sunt refuzate (DNS rebinding).</dd>
+    <dt>Filtru de cereri</dt><dd>O listă încorporată oprește reclame, urmăritori, mineri de criptomonede și domenii malware, în browser și încă o dată în interceptor.</dd>
+    <dt>Amprenta browserului</dt><dd>Un profil uniform pentru toți (User-Agent, limbă, dimensiunea ecranului, hardware, platformă), marginea paginii, zgomot ușor la citirea canvas, WebGL și audio; WebRTC, bateria, Bluetooth, USB, HID, porturile seriale și listele de dispozitive sunt eliminate. Numai YouTube află motorul real (Servo) din User-Agent, pentru că altfel oprește videoclipurile.</dd>
+    <dt>Izolare</dt><dd>Servo este scris în Rust, un limbaj sigur pentru memorie, ceea ce exclude multe dintre erorile de memorie pe care se bazează atacurile.</dd>
+    <dt>Rețea închisă</dt><dd>Browserul este legat de interceptor: nu are altă cale spre rețea și nu contactează niciodată servere de actualizare, telemetrie sau navigare sigură.</dd>
+  </dl>
+</div>
+
+<h2>Setări</h2>
+<p>Deschideți <b>Vapr &gt; Setări</b> (sau meniul din zona de notificare). Fiecare modificare se aplică imediat și este ținută minte pentru următoarea pornire.</p>
+<div class="defs">
+  <dl>
+    <dt>Limbă</dt><dd>Una dintre cele 24 de limbi oficiale ale Uniunii Europene. La prima pornire este limba sistemului Windows sau engleza. Site-urile nu o văd.</dd>
+    <dt>Mod întunecat</dt><dd>Comută ferestrele Vapr între tema deschisă și cea întunecată.</dd>
+    <dt>Rută</dt><dd>Directă (cu DNS prin HTTPS), Tor Browser (127.0.0.1:9150), serviciul Tor (127.0.0.1:9050), propriul proxy SOCKS5 sau VPN-ul integrat.</dd>
+    <dt>Server DNS prin HTTPS</dt><dd>Cloudflare sau Quad9, folosit de ruta directă și pentru a găsi serverul VPN-ului dvs.</dd>
+    <dt>Strict numai TLS 1.3</dt><dd>Dezactivat implicit, pentru a se deschide site-urile cu TLS 1.2 sau mai nou. Activați pentru a accepta numai TLS 1.3; site-urile vechi fără TLS 1.3 nu se mai deschid atunci.</dd>
+    <dt>Blochează toate cookie-urile</dt><dd>Dezactivat implicit. Activați pentru a refuza orice cookie, inclusiv de la site-urile de încredere; cookie-urile din memorie sunt șterse imediat. Autentificarea și coșurile nu mai funcționează, iar unele site-uri s-ar putea să nu se deschidă.</dd>
+    <dt>Cookie-uri momeală</dt><dd>Oferă urmăritorilor de analiză momeli aleatorii (activat) sau îi blochează (dezactivat). Sunt blocați și cât timp toate cookie-urile sunt blocate.</dd>
+  </dl>
+</div>
+<p>Vapr ține minte și dimensiunea ferestrei principale și a celei private și o folosește data viitoare. Până atunci se deschid la 85% din ecran. Se păstrează numai dimensiunea, niciodată conținutul.</p>
+<p>Există o singură fereastră principală: pornirea din nou aduce în față Vapr-ul care rulează deja.</p>
+
+<h2>Folosirea Tor</h2>
+<p>Pentru a vă ascunde adresa IP de site-urile vizitate, dirijați Vapr prin Tor:</p>
+<ol>
+  <li>Porniți <b>Tor Browser</b> (lăsați-l deschis) sau <b>serviciul Tor</b>.</li>
+  <li>În <b>Setări &gt; Rută</b> alegeți <i>Tor Browser</i> sau <i>Serviciul Tor</i>.</li>
+  <li>Conexiunile noi trec acum prin Tor; și numele site-urilor sunt rezolvate de Tor.</li>
+</ol>
+<div class="callout note">Dacă Tor nu rulează, conexiunile eșuează, iar jurnalul arată că proxy-ul SOCKS5 nu este accesibil. Vapr nu revine niciodată la o conexiune directă.</div>
+
+<h2>Folosirea unui VPN</h2>
+<p>Vapr are un VPN WireGuard integrat. Vă ascunde adresa IP de site-urile vizitate, iar site-urile de rețeaua dvs. Aveți nevoie de un cont la un furnizor VPN:</p>
+<ol>
+  <li>În <b>Setări &gt; Rută</b> alegeți <i>VPN (WireGuard integrat)</i> și apăsați <b>Profiluri VPN...</b>, apoi <b>Adăugare profil</b>.</li>
+  <li>Alegeți furnizorul. Vapr arată unde se găsește fișierul lui de configurare WireGuard.</li>
+  <li>Descărcați fișierul cu alt browser (Vapr nu poate descărca fișiere) și apăsați <b>Importare fișier...</b> sau lipiți textul lui.</li>
+  <li>Apăsați <b>Salvare</b>. Fereastra principală arată <i>VPN: conectat</i> lângă <b>Rută</b>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Funcționează cu fișierul de configurare WireGuard din pagina contului dvs. Puteți păstra mai multe profiluri, de exemplu câte unul pentru fiecare țară.</dd>
+    <dt>ExpressVPN</dt><dd>Nu are fișiere WireGuard pentru alte programe. Conectați în schimb aplicația ExpressVPN și lăsați ruta pe Directă.</dd>
+    <dt>Altul</dt><dd>Funcționează orice server WireGuard, și al dvs. sau al firmei.</dd>
+  </dl>
+</div>
+<div class="callout note">Numai Vapr folosește acest VPN, celelalte programe nu. Dacă serverul VPN nu răspunde, nu se conectează nimic: Vapr nu revine niciodată la o conexiune directă.</div>
+<div class="callout tip">Fișierul de configurare conține cheia dvs. privată. Ștergeți-l după import: Vapr are propria copie, criptată pentru contul dvs. Windows.</div>
+
+<h2>Testarea scurgerilor de date</h2>
+<p>Pe site-uri de test independente puteți verifica ce mai poate afla un site despre dvs. Deschideți-le într-o filă:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: testează blocarea urmăritorilor și cât de unică este amprenta.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: teste detaliate pentru WebRTC, canvas, WebGL, TLS și fonturi.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: compară amprenta dvs. cu a multor alte browsere.</dd>
+  </dl>
+</div>
+<div class="callout tip">Scopul nu este un rezultat „unic”, care se schimbă la fiecare vizită, ci unul identic pentru toți utilizatorii Vapr.</div>
+
+<h2>Ce nu poate face Vapr</h2>
+<p>Niciun browser nu vă face invizibil. Țineți cont de aceste limite:</p>
+<div class="trust" level="high">Cookie-uri, istoric, memorii cache și datele site-urilor: numai în memorie, niciodată pe disc.</div>
+<div class="trust" level="high">Rețeaua și furnizorul de internet nu văd numele site-urilor vizitate (DNS prin HTTPS, Tor sau VPN).</div>
+<div class="trust" level="medium">Fără Tor sau VPN, site-urile văd în continuare adresa dvs. IP, iar furnizorul de internet vede la ce adrese IP vă conectați.</div>
+<div class="trust" level="medium">Autentificarea pe un site vă identifică față de acel site, în fiecare filă care îl afișează.</div>
+<div class="trust" level="medium">Fusul orar și fonturile instalate nu sunt ascunse, iar scripturile din web worker-i văd valorile hardware reale.</div>
+<div class="trust" level="low">Motorul eliberează memoria fără să o suprascrie; malware-ul de pe computer, înregistrarea ecranului și fișierul de paginare Windows nu pot fi controlate de Vapr.</div>
+
+<h2>Tastatură și mouse</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Filă nouă / închide fila.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Fila următoare / anterioară.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Salt la bara de adrese.</dd>
+    <dt>Ctrl+D</dt><dd>Marchează această pagină sau editează marcajul ei.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Afișează sau ascunde bara de marcaje.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Organizare marcaje.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Reîncarcă. <b>Esc</b> oprește încărcarea.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Înapoi / înainte.</dd>
+    <dt>Ctrl+F</dt><dd>Căutare în pagină.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Mărește / micșorează / dimensiune reală (și pe tastatura numerică). Procentul este afișat două secunde.</dd>
+    <dt>Ctrl+rotița mouse-ului</dt><dd>Mărește și micșorează; și aici este afișat procentul.</dd>
+    <dt>Rotița mouse-ului</dt><dd>Derulează pagina în sus și în jos; înclinați rotița pentru a derula lateral.</dd>
+    <dt>Ctrl+,</dt><dd>Setări (în fereastra principală).</dd>
+    <dt>F1</dt><dd>Acest ajutor.</dd>
+  </dl>
+</div>
+
+<h2>Depanare</h2>
+<div class="defs">
+  <dl>
+    <dt>„Interceptorul de rețea nu rulează”</dt><dd>Vapr nu și-a putut deschide proxy-ul local. Reporniți Vapr; fără interceptor nu se deschide nicio fereastră, deci nimic nu îl poate ocoli.</dd>
+    <dt>Un site nu se încarcă</dt><dd>Consultați jurnalul interceptorului. O intrare <i>blocat</i> arată regula filtrului; o intrare <i>eroare</i> arată de ce a eșuat conexiunea.</dd>
+    <dt>Un site afișează o eroare de conexiune</dt><dd>Dacă <b>Strict numai TLS 1.3</b> este activat, poate că site-ul nu acceptă TLS 1.3: dezactivați opțiunea în setări și reîncărcați.</dd>
+    <dt>VPN-ul nu se conectează</dt><dd>Fereastra principală arată motivul. Încercați alt server al furnizorului sau descărcați un fișier de configurare nou: cel vechi poate să fi expirat. Până când VPN-ul funcționează, nu se conectează nimic.</dd>
+    <dt>Un site se reîncarcă la nesfârșit</dt><dd>S-ar putea să aibă nevoie de cookie-uri. Dacă <b>Blochează toate cookie-urile</b> este activat, dezactivați opțiunea în setări și reîncărcați.</dd>
+    <dt>Nu rămân autentificat</dt><dd>Verificați dacă <b>Blochează toate cookie-urile</b> este dezactivat în setări. Țineți deschisă o filă a site-ului sau adăugați-l la site-urile de încredere: cookie-urile lui rămân atunci până la închiderea ferestrei private.</dd>
+    <dt>Un videoclip sau un joc nu funcționează</dt><dd>Videoclipurile YouTube rulează până la 1080p. Playerele care oferă numai WebM, VP9 sau AV1 nu funcționează. DRM (video protejat), WebRTC și accesul la dispozitive lipsesc intenționat, pentru că vă pot identifica.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

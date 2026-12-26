@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Nápověda Vapr</title>
+</head>
+<body>
+
+<h2>Vítejte v prohlížeči Vapr</h2>
+<p>Vapr je <b>soukromý prohlížeč beze stop</b>. Jeho název říká, co dělá: <i style="color:{{accent}}">vše zmizí v okamžiku, kdy ho zavřete</i>. Vapr drží prohlížení v paměti, přísně omezuje cookies, povoluje jen zabezpečená připojení a váš prohlížeč vypadá jako každý jiný Vapr.</p>
+<div class="cards">
+  <div class="card"><h3>Nic se neukládá</h3><p>Historie, cookies, mezipaměti a data webů jsou jen v paměti; uchovávají se pouze záložky a profily VPN, které přidáte. Cookies webu se smažou, jakmile ho nezobrazuje žádný panel.</p></div>
+  <div class="card"><h3>Cookies pod kontrolou</h3><p>Cookies třetích stran jsou vždy blokovány. Vlastní cookies webu trvají jen, dokud ho zobrazuje panel. Lišty s cookies jsou odmítnuty za vás. Analytické sledovače dostávají jen náhodné návnady. Můžete také blokovat všechny cookies.</p></div>
+  <div class="card"><h3>Jen zabezpečená připojení</h3><p>Nešifrované HTTP nikdy neopustí váš počítač. Vyžaduje se TLS 1.2 nebo novější a můžete vyžadovat TLS 1.3.</p></div>
+  <div class="card"><h3>Soukromé DNS</h3><p>Názvy webů se vyhledávají přes DNS přes HTTPS (nebo přes Tor či vaši VPN), nikdy překladačem vaší sítě.</p></div>
+  <div class="card"><h3>Blokování před připojením</h3><p>Reklamy, sledovače, těžaři kryptoměn a škodlivé domény jsou zastaveny ještě před otevřením spojení.</p></div>
+  <div class="card"><h3>Jeden společný otisk</h3><p>Každý Vapr hlásí stejný obecný profil prohlížeče, takže splynete s ostatními, místo abyste vyčnívali.</p></div>
+</div>
+
+<h2>Začínáme</h2>
+<p>Po spuštění Vapr dvě sekundy zobrazuje úvod a potom čeká v <b>oznamovací oblasti</b> (ikony vedle hodin); soukromé okno se otevře hned. Krátké oznámení vás na to upozorní a po dvou sekundách zmizí. Kliknutím na ikonu Vapr otevřete hlavní okno, pravým tlačítkem nabídku.</p>
+<ol>
+  <li>Do adresního řádku soukromého okna zadejte adresu nebo hledaná slova a stiskněte <b>Enter</b>.</li>
+  <li>Další panely otevřete tlačítkem <b>+</b> (nebo <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). Kurzor už je v adresním řádku, můžete rovnou psát.</li>
+  <li>Otočením <b>kolečka myši</b> dolů posunete stránku dolů, nahoru se vrátíte. Naklápěcí kolečko posouvá i do stran.</li>
+  <li>Až skončíte, zavřete panel nebo okno. Cookies a data webu se smažou, jakmile ho už nezobrazuje žádný panel.</li>
+</ol>
+<p>V hlavním okně <b>Nový panel</b> (nebo <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) otevře další panel v soukromém okně a pole nahoře otevře adresu nebo hledání v novém panelu.</p>
+<div class="callout tip">Zavření hlavního okna Vapr neukončí; dál běží v oznamovací oblasti. Ukončíte ho přes <b>Vapr &gt; Ukončit</b>.</div>
+
+<h2>Soukromé okno a jeho panely</h2>
+<p>Vapr má <b>jedno soukromé okno</b>; vše, co otevřete, v něm dostane vlastní panel. Stránky kreslí jádro Servo (jádro s otevřeným kódem napsané v jazyce Rust), které vše drží v paměti.</p>
+<div class="defs">
+  <dl>
+    <dt>Panely</dt><dd>Web si může ponechat vlastní cookies v paměti jen, dokud ho zobrazuje některý z vašich panelů; když zavřete poslední panel webu nebo přejdete jinam, jeho cookies a úložiště se smažou. Cookies třetích stran jsou vždy blokovány. Důvěryhodné weby si cookies ponechají do zavření soukromého okna.</dd>
+    <dt>Vyskakovací okna</dt><dd>Stránka otevřená jinou stránkou (odkaz s novým cílem, přihlašovací okno) se otevře v novém panelu. Všechny panely sdílejí stejné cookies v paměti, takže přihlášení funguje dál.</dd>
+    <dt>Zámek</dt><dd>Kliknutím na zámek vedle adresy uvidíte, jak je připojení šifrováno a jaký certifikát web má: pro koho a kým byl vydán, jak dlouho platí a jeho otisk. Uvedeny jsou i certifikáty, které za něj ručí.</dd>
+    <dt>Okraje stránky</dt><dd>Plocha stránky roste po krocích 200 x 100 pixelů s šedým okrajem, aby vás velikost okna neprozradila.</dd>
+    <dt>Otevřené panely</dt><dd>Hlavní okno zobrazuje otevřené panely. Kliknutím panel zobrazíte, tlačítkem <b>Zavřít</b> ho zavřete.</dd>
+    <dt>Spálit</dt><dd>Naráz zavře soukromé okno a všechny jeho panely: tlačítko s plamenem v okně, <b>Spálit vše</b> v hlavním okně nebo <b>Spálit všechny panely</b> v nabídce <b>Vapr</b>.</dd>
+    <dt>Stahování</dt><dd>Vapr zatím neumí stahovat soubory. Na stránkách zatím není ani místní nabídka nebo výběr souborů.</dd>
+  </dl>
+</div>
+<div class="callout note">Stránky vás nikdy nežádají o kameru, mikrofon, polohu nebo oznámení: Vapr každou takovou žádost odmítne.</div>
+
+<h2>Záložky</h2>
+<p>Stisknutím <b>hvězdičky</b> vedle adresního řádku (nebo <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>) přidáte aktuální stránku do záložek. Zvolte název a složku nebo rovnou vytvořte novou složku. Plná hvězdička znamená, že stránka už v záložkách je; stisknutím záložku upravíte nebo odeberete.</p>
+<div class="defs">
+  <dl>
+    <dt>Lišta záložek</dt><dd>Zobrazuje záložky a složky pod adresním řádkem. Kliknutím záložku otevřete, prostředním tlačítkem v novém panelu, kliknutím na složku uvidíte její obsah. Je-li lišta příliš dlouhá, otáčejte nad ní kolečkem myši.</dd>
+    <dt>Pravé tlačítko</dt><dd>Otevře záložku v novém panelu, upraví ji, přejmenuje nebo odebere.</dd>
+    <dt>Uspořádat záložky</dt><dd>V nabídce soukromého okna nebo <b>Vapr &gt; Záložky</b> v hlavním okně: přidávejte záložky a složky, posouvejte je nahoru a dolů, upravujte je (i pro přesun do jiné složky) a odebírejte. Dvojité kliknutí záložku otevře.</dd>
+    <dt>Skrytí nebo zobrazení lišty</dt><dd>Ctrl+Shift+B nebo nabídka soukromého okna.</dd>
+  </dl>
+</div>
+<div class="callout note">Záložky jsou jediná data o prohlížení, která Vapr uchovává. Jsou uloženy šifrovaně, takže je jiné účty Windows nepřečtou, ale každý, kdo používá váš účet Windows, je může vidět. Odinstalováním Vapr se odstraní.</div>
+
+<h2>Cookies: blokování, důvěryhodné weby a návnady</h2>
+<p><b>Cookies třetích stran nejsou nikdy povoleny</b>, takže vás vložený sledovač nemůže s jejich pomocí sledovat z webu na web. Vlastní cookies webu se drží <b>jen v paměti, dokud web zobrazuje některý z vašich panelů</b>, takže přihlášení a nákupní košíky fungují. Když zavřete poslední panel webu nebo přejdete jinam, jeho cookies a úložiště se smažou.</p>
+<p>Má-li si vás web pamatovat o něco déle, přidejte ho v hlavním okně do seznamu <b>Důvěryhodné weby pro cookies</b> (například <span style="color:{{accent}}">example.com</span>; subdomény jsou zahrnuty). Důvěryhodný web si cookies ponechá, i když ho opustíte, ale stále s omezeními:</p>
+<ul>
+  <li>jsou jen v paměti a zmizí při zavření soukromého okna,</li>
+  <li>nikdy se nezapisují na disk,</li>
+  <li>cookies třetích stran jsou vždy blokovány, i u důvěryhodných webů.</li>
+</ul>
+<p>Analytické sledovače (například Google Analytics nebo Meta pixel) dostávají <b>falešné cookies</b>: nové náhodné identifikátory při každém požadavku. Jejich skripty fungují dál, ale shromážděná data jsou k ničemu. Chcete-li tyto sledovače zcela blokovat, vypněte to v nastavení.</p>
+<h3>Blokování všech cookies</h3>
+<p>Zapněte v nastavení <b>Blokovat všechny cookies</b>, chcete-li odmítat všechny cookies, i od důvěryhodných webů. Cookies v paměti se hned smažou a analytické sledovače budou blokovány, místo aby dostávaly návnady.</p>
+<div class="callout note">Bez cookies se nemůžete přihlásit ani používat nákupní košík, lišty s cookies se mohou vracet na každé stránce a některé weby se mohou stále načítat nebo se neotevřou. Pro takové weby nastavení zase vypněte.</div>
+<h3>Lišty s cookies</h3>
+<p>Vapr odpovídá na lišty s cookies za vás s <b>nejmenším souhlasem</b>: v běžných lištách klikne na <i>Odmítnout vše</i> nebo <i>Jen nezbytné</i>. Odpověď se uloží jako ostatní cookies webu, takže se lišta nevrací na každé stránce. Je <b>omezená</b>:</p>
+<ul>
+  <li>drží se jen v paměti, dokud web zobrazuje panel,</li>
+  <li>smaže se spolu s ostatními cookies webu, když zavřete jeho poslední panel.</li>
+</ul>
+<div class="callout tip">Nemá-li lišta na první obrazovce tlačítko pro odmítnutí, odpovězte jednou sami. Vapr si odpověď pamatuje, dokud web zobrazuje panel.</div>
+<div class="callout ok">Změny důvěryhodných webů platí hned, i pro otevřené panely. Přidejte web dříve, než ho opustíte, jinak už jeho cookies budou pryč.</div>
+
+<h2>Síťový zachytávač</h2>
+<p>Veškerý provoz prohlížeče prochází síťovým zachytávačem Vapr ve vašem počítači. Hlavní okno živě ukazuje, co dělá, s počítadly nahoře. Protokol je jen v paměti a při ukončení Vapr se smaže.</p>
+<div class="defs">
+  <dl>
+    <dt>povoleno</dt><dd>Bylo otevřeno zabezpečené spojení. Zobrazuje se trasa (adresa nebo SOCKS5).</dd>
+    <dt>blokováno</dt><dd>Filtr zastavil požadavek před otevřením spojení (reklamy, sledovače, těžaři, malware nebo místní adresy), nebo byla odmítnuta žádost o oprávnění.</dd>
+    <dt>nezabezpečené</dt><dd>Nešifrovaný požadavek (HTTP) byl převeden na HTTPS nebo zahozen, nebo server nesplnil požadavek na TLS.</dd>
+    <dt>cookies odstraněny</dt><dd>Cookies a úložiště webu byly smazány, protože ho už nezobrazuje žádný panel, nebo byly cookies blokovány (třetích stran, případně všechny, pokud jste to zvolili v nastavení).</dd>
+    <dt>návnada</dt><dd>Sledovač dostal falešné cookies místo skutečných.</dd>
+    <dt>relace</dt><dd>Soukromé okno se otevřelo nebo zavřelo, nebo se změnila síťová trasa.</dd>
+    <dt>chyba</dt><dd>Spojení se nezdařilo, například protože se nepodařilo přeložit název.</dd>
+  </dl>
+</div>
+<p>Rozevíracím seznamem nad protokolem zobrazíte jen jeden druh událostí, tlačítkem <b>Vymazat</b> protokol smažete.</p>
+
+<h2>Jak vás Vapr chrání</h2>
+<div class="defs">
+  <dl>
+    <dt>Žádné ukládání</dt><dd>Uchovává se jen nastavení, důvěryhodné weby, záložky a profily VPN (poslední dvě šifrovaně). Cookies, mezipaměť HTTP, místní úložiště a IndexedDB zůstávají v paměti. Service workery, hlášení o pádech a služby na pozadí jsou vypnuté. Cokoli jádro přesto zapíše, se při ukončení Vapr a znovu při dalším spuštění zničí.</dd>
+    <dt>Jen HTTPS</dt><dd>Stránky přes HTTP se převádějí na HTTPS; nezabezpečené podřízené zdroje a data bez TLS se zahazují. Ve výchozím nastavení TLS 1.2 nebo novější (jen TLS 1.3, pokud to zapnete).</dd>
+    <dt>Soukromé DNS</dt><dd>DNS přes HTTPS ke Cloudflare nebo Quad9, případně vzdálené DNS přes Tor. S VPN odpovídá její vlastní server DNS uvnitř tunelu. Názvy vedoucí na váš vlastní počítač se odmítají (DNS rebinding).</dd>
+    <dt>Filtr požadavků</dt><dd>Vestavěný seznam zastavuje reklamy, sledovače, těžaře kryptoměn a škodlivé domény, v prohlížeči a ještě jednou v zachytávači.</dd>
+    <dt>Otisk prohlížeče</dt><dd>Jednotný profil pro všechny (User-Agent, jazyk, velikost obrazovky, hardware, platforma), okraje stránky, jemný šum při čtení canvas, WebGL a zvuku; odstraněny jsou WebRTC, baterie, Bluetooth, USB, HID, sériové porty a seznamy zařízení. Jen YouTube se v User-Agentu dozví skutečné jádro (Servo), jinak totiž zastavuje videa.</dd>
+    <dt>Izolace</dt><dd>Servo je napsáno v jazyce Rust, který bezpečně pracuje s pamětí, což vylučuje mnohé chyby paměti, na které útoky spoléhají.</dd>
+    <dt>Uzamčená síť</dt><dd>Prohlížeč je vázán na zachytávač: jinou cestu do sítě nemá a nikdy nekomunikuje se servery pro aktualizace, telemetrii nebo bezpečné prohlížení.</dd>
+  </dl>
+</div>
+
+<h2>Nastavení</h2>
+<p>Otevřete <b>Vapr &gt; Nastavení</b> (nebo nabídku v oznamovací oblasti). Každá změna platí hned a pamatuje se pro další spuštění.</p>
+<div class="defs">
+  <dl>
+    <dt>Jazyk</dt><dd>Jeden z 24 úředních jazyků Evropské unie. Při prvním spuštění je to jazyk Windows, nebo angličtina. Weby ho nevidí.</dd>
+    <dt>Tmavý režim</dt><dd>Přepíná okna Vapr mezi světlým a tmavým motivem.</dd>
+    <dt>Trasa</dt><dd>Přímá (s DNS přes HTTPS), Tor Browser (127.0.0.1:9150), služba Tor (127.0.0.1:9050), vlastní proxy SOCKS5 nebo vestavěná VPN.</dd>
+    <dt>Překladač DNS přes HTTPS</dt><dd>Cloudflare nebo Quad9; používá ho přímá trasa a hledání serveru vaší VPN.</dd>
+    <dt>Přísně jen TLS 1.3</dt><dd>Ve výchozím nastavení vypnuto, aby se otevíraly weby s TLS 1.2 nebo novějším. Zapněte, chcete-li přijímat jen TLS 1.3; staré weby bez TLS 1.3 se pak neotevřou.</dd>
+    <dt>Blokovat všechny cookies</dt><dd>Ve výchozím nastavení vypnuto. Zapněte, chcete-li odmítat všechny cookies, i od důvěryhodných webů; cookies v paměti se hned smažou. Přihlašování a nákupní košíky pak nefungují a některé weby se nemusí otevřít.</dd>
+    <dt>Falešné cookies</dt><dd>Dávat analytickým sledovačům náhodné návnady (zapnuto), nebo je blokovat (vypnuto). Blokovány jsou i tehdy, když jsou blokovány všechny cookies.</dd>
+  </dl>
+</div>
+<p>Vapr si pamatuje také velikost hlavního a soukromého okna a příště ji použije. Do té doby se otevírají na 85 % obrazovky. Uchovává se jen velikost, nikdy obsah.</p>
+<p>Hlavní okno je jen jedno: opětovné spuštění přenese do popředí běžící Vapr.</p>
+
+<h2>Používání Toru</h2>
+<p>Chcete-li před navštívenými weby skrýt svou IP adresu, veďte Vapr přes Tor:</p>
+<ol>
+  <li>Spusťte <b>Tor Browser</b> (nechte ho otevřený) nebo <b>službu Tor</b>.</li>
+  <li>V <b>Nastavení &gt; Trasa</b> zvolte <i>Tor Browser</i> nebo <i>Služba Tor</i>.</li>
+  <li>Nová spojení teď jdou přes Tor; i názvy webů překládá Tor.</li>
+</ol>
+<div class="callout note">Pokud Tor neběží, spojení se nezdaří a protokol hlásí, že proxy SOCKS5 není dostupná. Vapr nikdy nepřejde na přímé připojení.</div>
+
+<h2>Používání VPN</h2>
+<p>Vapr má vestavěnou VPN WireGuard. Skrývá vaši IP adresu před navštívenými weby a weby před vaší sítí. Potřebujete účet u poskytovatele VPN:</p>
+<ol>
+  <li>V <b>Nastavení &gt; Trasa</b> zvolte <i>VPN (vestavěný WireGuard)</i> a stiskněte <b>Profily VPN...</b>, potom <b>Přidat profil</b>.</li>
+  <li>Vyberte poskytovatele. Vapr ukáže, kde najdete jeho konfigurační soubor WireGuard.</li>
+  <li>Soubor stáhněte jiným prohlížečem (Vapr soubory stahovat neumí) a stiskněte <b>Importovat soubor...</b>, nebo vložte jeho text.</li>
+  <li>Stiskněte <b>Uložit</b>. Hlavní okno vedle <b>Trasa</b> ukáže <i>VPN: připojeno</i>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Fungují s konfiguračním souborem WireGuard ze stránky vašeho účtu. Profilů můžete mít více, například jeden pro každou zemi.</dd>
+    <dt>ExpressVPN</dt><dd>Nemá soubory WireGuard pro jiné programy. Místo toho se připojte v aplikaci ExpressVPN a ponechte přímou trasu.</dd>
+    <dt>Jiné</dt><dd>Funguje každý server WireGuard, i váš vlastní nebo firemní.</dd>
+  </dl>
+</div>
+<div class="callout note">Tuto VPN používá jen Vapr, ostatní programy ne. Pokud server VPN neodpovídá, nic se nepřipojí: Vapr nikdy nepřejde na přímé připojení.</div>
+<div class="callout tip">Konfigurační soubor obsahuje váš soukromý klíč. Po importu ho smažte: Vapr má vlastní kopii, zašifrovanou pro váš účet Windows.</div>
+
+<h2>Kontrola úniků</h2>
+<p>Na nezávislých testovacích webech si můžete ověřit, co o vás web ještě může zjistit. Otevřete je v panelu:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: testuje blokování sledovačů a jedinečnost otisku.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: podrobné testy WebRTC, canvas, WebGL, TLS a písem.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: porovnává váš otisk s mnoha jinými prohlížeči.</dd>
+  </dl>
+</div>
+<div class="callout tip">Cílem není „jedinečný“ výsledek, který se při každé návštěvě mění, ale výsledek stejný pro všechny uživatele Vapr.</div>
+
+<h2>Co Vapr neumí</h2>
+<p>Žádný prohlížeč vás neučiní neviditelnými. Mějte na paměti tato omezení:</p>
+<div class="trust" level="high">Cookies, historie, mezipaměti a data webů: jen v paměti, nikdy na disku.</div>
+<div class="trust" level="high">Vaše síť a poskytovatel internetu nevidí názvy webů, které navštěvujete (DNS přes HTTPS, Tor nebo VPN).</div>
+<div class="trust" level="medium">Bez Toru nebo VPN weby stále vidí vaši IP adresu a poskytovatel internetu vidí, ke kterým IP adresám se připojujete.</div>
+<div class="trust" level="medium">Přihlášením k webu se mu prozradíte, v každém panelu, který ho zobrazuje.</div>
+<div class="trust" level="medium">Časové pásmo a nainstalovaná písma nejsou skryty a skripty ve web workerech vidí skutečné hodnoty hardwaru.</div>
+<div class="trust" level="low">Jádro uvolňuje paměť, aniž by ji přepsalo; malware v počítači, záznam obrazovky a stránkovací soubor Windows jsou mimo kontrolu Vapr.</div>
+
+<h2>Klávesnice a myš</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Nový panel / zavřít panel.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Další / předchozí panel.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Přejít do adresního řádku.</dd>
+    <dt>Ctrl+D</dt><dd>Přidat stránku do záložek nebo upravit její záložku.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Zobrazit nebo skrýt lištu záložek.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Uspořádat záložky.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Obnovit. <b>Esc</b> zastaví načítání.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Zpět / vpřed.</dd>
+    <dt>Ctrl+F</dt><dd>Najít na stránce.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Zvětšit / zmenšit / skutečná velikost (i na číselné klávesnici). Procento se zobrazí na dvě sekundy.</dd>
+    <dt>Ctrl+kolečko myši</dt><dd>Zvětšit a zmenšit; i zde se zobrazí procento.</dd>
+    <dt>Kolečko myši</dt><dd>Posouvá stránku nahoru a dolů; nakloněním kolečka do stran.</dd>
+    <dt>Ctrl+,</dt><dd>Nastavení (v hlavním okně).</dd>
+    <dt>F1</dt><dd>Tato nápověda.</dd>
+  </dl>
+</div>
+
+<h2>Řešení potíží</h2>
+<div class="defs">
+  <dl>
+    <dt>„Síťový zachytávač neběží“</dt><dd>Vapr nemohl otevřít místní proxy. Spusťte Vapr znovu; bez zachytávače se neotevře žádné okno, takže ho nic nemůže obejít.</dd>
+    <dt>Web se nenačte</dt><dd>Podívejte se do protokolu zachytávače. Záznam <i>blokováno</i> ukazuje pravidlo filtru, záznam <i>chyba</i> důvod, proč se spojení nezdařilo.</dd>
+    <dt>Web hlásí chybu připojení</dt><dd>Je-li zapnuto <b>Přísně jen TLS 1.3</b>, web možná nepodporuje TLS 1.3: vypněte to v nastavení a stránku obnovte.</dd>
+    <dt>VPN se nepřipojí</dt><dd>Důvod ukazuje hlavní okno. Zkuste jiný server svého poskytovatele nebo stáhněte nový konfigurační soubor: starý mohl vypršet. Dokud VPN nefunguje, nic se nepřipojí.</dd>
+    <dt>Web se stále znovu načítá</dt><dd>Možná potřebuje cookies. Je-li zapnuto <b>Blokovat všechny cookies</b>, vypněte to v nastavení a stránku obnovte.</dd>
+    <dt>Nezůstávám přihlášen</dt><dd>Zkontrolujte, že je v nastavení vypnuto <b>Blokovat všechny cookies</b>. Nechte otevřený panel webu nebo web přidejte mezi důvěryhodné: jeho cookies pak zůstanou do zavření soukromého okna.</dd>
+    <dt>Video nebo hra nefunguje</dt><dd>Videa na YouTube se přehrávají do 1080p. Přehrávače, které nabízejí jen WebM, VP9 nebo AV1, nefungují. DRM (chráněné video), WebRTC a přístup k zařízením záměrně chybějí, protože vás mohou identifikovat.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

@@ -31,15 +31,7 @@ TrayController::TrayController(QObject *parent_ptr)
         m_icon_ptr->showMessage(QString(), QString(), QSystemTrayIcon::NoIcon, 0);
     });
 
-    m_menu_ptr->addAction(tr("Open Vapr"), this, &TrayController::openRequested);
-    m_menu_ptr->addAction(tr("New tab"), this, &TrayController::newSessionRequested);
-    m_menu_ptr->addSeparator();
-    m_menu_ptr->addAction(tr("Settings"), this, &TrayController::settingsRequested);
-    m_menu_ptr->addAction(tr("Help"), this, &TrayController::helpRequested);
-    m_menu_ptr->addAction(tr("About"), this, &TrayController::aboutRequested);
-    m_menu_ptr->addSeparator();
-    m_menu_ptr->addAction(tr("Exit"), this, &TrayController::exitRequested);
-
+    retranslate();
     m_icon_ptr->setContextMenu(m_menu_ptr);
     m_icon_ptr->setToolTip(QStringLiteral("Vapr - Private Browser"));
 
@@ -91,4 +83,20 @@ void TrayController::notify(const QString &title, const QString &text)
 void TrayController::setToolTip(const QString &text)
 {
     m_icon_ptr->setToolTip(text);
+}
+
+/*
+ * Builds the menu again after the language changed.
+ */
+void TrayController::retranslate()
+{
+    m_menu_ptr->clear();
+    m_menu_ptr->addAction(tr("Open Vapr"), this, &TrayController::openRequested);
+    m_menu_ptr->addAction(tr("New tab"), this, &TrayController::newSessionRequested);
+    m_menu_ptr->addSeparator();
+    m_menu_ptr->addAction(tr("Settings"), this, &TrayController::settingsRequested);
+    m_menu_ptr->addAction(tr("Help"), this, &TrayController::helpRequested);
+    m_menu_ptr->addAction(tr("About"), this, &TrayController::aboutRequested);
+    m_menu_ptr->addSeparator();
+    m_menu_ptr->addAction(tr("Exit"), this, &TrayController::exitRequested);
 }

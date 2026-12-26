@@ -6,6 +6,7 @@
 #include "RequestFilter.h"
 #include "SecureMemory.h"
 #include "Settings.h"
+#include "VpnManager.h"
 
 #include <QNetworkProxy>
 #include <QRegularExpression>
@@ -156,6 +157,9 @@ ProxyConnection::ProxyConnection(qintptr socketDescriptor, InterceptorProxy *pro
     , m_upstream_ptr(nullptr)
     , m_state(State::ReadingRequest)
     , m_port(0)
+    , m_socks(false)
+    , m_vpn(false)
+    , m_socksPort(0)
     , m_addressIndex(0)
     , m_decoy(false)
     , m_tlsVerified(false)
@@ -208,6 +212,7 @@ ProxyConnection::~ProxyConnection()
 {
     SecureMemory::wipe(m_buffer);
     SecureMemory::wipe(m_early);
+    SecureMemory::wipe(m_socksLogin);
 }
 
 /*
@@ -260,7 +265,7 @@ void ProxyConnection::onClientReadyRead()
  */
 void ProxyConnection::onUpstreamReadyRead()
 {
-    if (m_state == State::SocksGreeting || m_state == State::SocksConnecting)
+    if (m_state == State::SocksGreeting || m_state == State::SocksLogin || m_state == State::SocksConnecting)
     {
         handleSocks();
 
@@ -374,7 +379,22 @@ void ProxyConnection::handleConnect(const QString &authority)
 
     m_decoy = verdict.decoy;
 
-    if (m_proxy_ptr->settings()->useSocks() || !literal.isNull())
+    // The route is chosen once: a connection never changes it half way
+    m_socks = m_proxy_ptr->settings()->useSocks();
+    m_vpn = m_proxy_ptr->settings()->useVpn();
+    m_socksHost = m_proxy_ptr->settings()->upstreamHost();
+    m_socksPort = m_proxy_ptr->settings()->upstreamPort();
+
+    if (m_vpn)
+    {
+        m_state = State::WaitingForVpn;
+        connect(m_proxy_ptr->vpn(), &VpnManager::stateChanged, this, &ProxyConnection::checkVpn);
+        checkVpn();
+
+        return;
+    }
+
+    if (m_socks || !literal.isNull())
     {
         if (!literal.isNull())
         {
@@ -457,25 +477,25 @@ void ProxyConnection::connectUpstream()
         }
     });
 
-    if (m_proxy_ptr->settings()->useSocks())
+    if (m_socks)
     {
         connect(m_upstream_ptr, &QTcpSocket::connected, this, [this]()
         {
             m_state = State::SocksGreeting;
-            // Version 5, one method: no authentication
-            m_upstream_ptr->write(QByteArray("\x05\x01\x00", 3));
+            // Version 5, one method: no authentication, or user name and password for the VPN tunnel
+            m_upstream_ptr->write(m_socksLogin.isEmpty() ? QByteArray("\x05\x01\x00", 3) : QByteArray("\x05\x01\x02", 3));
         });
         connect(m_upstream_ptr, &QTcpSocket::errorOccurred, this, [this]()
         {
             if (m_state != State::Tunneling && m_state != State::Closed)
             {
                 fail(tr("SOCKS5 proxy %1:%2 not reachable (%3)")
-                         .arg(m_proxy_ptr->settings()->upstreamHost())
-                         .arg(m_proxy_ptr->settings()->upstreamPort())
+                         .arg(m_socksHost)
+                         .arg(m_socksPort)
                          .arg(m_upstream_ptr->errorString()));
             }
         });
-        m_upstream_ptr->connectToHost(m_proxy_ptr->settings()->upstreamHost(), m_proxy_ptr->settings()->upstreamPort());
+        m_upstream_ptr->connectToHost(m_socksHost, m_socksPort);
 
         return;
     }
@@ -517,6 +537,73 @@ void ProxyConnection::connectNextAddress()
 }
 
 /*
+ * VPN route: goes on once the tunnel exists, or fails when there will be none.
+ */
+void ProxyConnection::checkVpn()
+{
+    if (m_state != State::WaitingForVpn)
+    {
+        return;
+    }
+
+    VpnManager *vpn_ptr = m_proxy_ptr->vpn();
+
+    if (vpn_ptr->port() != 0)
+    {
+        m_socksPort = vpn_ptr->port();
+        m_socksLogin = vpn_ptr->socksLogin();
+        connectUpstream();
+
+        return;
+    }
+
+    // While the server is looked up the connection waits (until the timeout)
+    if (vpn_ptr->state() != VpnManager::State::Resolving)
+    {
+        fail(vpn_ptr->statusText());
+    }
+}
+
+/*
+ * Asks the SOCKS5 proxy for the connection to the server.
+ */
+void ProxyConnection::sendSocksRequest()
+{
+    // CONNECT request with the name: DNS is resolved remotely (e.g. by Tor)
+    QByteArray request("\x05\x01\x00", 3);
+    const QHostAddress literal(m_host);
+
+    if (literal.protocol() == QAbstractSocket::IPv4Protocol)
+    {
+        const quint32 ip = literal.toIPv4Address();
+        request.append('\x01');
+        request.append(static_cast<char>(ip >> 24));
+        request.append(static_cast<char>((ip >> 16) & 0xFF));
+        request.append(static_cast<char>((ip >> 8) & 0xFF));
+        request.append(static_cast<char>(ip & 0xFF));
+    }
+    else if (literal.protocol() == QAbstractSocket::IPv6Protocol)
+    {
+        const Q_IPV6ADDR ip = literal.toIPv6Address();
+        request.append('\x04');
+        request.append(reinterpret_cast<const char *>(ip.c), 16);
+    }
+    else
+    {
+        const QByteArray name = QUrl::toAce(m_host);
+        request.append('\x03');
+        request.append(static_cast<char>(name.size()));
+        request.append(name);
+    }
+
+    request.append(static_cast<char>(m_port >> 8));
+    request.append(static_cast<char>(m_port & 0xFF));
+    m_upstream_ptr->write(request);
+    SecureMemory::wipe(request);
+    m_state = State::SocksConnecting;
+}
+
+/*
  * Handles the SOCKS5 handshake replies.
  */
 void ProxyConnection::handleSocks()
@@ -530,7 +617,9 @@ void ProxyConnection::handleSocks()
             return;
         }
 
-        if (m_buffer.at(0) != 0x05 || m_buffer.at(1) != 0x00)
+        const char method = m_socksLogin.isEmpty() ? '\x00' : '\x02';
+
+        if (m_buffer.at(0) != 0x05 || m_buffer.at(1) != method)
         {
             fail(tr("SOCKS5 proxy requires an unsupported authentication"));
 
@@ -539,38 +628,34 @@ void ProxyConnection::handleSocks()
 
         m_buffer.remove(0, 2);
 
-        // CONNECT request with the name: DNS is resolved remotely (e.g. by Tor)
-        QByteArray request("\x05\x01\x00", 3);
-        const QHostAddress literal(m_host);
+        if (!m_socksLogin.isEmpty())
+        {
+            m_upstream_ptr->write(m_socksLogin);
+            SecureMemory::wipe(m_socksLogin);
+            m_state = State::SocksLogin;
 
-        if (literal.protocol() == QAbstractSocket::IPv4Protocol)
-        {
-            const quint32 ip = literal.toIPv4Address();
-            request.append('\x01');
-            request.append(static_cast<char>(ip >> 24));
-            request.append(static_cast<char>((ip >> 16) & 0xFF));
-            request.append(static_cast<char>((ip >> 8) & 0xFF));
-            request.append(static_cast<char>(ip & 0xFF));
-        }
-        else if (literal.protocol() == QAbstractSocket::IPv6Protocol)
-        {
-            const Q_IPV6ADDR ip = literal.toIPv6Address();
-            request.append('\x04');
-            request.append(reinterpret_cast<const char *>(ip.c), 16);
-        }
-        else
-        {
-            const QByteArray name = QUrl::toAce(m_host);
-            request.append('\x03');
-            request.append(static_cast<char>(name.size()));
-            request.append(name);
+            return;
         }
 
-        request.append(static_cast<char>(m_port >> 8));
-        request.append(static_cast<char>(m_port & 0xFF));
-        m_upstream_ptr->write(request);
-        SecureMemory::wipe(request);
-        m_state = State::SocksConnecting;
+        sendSocksRequest();
+    }
+
+    if (m_state == State::SocksLogin)
+    {
+        if (m_buffer.size() < 2)
+        {
+            return;
+        }
+
+        if (m_buffer.at(1) != 0x00)
+        {
+            fail(tr("SOCKS5 proxy refused the login"));
+
+            return;
+        }
+
+        m_buffer.remove(0, 2);
+        sendSocksRequest();
     }
 
     if (m_state != State::SocksConnecting || m_buffer.size() < 5)
@@ -618,7 +703,15 @@ void ProxyConnection::handleSocks()
             "address type not supported"
         };
         const QString reason = reply < 9 ? QString::fromLatin1(reasons[reply]) : QString::number(reply);
-        fail(tr("SOCKS5: %1").arg(reason));
+
+        if (m_vpn && !m_proxy_ptr->vpn()->connected())
+        {
+            fail(m_proxy_ptr->vpn()->statusText());
+
+            return;
+        }
+
+        fail(m_vpn ? tr("VPN: %1").arg(reason) : tr("SOCKS5: %1").arg(reason));
 
         return;
     }
@@ -643,9 +736,12 @@ void ProxyConnection::tunnelEstablished()
         SecureMemory::wipe(m_buffer);
     }
 
-    QString detail = m_proxy_ptr->settings()->useSocks()
-        ? tr("via SOCKS5")
-        : tr("via %1").arg(m_upstream_ptr->peerAddress().toString());
+    QString detail = tr("via VPN");
+
+    if (!m_vpn)
+    {
+        detail = m_socks ? tr("via SOCKS5") : tr("via %1").arg(m_upstream_ptr->peerAddress().toString());
+    }
 
     if (m_decoy)
     {

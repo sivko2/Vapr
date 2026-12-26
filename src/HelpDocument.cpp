@@ -4,8 +4,11 @@
 #include <QFile>
 #include <QRegularExpression>
 
-// Built-in help text
+// Built-in help text (English)
 static const char *const HELP_PATH = ":/qt/qml/Vapr/resources/help/help.html";
+
+// Built-in help text of another language (%1 = ISO 639-1 code)
+static const char *const TRANSLATED_HELP_PATH = ":/qt/qml/Vapr/resources/help/help_%1.html";
 
 /*
  * Creates the help document.
@@ -16,7 +19,20 @@ static const char *const HELP_PATH = ":/qt/qml/Vapr/resources/help/help.html";
 HelpDocument::HelpDocument(QObject *parent_ptr)
     : QObject(parent_ptr)
 {
-    QFile file(QString::fromLatin1(HELP_PATH));
+    setLanguage(QString());
+}
+
+/*
+ * Loads the help text of a language, the English one when there is none.
+ *
+ * Parameters:
+ * - language: ISO 639-1 code.
+ */
+void HelpDocument::setLanguage(const QString &language)
+{
+    const QString translated = QString::fromLatin1(TRANSLATED_HELP_PATH).arg(language);
+    QFile file(QFile::exists(translated) ? translated : QString::fromLatin1(HELP_PATH));
+    m_source.clear();
 
     if (file.open(QIODevice::ReadOnly))
     {

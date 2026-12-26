@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<title>Vapr palīdzība</title>
+</head>
+<body>
+
+<h2>Laipni lūdzam Vapr</h2>
+<p>Vapr ir <b>privāta pārlūkprogramma bez pēdām</b>. Nosaukums pasaka, ko tā dara: <i style="color:{{accent}}">viss pazūd brīdī, kad to aizverat</i>. Vapr glabā pārlūkošanu atmiņā, stingri ierobežo sīkfailus, atļauj tikai drošus savienojumus un liek jūsu pārlūkprogrammai izskatīties tāpat kā jebkuram citam Vapr.</p>
+<div class="cards">
+  <div class="card"><h3>Nekas netiek saglabāts</h3><p>Vēsture, sīkfaili, kešatmiņas un vietņu dati ir tikai atmiņā; tiek saglabātas tikai jūsu pievienotās grāmatzīmes un VPN profili. Vietnes sīkfaili tiek dzēsti, tiklīdz to nerāda neviena cilne.</p></div>
+  <div class="card"><h3>Sīkfaili kontrolē</h3><p>Trešo pušu sīkfaili vienmēr ir bloķēti. Vietnes pašas sīkfaili pastāv tikai, kamēr to rāda cilne. Sīkfailu paziņojumi tiek noraidīti jūsu vietā. Analītikas izsekotāji saņem tikai nejaušus mānekļus. Varat arī bloķēt visus sīkfailus.</p></div>
+  <div class="card"><h3>Tikai droši savienojumi</h3><p>Nešifrēts HTTP nekad neatstāj jūsu datoru. Nepieciešams TLS 1.2 vai jaunāks, un varat pieprasīt TLS 1.3.</p></div>
+  <div class="card"><h3>Privāts DNS</h3><p>Vietņu nosaukumi tiek meklēti ar DNS pār HTTPS (vai caur Tor vai jūsu VPN), nekad ar jūsu tīkla nosaukumu serveri.</p></div>
+  <div class="card"><h3>Bloķēšana pirms savienojuma</h3><p>Reklāmas, izsekotāji, kriptovalūtu racēji un ļaunatūras domēni tiek apturēti, pirms savienojums vispār tiek atvērts.</p></div>
+  <div class="card"><h3>Viens kopīgs nospiedums</h3><p>Katrs Vapr uzrāda vienu un to pašu vispārīgo pārlūkprogrammas profilu, tāpēc jūs saplūstat ar pārējiem, nevis izceļaties.</p></div>
+</div>
+
+<h2>Darba sākšana</h2>
+<p>Startējot Vapr divas sekundes rāda ievadu un pēc tam gaida <b>paziņojumu apgabalā</b> (ikonas pie pulksteņa); privātais logs atveras uzreiz. Par to vēsta īss paziņojums, kas pazūd pēc divām sekundēm. Noklikšķiniet uz Vapr ikonas, lai atvērtu galveno logu, vai ar labo pogu, lai atvērtu izvēlni.</p>
+<ol>
+  <li>Privātā loga adreses joslā ierakstiet adresi vai meklējamos vārdus un nospiediet <b>Enter</b>.</li>
+  <li>Citas cilnes atveriet ar <b>+</b> (vai <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). Kursors jau ir adreses joslā, varat uzreiz rakstīt.</li>
+  <li>Grieziet <b>peles ritenīti</b> uz leju, lai virzītos pa lapu lejup, un uz augšu, lai atgrieztos. Sasverams ritenītis ritina arī uz sāniem.</li>
+  <li>Kad esat pabeidzis, aizveriet cilni vai logu. Vietnes sīkfaili un dati tiek dzēsti, tiklīdz to vairs nerāda neviena cilne.</li>
+</ol>
+<p>Galvenajā logā <b>Jauna cilne</b> (vai <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) atver vēl vienu cilni privātajā logā, bet lauks augšpusē atver adresi vai meklējumu jaunā cilnē.</p>
+<div class="callout tip">Galvenā loga aizvēršana neaptur Vapr; tas turpina darboties paziņojumu apgabalā. Lai izietu, izmantojiet <b>Vapr &gt; Iziet</b>.</div>
+
+<h2>Privātais logs un tā cilnes</h2>
+<p>Vapr ir <b>viens privātais logs</b>; viss, ko atverat, tajā saņem savu cilni. Lapas zīmē Servo dzinējs (atvērtā koda dzinējs, rakstīts valodā Rust), kas visu glabā atmiņā.</p>
+<div class="defs">
+  <dl>
+    <dt>Cilnes</dt><dd>Vietne drīkst glabāt savus sīkfailus atmiņā tikai, kamēr to rāda kāda no jūsu cilnēm; kad aizverat vietnes pēdējo cilni vai dodaties citur, tās sīkfaili un krātuve tiek dzēsti. Trešo pušu sīkfaili vienmēr ir bloķēti. Uzticamās vietnes patur sīkfailus līdz privātā loga aizvēršanai.</dd>
+    <dt>Uznirstošie logi</dt><dd>Lapa, ko atver cita lapa (saite ar jaunu mērķi, pieteikšanās logs), atveras jaunā cilnē. Visas cilnes izmanto tos pašus sīkfailus atmiņā, tāpēc pieteikšanās turpina darboties.</dd>
+    <dt>Slēdzene</dt><dd>Noklikšķiniet uz slēdzenes pie adreses, lai redzētu, kā savienojums ir šifrēts un kāds sertifikāts ir vietnei: kam un kas to izdevis, cik ilgi tas ir derīgs un tā nospiedums. Norādīti arī sertifikāti, kas par to galvo.</dd>
+    <dt>Lapas apmale</dt><dd>Lapas apgabals aug pa 200 x 100 pikseļiem ar pelēku apmali apkārt, lai loga izmērs jūs nenodotu.</dd>
+    <dt>Atvērtās cilnes</dt><dd>Galvenais logs uzskaita atvērtās cilnes. Noklikšķiniet uz cilnes, lai to parādītu, vai nospiediet <b>Aizvērt</b>, lai to aizvērtu.</dd>
+    <dt>Sadedzināšana</dt><dd>Vienā reizē aizver privāto logu un visas tā cilnes: liesmas poga logā, <b>Sadedzināt visu</b> galvenajā logā vai <b>Sadedzināt visas cilnes</b> izvēlnē <b>Vapr</b>.</dd>
+    <dt>Lejupielādes</dt><dd>Vapr vēl neprot lejupielādēt failus. Lapās vēl nav arī konteksta izvēlnes un failu izvēles loga.</dd>
+  </dl>
+</div>
+<div class="callout note">Lapas nekad neprasa jums kameru, mikrofonu, atrašanās vietu vai paziņojumus: Vapr noraida katru šādu pieprasījumu.</div>
+
+<h2>Grāmatzīmes</h2>
+<p>Nospiediet <b>zvaigznīti</b> pie adreses joslas (vai <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>), lai pievienotu pašreizējo lapu grāmatzīmēm. Izvēlieties nosaukumu un mapi vai uzreiz izveidojiet jaunu mapi. Aizpildīta zvaigznīte nozīmē, ka lapa jau ir grāmatzīmēs; nospiediet to, lai rediģētu vai noņemtu grāmatzīmi.</p>
+<div class="defs">
+  <dl>
+    <dt>Grāmatzīmju josla</dt><dd>Rāda grāmatzīmes un mapes zem adreses joslas. Noklikšķiniet uz grāmatzīmes, lai to atvērtu, ar vidējo pogu, lai atvērtu jaunā cilnē, un uz mapes, lai redzētu tās saturu. Ja josla ir par garu, grieziet virs tās peles ritenīti.</dd>
+    <dt>Labā poga</dt><dd>Atver grāmatzīmi jaunā cilnē, rediģē, pārdēvē vai noņem to.</dd>
+    <dt>Kārtot grāmatzīmes</dt><dd>Privātā loga izvēlnē vai galvenajā logā <b>Vapr &gt; Grāmatzīmes</b>: pievienojiet grāmatzīmes un mapes, pārvietojiet tās augšup un lejup, rediģējiet (arī lai pārvietotu uz citu mapi) un noņemiet. Dubultklikšķis atver grāmatzīmi.</dd>
+    <dt>Joslas slēpšana vai rādīšana</dt><dd>Ctrl+Shift+B vai privātā loga izvēlne.</dd>
+  </dl>
+</div>
+<div class="callout note">Grāmatzīmes ir vienīgie pārlūkošanas dati, ko Vapr saglabā. Tās tiek glabātas šifrētas, tāpēc citi Windows konti tās nevar izlasīt, bet ikviens, kas lieto jūsu Windows kontu, var tās redzēt. Atinstalējot Vapr, tās tiek noņemtas.</div>
+
+<h2>Sīkfaili: bloķēšana, uzticamās vietnes un mānekļi</h2>
+<p><b>Trešo pušu sīkfaili nekad nav atļauti</b>, tāpēc iegults izsekotājs nevar ar tiem sekot jums no vietnes uz vietni. Vietnes pašas sīkfaili tiek glabāti <b>tikai atmiņā, kamēr vietni rāda kāda no jūsu cilnēm</b>, tāpēc pieteikšanās un iepirkumu grozi darbojas. Kad aizverat vietnes pēdējo cilni vai dodaties citur, tās sīkfaili un krātuve tiek dzēsti.</p>
+<p>Ja vietnei jūs jāatceras nedaudz ilgāk, pievienojiet to galvenajā logā sarakstam <b>Uzticamās vietnes (sīkfaili)</b> (piemēram, <span style="color:{{accent}}">example.com</span>; apakšdomēni ir iekļauti). Uzticama vietne patur sīkfailus, kad to pametat, bet joprojām ar ierobežojumiem:</p>
+<ul>
+  <li>tie ir tikai atmiņā un pazūd, kad privātais logs tiek aizvērts,</li>
+  <li>tie nekad netiek rakstīti diskā,</li>
+  <li>trešo pušu sīkfaili vienmēr ir bloķēti, arī uzticamās vietnēs.</li>
+</ul>
+<p>Analītikas izsekotāji (piemēram, Google Analytics vai Meta pikselis) saņem <b>mānekļu sīkfailus</b>: jaunus nejaušus identifikatorus katrā pieprasījumā. To skripti turpina darboties, bet savāktie dati ir nederīgi. Lai šos izsekotājus pilnībā bloķētu, izslēdziet to iestatījumos.</p>
+<h3>Visu sīkfailu bloķēšana</h3>
+<p>Iestatījumos ieslēdziet <b>Bloķēt visus sīkfailus</b>, lai atteiktu visus sīkfailus, arī uzticamām vietnēm. Sīkfaili atmiņā tiek uzreiz dzēsti, un analītikas izsekotāji tiek bloķēti, nevis saņem mānekļus.</p>
+<div class="callout note">Bez sīkfailiem nevarat pieteikties vai lietot iepirkumu grozu, sīkfailu paziņojumi var atgriezties katrā lapā, un dažas vietnes var nemitīgi pārlādēties vai neatvērties. Šādām vietnēm iestatījumu atkal izslēdziet.</div>
+<h3>Sīkfailu paziņojumi</h3>
+<p>Vapr jūsu vietā atbild uz sīkfailu paziņojumiem ar <b>vismazāko piekrišanu</b>: ierastos paziņojumos tas noklikšķina uz <i>Noraidīt visus</i> vai <i>Tikai nepieciešamie</i>. Atbilde tiek glabāta kā citi vietnes sīkfaili, tāpēc paziņojums neatgriežas katrā lapā. Tā ir <b>ierobežota</b>:</p>
+<ul>
+  <li>tā ir tikai atmiņā, kamēr vietni rāda cilne,</li>
+  <li>tā tiek dzēsta kopā ar citiem vietnes sīkfailiem, kad aizverat vietnes pēdējo cilni.</li>
+</ul>
+<div class="callout tip">Ja paziņojuma pirmajā skatā nav noraidīšanas pogas, vienreiz atbildiet pats. Vapr atceras atbildi, kamēr vietni rāda cilne.</div>
+<div class="callout ok">Uzticamo vietņu izmaiņas stājas spēkā uzreiz, arī atvērtajās cilnēs. Pievienojiet vietni, pirms to pametat, citādi tās sīkfaili jau būs pazuduši.</div>
+
+<h2>Tīkla pārtvērējs</h2>
+<p>Visa pārlūkprogrammas datplūsma jūsu datorā iet caur Vapr tīkla pārtvērēju. Galvenais logs tiešraidē rāda, ko tas dara, ar skaitītājiem augšpusē. Žurnāls ir tikai atmiņā un tiek dzēsts, izejot no Vapr.</p>
+<div class="defs">
+  <dl>
+    <dt>atļauts</dt><dd>Atvērts drošs savienojums. Tiek rādīts maršruts (adrese vai SOCKS5).</dd>
+    <dt>bloķēts</dt><dd>Filtrs apturēja pieprasījumu, pirms tika atvērts savienojums (reklāmas, izsekotāji, racēji, ļaunatūra vai lokālas adreses), vai tika noraidīts atļaujas pieprasījums.</dd>
+    <dt>nedrošs</dt><dd>Nešifrēts (HTTP) pieprasījums tika pārslēgts uz HTTPS vai atmests, vai serveris neizpildīja TLS prasību.</dd>
+    <dt>sīkfaili noņemti</dt><dd>Vietnes sīkfaili un krātuve tika dzēsti, jo to vairs nerāda neviena cilne, vai sīkfaili tika bloķēti (trešo pušu vai visi, ja tā izvēlējāties iestatījumos).</dd>
+    <dt>māneklis</dt><dd>Izsekotājs īsto sīkfailu vietā saņēma mānekļu sīkfailus.</dd>
+    <dt>sesija</dt><dd>Privātais logs tika atvērts vai aizvērts, vai mainījās tīkla maršruts.</dd>
+    <dt>kļūda</dt><dd>Savienojums neizdevās, piemēram, tāpēc, ka nevarēja atrast nosaukumu.</dd>
+  </dl>
+</div>
+<p>Ar nolaižamo sarakstu virs žurnāla varat rādīt tikai viena veida notikumus, bet ar <b>Notīrīt</b> iztukšot žurnālu.</p>
+
+<h2>Kā Vapr jūs aizsargā</h2>
+<div class="defs">
+  <dl>
+    <dt>Bez glabāšanas</dt><dd>Tiek saglabāti tikai iestatījumi, uzticamās vietnes, grāmatzīmes un VPN profili (abi pēdējie šifrēti). Sīkfaili, HTTP kešatmiņa, lokālā krātuve un IndexedDB paliek atmiņā. Service worker, avāriju ziņojumi un fona pakalpojumi ir izslēgti. Viss, ko dzinējs tomēr ieraksta, tiek iznīcināts, izejot no Vapr, un vēlreiz nākamajā startā.</dd>
+    <dt>Tikai HTTPS</dt><dd>HTTP lapas tiek pārslēgtas uz HTTPS; nedroši apakšresursi un dati bez TLS tiek atmesti. Pēc noklusējuma TLS 1.2 vai jaunāks (tikai TLS 1.3, ja to ieslēdzat).</dd>
+    <dt>Privāts DNS</dt><dd>DNS pār HTTPS uz Cloudflare vai Quad9 vai attāls DNS caur Tor. Ar VPN tuneļa iekšienē atbild tā paša DNS serveris. Nosaukumi, kas norāda uz jūsu pašu datoru, tiek noraidīti (DNS rebinding).</dd>
+    <dt>Pieprasījumu filtrs</dt><dd>Iebūvēts saraksts aptur reklāmas, izsekotājus, kriptovalūtu racējus un ļaunatūras domēnus pārlūkprogrammā un vēlreiz pārtvērējā.</dd>
+    <dt>Pārlūkprogrammas nospiedums</dt><dd>Vienots profils visiem (User-Agent, valoda, ekrāna izmērs, aparatūra, platforma), lapas apmale, viegls troksnis, nolasot canvas, WebGL un audio; WebRTC, akumulators, Bluetooth, USB, HID, seriālie porti un ierīču saraksti ir noņemti. Tikai YouTube no User-Agent uzzina īsto dzinēju (Servo), jo citādi tas aptur video.</dd>
+    <dt>Izolācija</dt><dd>Servo ir rakstīts Rust, atmiņas ziņā drošā valodā, kas izslēdz daudzas atmiņas kļūdas, uz kurām balstās uzbrukumi.</dd>
+    <dt>Slēgts tīkls</dt><dd>Pārlūkprogramma ir piesaistīta pārtvērējam: tai nav cita ceļa uz tīklu, un tā nekad nesazinās ar atjaunināšanas, telemetrijas vai drošas pārlūkošanas serveriem.</dd>
+  </dl>
+</div>
+
+<h2>Iestatījumi</h2>
+<p>Atveriet <b>Vapr &gt; Iestatījumi</b> (vai paziņojumu apgabala izvēlni). Katra izmaiņa stājas spēkā uzreiz un tiek atcerēta nākamajam startam.</p>
+<div class="defs">
+  <dl>
+    <dt>Valoda</dt><dd>Viena no 24 Eiropas Savienības oficiālajām valodām. Pirmajā startā tā ir Windows valoda vai angļu valoda. Vietnes to neredz.</dd>
+    <dt>Tumšais režīms</dt><dd>Pārslēdz Vapr logus starp gaišo un tumšo motīvu.</dd>
+    <dt>Maršruts</dt><dd>Tiešs (ar DNS pār HTTPS), Tor Browser (127.0.0.1:9150), Tor pakalpojums (127.0.0.1:9050), jūsu pašu SOCKS5 starpniekserveris vai iebūvētais VPN.</dd>
+    <dt>DNS pār HTTPS atrisinātājs</dt><dd>Cloudflare vai Quad9; to izmanto tiešais maršruts un jūsu VPN servera atrašana.</dd>
+    <dt>Stingri tikai TLS 1.3</dt><dd>Pēc noklusējuma izslēgts, lai atvērtos vietnes ar TLS 1.2 vai jaunāku. Ieslēdziet, lai pieņemtu tikai TLS 1.3; vecas vietnes bez TLS 1.3 tad neatveras.</dd>
+    <dt>Bloķēt visus sīkfailus</dt><dd>Pēc noklusējuma izslēgts. Ieslēdziet, lai atteiktu visus sīkfailus, arī uzticamām vietnēm; sīkfaili atmiņā tiek uzreiz dzēsti. Pieteikšanās un iepirkumu grozi tad nedarbojas, un dažas vietnes var neatvērties.</dd>
+    <dt>Mānekļu sīkfaili</dt><dd>Dot analītikas izsekotājiem nejaušus mānekļus (ieslēgts) vai tos bloķēt (izslēgts). Tie ir bloķēti arī tad, kad bloķēti visi sīkfaili.</dd>
+  </dl>
+</div>
+<p>Vapr atceras arī galvenā un privātā loga izmēru un nākamreiz to izmanto. Līdz tam tie atveras 85 % no ekrāna. Tiek saglabāts tikai izmērs, nekad saturs.</p>
+<p>Ir tikai viens galvenais logs: startējot vēlreiz, priekšplānā iznāk jau strādājošais Vapr.</p>
+
+<h2>Tor lietošana</h2>
+<p>Lai slēptu savu IP adresi no apmeklētajām vietnēm, virziet Vapr caur Tor:</p>
+<ol>
+  <li>Palaidiet <b>Tor Browser</b> (turiet to atvērtu) vai <b>Tor pakalpojumu</b>.</li>
+  <li>Sadaļā <b>Iestatījumi &gt; Maršruts</b> izvēlieties <i>Tor Browser</i> vai <i>Tor pakalpojums</i>.</li>
+  <li>Jauni savienojumi tagad iet caur Tor; arī vietņu nosaukumus atrod Tor.</li>
+</ol>
+<div class="callout note">Ja Tor nedarbojas, savienojumi neizdodas un žurnāls ziņo, ka SOCKS5 starpniekserveris nav sasniedzams. Vapr nekad nepāriet uz tiešu savienojumu.</div>
+
+<h2>VPN lietošana</h2>
+<p>Vapr ir iebūvēts WireGuard VPN. Tas slēpj jūsu IP adresi no apmeklētajām vietnēm un vietnes no jūsu tīkla. Jums vajag kontu pie VPN pakalpojuma sniedzēja:</p>
+<ol>
+  <li>Sadaļā <b>Iestatījumi &gt; Maršruts</b> izvēlieties <i>VPN (iebūvēts WireGuard)</i> un nospiediet <b>VPN profili...</b>, pēc tam <b>Pievienot profilu</b>.</li>
+  <li>Izvēlieties pakalpojuma sniedzēju. Vapr parāda, kur atrast tā WireGuard konfigurācijas failu.</li>
+  <li>Lejupielādējiet failu ar citu pārlūkprogrammu (Vapr neprot lejupielādēt failus) un nospiediet <b>Importēt failu...</b> vai ielīmējiet tā tekstu.</li>
+  <li>Nospiediet <b>Saglabāt</b>. Galvenais logs pie <b>Maršruts</b> rāda <i>VPN: savienots</i>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Darbojas ar WireGuard konfigurācijas failu no jūsu konta lapas. Varat glabāt vairākus profilus, piemēram, pa vienam katrai valstij.</dd>
+    <dt>ExpressVPN</dt><dd>Nav WireGuard failu citām programmām. Tā vietā izveidojiet savienojumu ExpressVPN lietotnē un atstājiet tiešu maršrutu.</dd>
+    <dt>Cits</dt><dd>Der jebkurš WireGuard serveris, arī jūsu pašu vai uzņēmuma.</dd>
+  </dl>
+</div>
+<div class="callout note">Šo VPN izmanto tikai Vapr, citas programmas ne. Ja VPN serveris neatbild, nekas neveido savienojumu: Vapr nekad nepāriet uz tiešu savienojumu.</div>
+<div class="callout tip">Konfigurācijas failā ir jūsu privātā atslēga. Pēc importēšanas to izdzēsiet: Vapr ir sava kopija, šifrēta jūsu Windows kontam.</div>
+
+<h2>Noplūžu pārbaude</h2>
+<p>Neatkarīgās testa vietnēs varat pārbaudīt, ko vietne par jums vēl var uzzināt. Atveriet tās cilnē:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: pārbauda izsekotāju bloķēšanu un nospieduma unikalitāti.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: sīki testi: WebRTC, canvas, WebGL, TLS un fonti.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: salīdzina jūsu nospiedumu ar daudzām citām pārlūkprogrammām.</dd>
+  </dl>
+</div>
+<div class="callout tip">Mērķis nav „unikāls” rezultāts, kas mainās katrā apmeklējumā, bet tāds, kas visiem Vapr lietotājiem ir vienāds.</div>
+
+<h2>Ko Vapr nespēj</h2>
+<p>Neviena pārlūkprogramma nepadara jūs neredzamu. Ņemiet vērā šos ierobežojumus:</p>
+<div class="trust" level="high">Sīkfaili, vēsture, kešatmiņas un vietņu dati: tikai atmiņā, nekad diskā.</div>
+<div class="trust" level="high">Jūsu tīkls un interneta pakalpojumu sniedzējs neredz apmeklēto vietņu nosaukumus (DNS pār HTTPS, Tor vai VPN).</div>
+<div class="trust" level="medium">Bez Tor vai VPN vietnes joprojām redz jūsu IP adresi, un interneta pakalpojumu sniedzējs redz, ar kurām IP adresēm veidojat savienojumu.</div>
+<div class="trust" level="medium">Piesakoties vietnē, šī vietne jūs atpazīst katrā cilnē, kas to rāda.</div>
+<div class="trust" level="medium">Laika josla un instalētie fonti nav paslēpti, un skripti web worker redz īstās aparatūras vērtības.</div>
+<div class="trust" level="low">Dzinējs atbrīvo atmiņu, to nepārrakstot; ļaunatūra datorā, ekrāna ierakstītāji un Windows lapošanas fails ir ārpus Vapr kontroles.</div>
+
+<h2>Tastatūra un pele</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Jauna cilne / aizvērt cilni.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Nākamā / iepriekšējā cilne.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Pāriet uz adreses joslu.</dd>
+    <dt>Ctrl+D</dt><dd>Pievienot lapu grāmatzīmēm vai rediģēt tās grāmatzīmi.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Rādīt vai slēpt grāmatzīmju joslu.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Kārtot grāmatzīmes.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Pārlādēt. <b>Esc</b> aptur ielādi.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Atpakaļ / uz priekšu.</dd>
+    <dt>Ctrl+F</dt><dd>Atrast lapā.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Tuvināt / tālināt / faktiskais izmērs (arī ciparu tastatūrā). Procenti tiek rādīti divas sekundes.</dd>
+    <dt>Ctrl+peles ritenītis</dt><dd>Tuvināt un tālināt; arī šeit tiek rādīti procenti.</dd>
+    <dt>Peles ritenītis</dt><dd>Ritina lapu augšup un lejup; sasveriet ritenīti, lai ritinātu uz sāniem.</dd>
+    <dt>Ctrl+,</dt><dd>Iestatījumi (galvenajā logā).</dd>
+    <dt>F1</dt><dd>Šī palīdzība.</dd>
+  </dl>
+</div>
+
+<h2>Problēmu novēršana</h2>
+<div class="defs">
+  <dl>
+    <dt>„Tīkla pārtvērējs nedarbojas”</dt><dd>Vapr nevarēja atvērt savu lokālo starpniekserveri. Restartējiet Vapr; bez pārtvērēja neatveras neviens logs, tāpēc nekas to nevar apiet.</dd>
+    <dt>Vietne netiek ielādēta</dt><dd>Skatiet pārtvērēja žurnālu. Ieraksts <i>bloķēts</i> rāda filtra kārtulu, ieraksts <i>kļūda</i> rāda, kāpēc savienojums neizdevās.</dd>
+    <dt>Vietne rāda savienojuma kļūdu</dt><dd>Ja ir ieslēgts <b>Stingri tikai TLS 1.3</b>, vietne, iespējams, neatbalsta TLS 1.3: izslēdziet to iestatījumos un pārlādējiet lapu.</dd>
+    <dt>VPN neveido savienojumu</dt><dd>Iemesls redzams galvenajā logā. Izmēģiniet citu sava pakalpojumu sniedzēja serveri vai lejupielādējiet jaunu konfigurācijas failu: vecajam, iespējams, beidzies derīgums. Kamēr VPN nedarbojas, nekas neveido savienojumu.</dd>
+    <dt>Vietne nemitīgi pārlādējas</dt><dd>Iespējams, tai vajag sīkfailus. Ja ir ieslēgts <b>Bloķēt visus sīkfailus</b>, izslēdziet to iestatījumos un pārlādējiet lapu.</dd>
+    <dt>Es nepalieku pieteicies</dt><dd>Pārbaudiet, vai iestatījumos ir izslēgts <b>Bloķēt visus sīkfailus</b>. Turiet atvērtu vietnes cilni vai pievienojiet to uzticamajām vietnēm: tad tās sīkfaili paliek līdz privātā loga aizvēršanai.</dd>
+    <dt>Video vai spēle nedarbojas</dt><dd>YouTube video tiek atskaņoti līdz 1080p. Atskaņotāji, kas piedāvā tikai WebM, VP9 vai AV1, nedarbojas. DRM (aizsargāts video), WebRTC un piekļuve ierīcēm nav pieejama ar nolūku, jo tie var jūs identificēt.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

@@ -6,13 +6,14 @@ class DohResolver;
 class EventLog;
 class RequestFilter;
 class Settings;
+class VpnManager;
 
 // Network interceptor: a local proxy on 127.0.0.1 that the Chromium engine is
 // locked to. Every connection of the engine passes through it, so it can:
 //  - enforce secure connections only (plain HTTP and non-TLS tunnels are dropped),
 //  - block trackers, ads, crypto-miners, malware and engine telemetry before a
 //    connection is even opened (declarative filter),
-//  - resolve host names over DNS over HTTPS, or hand them to Tor / SOCKS5,
+//  - resolve host names over DNS over HTTPS, or hand them to Tor / SOCKS5 / the VPN,
 //  - log every decision to the in-memory event log.
 class InterceptorProxy : public QTcpServer
 {
@@ -29,11 +30,12 @@ public:
      * - settings_ptr: User settings (route, resolver, decoys).
      * - filter_ptr: Request filter.
      * - resolver_ptr: DNS-over-HTTPS resolver.
+     * - vpn_ptr: Built-in VPN.
      * - log_ptr: Event log.
      * - parent_ptr: Owning QObject.
      */
     InterceptorProxy(Settings *settings_ptr, RequestFilter *filter_ptr, DohResolver *resolver_ptr,
-                     EventLog *log_ptr, QObject *parent_ptr = nullptr);
+                     VpnManager *vpn_ptr, EventLog *log_ptr, QObject *parent_ptr = nullptr);
 
     /*
      * Starts listening on a random loopback port.
@@ -58,7 +60,7 @@ public:
     int activeConnections() const;
 
     /*
-     * Closes every connection (used when Vapr exits).
+     * Closes every connection (used when the route changes and when Vapr exits).
      */
     void closeAll();
 
@@ -76,6 +78,11 @@ public:
      * Returns: DNS-over-HTTPS resolver.
      */
     DohResolver *resolver() const;
+
+    /*
+     * Returns: Built-in VPN.
+     */
+    VpnManager *vpn() const;
 
     /*
      * Returns: Event log.
@@ -109,6 +116,8 @@ private:
     RequestFilter *m_filter_ptr;
     // DNS-over-HTTPS resolver
     DohResolver *m_resolver_ptr;
+    // Built-in VPN
+    VpnManager *m_vpn_ptr;
     // Event log
     EventLog *m_log_ptr;
     // Number of open connections
