@@ -1200,12 +1200,12 @@ bool BrowserEngine::decideCookie(const QString &url, const QString &initiator, c
         if (m_cookies_ptr->blockAll)
         {
             kind = QStringLiteral("cookie-stripped");
-            detail = QStringLiteral("Cookies blocked (all cookies are blocked in Settings)");
+            detail = tr("Cookies blocked (all cookies are blocked in Settings)");
         }
         else if (thirdParty)
         {
             kind = QStringLiteral("cookie-stripped");
-            detail = QStringLiteral("Third-party cookies blocked (on %1)").arg(initiator);
+            detail = tr("Third-party cookies blocked (on %1)").arg(initiator);
         }
         else
         {

@@ -54,7 +54,7 @@ Settings::Settings(QObject *parent_ptr)
 {
     m_darkMode = m_store.value(QStringLiteral("DarkMode"), false).toBool();
     m_dohProvider = qBound(0, m_store.value(QStringLiteral("DohProvider"), 0).toInt(), DOH_COUNT - 1);
-    m_route = qBound(0, m_store.value(QStringLiteral("Route"), 0).toInt(), 3);
+    m_route = qBound(0, m_store.value(QStringLiteral("Route"), 0).toInt(), static_cast<int>(RouteVpn));
     m_socksHost = m_store.value(QStringLiteral("SocksHost"), QStringLiteral("127.0.0.1")).toString();
     m_socksPort = qBound(1, m_store.value(QStringLiteral("SocksPort"), 1080).toInt(), 65535);
     m_strictTls13 = m_store.value(QStringLiteral("StrictTls13"), false).toBool();
@@ -159,7 +159,7 @@ int Settings::route() const
  */
 void Settings::setRoute(int value)
 {
-    value = qBound(0, value, 3);
+    value = qBound(0, value, static_cast<int>(RouteVpn));
 
     if (value == m_route)
     {
@@ -424,10 +424,11 @@ QStringList Settings::dohProviderNames() const
  */
 QStringList Settings::routeNames() const
 {
-    return { QStringLiteral("Direct (DNS over HTTPS)"),
-             QStringLiteral("Tor Browser (SOCKS5 127.0.0.1:9150)"),
-             QStringLiteral("Tor service (SOCKS5 127.0.0.1:9050)"),
-             QStringLiteral("Custom SOCKS5 proxy") };
+    return { tr("Direct (DNS over HTTPS)"),
+             tr("Tor Browser (SOCKS5 127.0.0.1:9150)"),
+             tr("Tor service (SOCKS5 127.0.0.1:9050)"),
+             tr("Custom SOCKS5 proxy"),
+             tr("VPN (built-in WireGuard)") };
 }
 
 /*
@@ -437,10 +438,24 @@ QString Settings::routeDescription() const
 {
     if (!useSocks())
     {
-        return QStringLiteral("Direct, DNS over HTTPS via ") + dohProviderNames().value(m_dohProvider);
+        return tr("Direct, DNS over HTTPS via %1").arg(dohProviderNames().value(m_dohProvider));
     }
 
-    return QStringLiteral("SOCKS5 %1:%2, remote DNS").arg(upstreamHost()).arg(upstreamPort());
+    if (useVpn())
+    {
+        return tr("VPN (WireGuard), DNS inside the VPN");
+    }
+
+    return tr("SOCKS5 %1:%2, remote DNS").arg(upstreamHost()).arg(upstreamPort());
+}
+
+/*
+ * Announces the texts again after the language changed.
+ */
+void Settings::retranslate()
+{
+    emit routeNamesChanged();
+    emit routeDescriptionChanged();
 }
 
 /*
@@ -452,11 +467,19 @@ QUrl Settings::dohUrl() const
 }
 
 /*
- * Returns: True when traffic goes through an upstream SOCKS5 proxy.
+ * Returns: True when traffic goes through an upstream SOCKS5 proxy (also the one of the built-in VPN).
  */
 bool Settings::useSocks() const
 {
     return m_route != RouteDirect;
+}
+
+/*
+ * Returns: True when traffic goes through the built-in VPN.
+ */
+bool Settings::useVpn() const
+{
+    return m_route == RouteVpn;
 }
 
 /*
@@ -519,7 +542,7 @@ void Settings::writeList(const QString &key, const QStringList &list)
 }
 
 /*
- * Reads a value (used by the bookmarks).
+ * Reads a value (used by the bookmarks and VPN profiles).
  *
  * Parameters:
  * - key: Registry value name.
@@ -533,7 +556,7 @@ QVariant Settings::readValue(const QString &key, const QVariant &fallback) const
 }
 
 /*
- * Writes a value (used by the bookmarks).
+ * Writes a value (used by the bookmarks and VPN profiles).
  *
  * Parameters:
  * - key: Registry value name.
@@ -545,7 +568,7 @@ void Settings::writeValue(const QString &key, const QVariant &value)
 }
 
 /*
- * Removes a value (used by the bookmarks).
+ * Removes a value (used by the bookmarks and VPN profiles).
  *
  * Parameters:
  * - key: Registry value name.

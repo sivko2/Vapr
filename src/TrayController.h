@@ -48,6 +48,11 @@ public:
      */
     Q_INVOKABLE void setToolTip(const QString &text);
 
+    /*
+     * Builds the menu again after the language changed.
+     */
+    void retranslate();
+
 signals:
     // The main window should be shown
     void openRequested();

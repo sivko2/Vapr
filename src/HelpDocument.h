@@ -4,7 +4,8 @@
 #include <QVariantList>
 #include <QVariantMap>
 
-// Loads the built-in help text (resources/help/help.html, compiled into the
+// Loads the built-in help text (resources/help/help.html and
+// its translations help_xx.html, compiled into the
 // executable, never loaded from the web) and splits it for the help window:
 // one section per <h2> heading, and inside every section a list of blocks.
 // Ordinary HTML becomes "html" blocks (rich text); the special blocks
@@ -23,6 +24,14 @@ public:
      * - parent_ptr: Owning QObject.
      */
     explicit HelpDocument(QObject *parent_ptr = nullptr);
+
+    /*
+     * Loads the help text of a language, the English one when there is none.
+     *
+     * Parameters:
+     * - language: ISO 639-1 code.
+     */
+    void setLanguage(const QString &language);
 
     /*
      * Builds the sections for the help window.

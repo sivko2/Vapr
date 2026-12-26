@@ -5,6 +5,8 @@ Vapr's own bridge library: a Rust `cdylib` with a small C API
 (`vapr_servo/include/vapr_servo.h`) that the Qt application links against
 (`src/BrowserEngine.cpp`, `src/ServoView.cpp`).
 
+The built-in VPN is a separate library, `vapr_wireguard`, described at the end.
+
 ## Folders
 
 * `vapr_servo/`: the bridge crate (Cargo.toml, src/lib.rs, include/vapr_servo.h).
@@ -53,3 +55,20 @@ folder (into `gstreamer-plugins`), next to `Vapr.exe`.
 * No request header changes: decoy cookies for trackers are put into the jar
   just before the request (`vapr_engine_set_cookie`).
 * No downloads, no context menu, no file picker.
+
+## Built-in VPN: vapr_wireguard
+
+A Rust `cdylib` (`vapr_wireguard/include/vapr_wireguard.h`), used by
+`src/VpnManager.cpp`. CMake builds it with cargo (a normal Rust toolchain from
+https://rustup.rs, not Servo's) and copies the DLL next to `Vapr.exe`.
+
+* `src/config.rs`: reads WireGuard configuration files. Commands in them
+  (`PostUp`, ...) are never run. Tests: `cargo test`.
+* `src/tunnel.rs`: WireGuard ([boringtun](https://github.com/cloudflare/boringtun))
+  below a TCP/IP stack ([smoltcp](https://github.com/smoltcp-rs/smoltcp)), with a
+  SOCKS5 server on 127.0.0.1 in front. Its password is new for every start, so no
+  other program can use the tunnel.
+
+Limits: TCP only (all Vapr needs), one server per configuration, and a connection
+that is slowed down while it sends and receives at full speed at the same time can
+pause for a few seconds (smoltcp's ACKs while the other side's window is closed).

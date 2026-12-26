@@ -5,6 +5,7 @@
 #include "EventLog.h"
 #include "HelpDocument.h"
 #include "InterceptorProxy.h"
+#include "Language.h"
 #include "ProfileShredder.h"
 #include "RequestFilter.h"
 #include "ServoView.h"
@@ -12,6 +13,7 @@
 #include "SingleInstance.h"
 #include "TrayController.h"
 #include "TrustList.h"
+#include "VpnManager.h"
 
 #include <QApplication>
 #include <QIcon>
@@ -67,13 +69,18 @@ int main(int argc, char **argv_ptr_ptr)
 
     AppInfo info;
     Settings settings;
+    // Before everything that has texts
+    Language language(&settings);
     TrustList trust(&settings);
     Bookmarks bookmarks(&settings);
     EventLog log;
     RequestFilter filter;
     DohResolver resolver;
-    InterceptorProxy proxy(&settings, &filter, &resolver, &log);
+    VpnManager vpn(&settings, &resolver, &log);
+    InterceptorProxy proxy(&settings, &filter, &resolver, &vpn, &log);
     proxy.start();
+    // After the proxy, which selects the resolver that finds the VPN server
+    vpn.start();
     TrayController tray;
 
     // GStreamer (audio and video) keeps its plugin cache in the shredded session folder, not in the profile
@@ -89,11 +96,14 @@ int main(int argc, char **argv_ptr_ptr)
         tray.notify(QStringLiteral("Vapr"), QObject::tr("The web engine (Servo) could not start."));
     }
     HelpDocument help;
+    help.setLanguage(language.code());
 
     qmlRegisterSingletonInstance(CORE_URI, 1, 0, "AppInfo", &info);
     qmlRegisterSingletonInstance(CORE_URI, 1, 0, "Settings", &settings);
+    qmlRegisterSingletonInstance(CORE_URI, 1, 0, "Language", &language);
     qmlRegisterSingletonInstance(CORE_URI, 1, 0, "TrustList", &trust);
     qmlRegisterSingletonInstance(CORE_URI, 1, 0, "Bookmarks", &bookmarks);
+    qmlRegisterSingletonInstance(CORE_URI, 1, 0, "Vpn", &vpn);
     qmlRegisterSingletonInstance(CORE_URI, 1, 0, "EventLog", &log);
     qmlRegisterSingletonInstance(CORE_URI, 1, 0, "RequestFilter", &filter);
     qmlRegisterSingletonInstance(CORE_URI, 1, 0, "Interceptor", &proxy);
@@ -133,11 +143,12 @@ int main(int argc, char **argv_ptr_ptr)
     });
 
     // Exit path: close every browser window, cut every connection, zero the log
-    QObject::connect(&app, &QCoreApplication::aboutToQuit, &app, [&engine, &proxy, &log]()
+    QObject::connect(&app, &QCoreApplication::aboutToQuit, &app, [&engine, &proxy, &vpn, &log]()
     {
         engine.shutdown();
         proxy.closeAll();
         proxy.close();
+        vpn.stop();
         log.clear();
     });
 
@@ -147,6 +158,17 @@ int main(int argc, char **argv_ptr_ptr)
         QCoreApplication::exit(-1);
     }, Qt::QueuedConnection);
     qml_ptr->loadFromModule("Vapr", "Main");
+
+    // A new language is shown at once
+    QObject::connect(&language, &Language::changed, qml_ptr, [&]()
+    {
+        help.setLanguage(language.code());
+        qml_ptr->retranslate();
+        info.retranslate();
+        settings.retranslate();
+        vpn.retranslate();
+        tray.retranslate();
+    });
 
     const int result = QApplication::exec();
 

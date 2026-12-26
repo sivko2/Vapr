@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ga">
+<head>
+<meta charset="utf-8">
+<title>Cabhair Vapr</title>
+</head>
+<body>
+
+<h2>Fáilte go Vapr</h2>
+<p>Is <b>brabhsálaí príobháideach gan rian</b> é Vapr. Insíonn an t-ainm cad a dhéanann sé: <i style="color:{{accent}}">imíonn gach rud an nóiméad a dhúnann tú é</i>. Coinníonn Vapr do chuid brabhsála sa chuimhne, coinníonn sé srian daingean ar fhianáin, ní cheadaíonn sé ach naisc shlána, agus cuireann sé cuma ar do bhrabhsálaí atá cosúil le gach Vapr eile.</p>
+<div class="cards">
+  <div class="card"><h3>Ní shábháiltear aon rud</h3><p>Níl an stair, na fianáin, na taiscí ná sonraí na suíomhanna ach sa chuimhne; ní choinnítear ach na leabharmharcanna agus na próifílí VPN a chuireann tú leis. Scriostar fianáin suímh a luaithe nach dtaispeánann cluaisín ar bith é.</p></div>
+  <div class="card"><h3>Fianáin faoi smacht</h3><p>Bactar fianáin tríú páirtí i gcónaí. Ní mhaireann fianáin an tsuímh féin ach fad a thaispeánann cluaisín é. Diúltaítear do mheirgí fianán ar do shon. Ní fhaigheann rianairí anailísíochta ach baoití randamacha. Is féidir leat gach fianán a bhac freisin.</p></div>
+  <div class="card"><h3>Naisc shlána amháin</h3><p>Ní fhágann HTTP neamhchriptithe do ríomhaire riamh. Tá TLS 1.2 nó níos nuaí riachtanach, agus is féidir leat TLS 1.3 a éileamh.</p></div>
+  <div class="card"><h3>DNS príobháideach</h3><p>Aimsítear ainmneacha suíomhanna trí DNS thar HTTPS (nó trí Tor nó do VPN), agus ní trí fhreastalaí ainmneacha do líonra riamh.</p></div>
+  <div class="card"><h3>Bacadh roimh nascadh</h3><p>Stoptar fógraí, rianairí, mianadóirí cripte agus fearainn mhailíseacha sula n-osclaítear nasc fiú.</p></div>
+  <div class="card"><h3>Méarlorg coiteann amháin</h3><p>Tugann gach Vapr an phróifíl ghinearálta chéanna brabhsálaí, mar sin téann tú isteach sa slua in áit seasamh amach.</p></div>
+</div>
+
+<h2>Tús a chur leis</h2>
+<p>Nuair a thosaíonn Vapr, taispeánann sé a réamhrá ar feadh dhá shoicind agus ansin fanann sé sa <b>limistéar fógraí</b> (na deilbhíní in aice leis an gclog); osclaítear an fhuinneog phríobháideach láithreach. Insíonn fógra gairid é sin duit agus imíonn sé tar éis dhá shoicind. Cliceáil deilbhín Vapr chun an phríomhfhuinneog a oscailt, nó deaschliceáil é chun an roghchlár a fháil.</p>
+<ol>
+  <li>Clóscríobh seoladh nó focail chuardaigh i mbarra seoltaí na fuinneoige príobháidí agus brúigh <b>Enter</b>.</li>
+  <li>Oscail tuilleadh cluaisíní le <b>+</b> (nó <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). Tá an cúrsóir sa bharra seoltaí cheana féin, mar sin is féidir leat clóscríobh láithreach.</li>
+  <li>Cas <b>roth na luiche</b> síos chun dul síos an leathanach agus suas chun filleadh. Scrollaíonn roth inchlaonta i leataobh freisin.</li>
+  <li>Nuair a bheidh tú críochnaithe, dún an cluaisín nó an fhuinneog. Scriostar fianáin agus sonraí suímh a luaithe nach dtaispeánann cluaisín ar bith é a thuilleadh.</li>
+</ol>
+<p>Sa phríomhfhuinneog, osclaíonn <b>Cluaisín nua</b> (nó <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) cluaisín eile san fhuinneog phríobháideach, agus osclaíonn an réimse ag an mbarr seoladh nó cuardach i gcluaisín nua.</p>
+<div class="callout tip">Ní stopann dúnadh na príomhfhuinneoige Vapr; leanann sé ar aghaidh sa limistéar fógraí. Chun scor, úsáid <b>Vapr &gt; Scoir</b>.</div>
+
+<h2>An fhuinneog phríobháideach agus a cluaisíní</h2>
+<p>Tá <b>fuinneog phríobháideach amháin</b> ag Vapr; faigheann gach rud a osclaíonn tú a chluaisín féin inti. Is é an t-inneall Servo (inneall foinse oscailte scríofa in Rust) a tharraingíonn na leathanaigh, agus coinníonn sé gach rud sa chuimhne.</p>
+<div class="defs">
+  <dl>
+    <dt>Cluaisíní</dt><dd>Ní fhéadfaidh suíomh a fhianáin féin a choinneáil sa chuimhne ach fad a thaispeánann ceann de do chluaisíní é; nuair a dhúnann tú cluaisín deireanach an tsuímh nó nuair a théann tú áit eile, scriostar a fhianáin agus a stóras. Bactar fianáin tríú páirtí i gcónaí. Coinníonn suíomhanna iontaofa a bhfianáin go dtí go ndúntar an fhuinneog phríobháideach.</dd>
+    <dt>Preabfhuinneoga</dt><dd>Osclaítear leathanach a osclaíonn leathanach eile (nasc le sprioc nua, fuinneog logála isteach) i gcluaisín nua. Roinneann na cluaisíní go léir na fianáin chéanna sa chuimhne, mar sin leanann logálacha isteach ag obair.</dd>
+    <dt>Glas fraincín</dt><dd>Cliceáil an glas in aice leis an seoladh chun a fheiceáil conas atá an nasc criptithe agus cén teastas atá ag an suíomh: cé dó agus cé uaidh ar eisíodh é, cá fhad a mhaireann sé, agus a mhéarlorg. Liostaítear na teastais a théann i mbannaí air freisin.</dd>
+    <dt>Imeall an leathanaigh</dt><dd>Fásann limistéar an leathanaigh i gcéimeanna 200 x 100 picteilín le himeall liath timpeall air, ionas nach sceithfidh méid na fuinneoige ort.</dd>
+    <dt>Cluaisíní oscailte</dt><dd>Liostaíonn an phríomhfhuinneog na cluaisíní atá oscailte. Cliceáil ceann chun é a thaispeáint, nó brúigh <b>Dún</b> chun é a dhúnadh.</dd>
+    <dt>Dó</dt><dd>Dúnann sé seo an fhuinneog phríobháideach agus a cluaisíní go léir d'aon iarraidh: an cnaipe lasrach san fhuinneog, <b>Dóigh gach rud</b> sa phríomhfhuinneog nó <b>Dóigh gach cluaisín</b> sa roghchlár <b>Vapr</b>.</dd>
+    <dt>Íoslódálacha</dt><dd>Ní féidir le Vapr comhaid a íoslódáil fós. Níl roghchlár comhthéacs ná roghnóir comhad ar leathanaigh fós ach an oiread.</dd>
+  </dl>
+</div>
+<div class="callout note">Ní iarrann leathanaigh ceamara, micreafón, suíomh ná fógraí ort riamh: diúltaíonn Vapr do gach iarratas den sórt sin.</div>
+
+<h2>Leabharmharcanna</h2>
+<p>Brúigh an <b>réalta</b> in aice leis an mbarra seoltaí (nó <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>) chun leabharmharc a chur leis an leathanach reatha. Roghnaigh ainm agus fillteán, nó cruthaigh fillteán nua ar an bpointe. Ciallaíonn réalta líonta go bhfuil leabharmharc ag an leathanach cheana; brúigh í chun é a chur in eagar nó a bhaint.</p>
+<div class="defs">
+  <dl>
+    <dt>Barra leabharmharcanna</dt><dd>Taispeánann sé do leabharmharcanna agus d'fhillteáin faoin mbarra seoltaí. Cliceáil leabharmharc chun é a oscailt, úsáid an cnaipe láir chun é a oscailt i gcluaisín nua, agus cliceáil fillteán chun a bhfuil ann a fheiceáil. Má tá an barra rófhada, cas roth na luiche os a chionn.</dd>
+    <dt>Deaschliceáil</dt><dd>Osclaíonn sé leabharmharc i gcluaisín nua, cuireann sé in eagar é, athainmníonn sé é nó baineann sé é.</dd>
+    <dt>Eagraigh na leabharmharcanna</dt><dd>I roghchlár na fuinneoige príobháidí nó in <b>Vapr &gt; Leabharmharcanna</b> sa phríomhfhuinneog: cuir leabharmharcanna agus fillteáin leis, bog suas agus síos iad, cuir in eagar iad (chun iad a bhogadh go fillteán eile freisin) agus bain iad. Osclaíonn déchliceáil leabharmharc.</dd>
+    <dt>An barra a cheilt nó a thaispeáint</dt><dd>Ctrl+Shift+B, nó roghchlár na fuinneoige príobháidí.</dd>
+  </dl>
+</div>
+<div class="callout note">Is iad na leabharmharcanna na haon sonraí brabhsála a choinníonn Vapr. Sábháiltear criptithe iad, mar sin ní féidir le cuntais Windows eile iad a léamh, ach is féidir le duine ar bith a úsáideann do chuntas Windows iad a fheiceáil. Baintear iad nuair a dhíshuiteáiltear Vapr.</div>
+
+<h2>Fianáin: bacadh, suíomhanna iontaofa agus baoití</h2>
+<p><b>Ní cheadaítear fianáin tríú páirtí riamh</b>, mar sin ní féidir le rianaire leabaithe iad a úsáid chun tú a leanúint ó shuíomh go suíomh. Ní choinnítear fianáin an tsuímh féin ach <b>sa chuimhne, fad a thaispeánann ceann de do chluaisíní an suíomh</b>, ionas go n-oibríonn logálacha isteach agus cairteanna siopadóireachta. Nuair a dhúnann tú cluaisín deireanach an tsuímh nó nuair a théann tú áit eile, scriostar a fhianáin agus a stóras.</p>
+<p>Más gá do shuíomh cuimhneamh ort beagán níos faide, cuir leis an liosta <b>Suíomhanna iontaofa (fianáin)</b> sa phríomhfhuinneog é (mar shampla <span style="color:{{accent}}">example.com</span>; tá fofhearainn san áireamh). Coinníonn suíomh iontaofa a fhianáin nuair a fhágann tú é, ach le teorainneacha fós:</p>
+<ul>
+  <li>níl siad ach sa chuimhne agus imíonn siad nuair a dhúntar an fhuinneog phríobháideach,</li>
+  <li>ní scríobhtar ar an diosca iad riamh,</li>
+  <li>bactar fianáin tríú páirtí i gcónaí, fiú ar shuíomhanna iontaofa.</li>
+</ul>
+<p>Faigheann rianairí anailísíochta (mar shampla Google Analytics nó picteilín Meta) <b>fianáin bhaoite</b>: aitheantóirí randamacha nua le gach iarratas. Leanann a scripteanna ag obair, ach tá na sonraí a bhailítear gan mhaith. Múch é seo sna socruithe chun na rianairí sin a bhac go hiomlán.</p>
+<h3>Gach fianán a bhac</h3>
+<p>Cuir <b>Bac gach fianán</b> ar siúl sna socruithe chun diúltú do gach fianán, fiú ó shuíomhanna iontaofa. Scriostar na fianáin atá sa chuimhne láithreach, agus bactar rianairí anailísíochta in áit baoití a thabhairt dóibh.</p>
+<div class="callout note">Gan fianáin ní féidir leat logáil isteach ná cairt siopadóireachta a úsáid, d'fhéadfadh meirgí fianán filleadh ar gach leathanach, agus d'fhéadfadh roinnt suíomhanna athlódáil gan stad nó gan oscailt. Múch an socrú arís do shuíomhanna mar sin.</div>
+<h3>Meirgí fianán</h3>
+<p>Freagraíonn Vapr meirgí fianán ar do shon leis an <b>toiliú is lú</b>: i meirgí coitianta cliceálann sé <i>Diúltaigh do gach ceann</i> nó <i>Riachtanach amháin</i>. Coinnítear an freagra ar nós fhianáin eile an tsuímh, mar sin ní fhilleann an mheirge ar gach leathanach. Tá sé <b>teoranta</b>:</p>
+<ul>
+  <li>níl sé ach sa chuimhne, fad a thaispeánann cluaisín an suíomh,</li>
+  <li>scriostar é in éineacht le fianáin eile an tsuímh nuair a dhúnann tú a chluaisín deireanach.</li>
+</ul>
+<div class="callout tip">Mura bhfuil cnaipe diúltaithe ar chéad scáileán meirge, freagair féin é uair amháin. Cuimhníonn Vapr ar an bhfreagra fad a thaispeánann cluaisín an suíomh.</div>
+<div class="callout ok">Tagann athruithe ar na suíomhanna iontaofa i bhfeidhm láithreach, fiú i gcluaisíní atá oscailte cheana. Cuir suíomh leis sula bhfágann tú é, nó beidh a fhianáin imithe cheana.</div>
+
+<h2>An t-idircheapóir líonra</h2>
+<p>Téann trácht uile an bhrabhsálaí trí idircheapóir líonra Vapr ar do ríomhaire féin. Taispeánann an phríomhfhuinneog beo cad atá á dhéanamh aige, le háiritheoirí ag an mbarr. Níl an logchomhad ach sa chuimhne agus scriostar é nuair a scoireann tú de Vapr.</p>
+<div class="defs">
+  <dl>
+    <dt>ceadaithe</dt><dd>Osclaíodh nasc slán. Taispeántar an bealach (seoladh nó SOCKS5).</dd>
+    <dt>bactha</dt><dd>Stop an scagaire iarratas sular osclaíodh nasc (fógraí, rianairí, mianadóirí, bogearraí mailíseacha nó seoltaí logánta), nó diúltaíodh d'iarratas ar chead.</dd>
+    <dt>neamhshlán</dt><dd>Athraíodh iarratas neamhchriptithe (HTTP) go HTTPS nó diúltaíodh dó, nó níor chomhlíon freastalaí an riachtanas TLS.</dd>
+    <dt>fianáin bainte</dt><dd>Scriosadh fianáin agus stóras suímh toisc nach dtaispeánann cluaisín ar bith é a thuilleadh, nó bacadh fianáin (tríú páirtí, nó gach ceann má roghnaigh tú é sin sna socruithe).</dd>
+    <dt>baoite</dt><dd>Fuair rianaire fianáin bhaoite in áit fíorchinn.</dd>
+    <dt>seisiún</dt><dd>Osclaíodh nó dúnadh an fhuinneog phríobháideach, nó athraíodh an bealach líonra.</dd>
+    <dt>earráid</dt><dd>Theip ar nasc, mar shampla toisc nárbh fhéidir ainm a aimsiú.</dd>
+  </dl>
+</div>
+<p>Úsáid an liosta anuas os cionn an logchomhaid chun cineál amháin imeachta a thaispeáint, agus <b>Glan</b> chun an logchomhad a fholmhú.</p>
+
+<h2>Conas a chosnaíonn Vapr thú</h2>
+<div class="defs">
+  <dl>
+    <dt>Gan stóráil</dt><dd>Ní choinnítear ach socruithe, suíomhanna iontaofa, leabharmharcanna agus próifílí VPN (an dá cheann dheireanacha criptithe). Fanann fianáin, taisce HTTP, stóras logánta agus IndexedDB sa chuimhne. Tá service workers, tuairiscí tuairte agus seirbhísí cúlra múchta. Scriostar go hiomlán aon rud a scríobhann an t-inneall mar sin féin nuair a scoireann tú de Vapr agus arís ag an gcéad tosú eile.</dd>
+    <dt>HTTPS amháin</dt><dd>Athraítear leathanaigh HTTP go HTTPS; diúltaítear d'fho-acmhainní neamhshlána agus do shonraí gan TLS. TLS 1.2 nó níos nuaí de réir réamhshocraithe (TLS 1.3 amháin má chuireann tú ar siúl é).</dd>
+    <dt>DNS príobháideach</dt><dd>DNS thar HTTPS chuig Cloudflare nó Quad9, nó cian-DNS trí Tor. Leis an VPN, freagraíonn a fhreastalaí DNS féin laistigh den tollán. Diúltaítear d'ainmneacha a dhíríonn ar do ríomhaire féin (DNS rebinding).</dd>
+    <dt>Scagaire iarratas</dt><dd>Stopann liosta ionsuite fógraí, rianairí, mianadóirí cripte agus fearainn mhailíseacha, sa bhrabhsálaí agus arís san idircheapóir.</dd>
+    <dt>Méarlorg an bhrabhsálaí</dt><dd>Próifíl aonfhoirmeach do gach duine (User-Agent, teanga, méid scáileáin, crua-earraí, ardán), imeall an leathanaigh, torann éadrom agus canvas, WebGL agus fuaim á léamh; baineadh WebRTC, ceallra, Bluetooth, USB, HID, poirt shrathacha agus liostaí gléasanna. Ní fhaigheann ach YouTube amach cén fíor-inneall (Servo) atá ann ón User-Agent, mar stopann sé físeáin murach sin.</dd>
+    <dt>Leithlisiú</dt><dd>Tá Servo scríofa in Rust, teanga atá slán ó thaobh cuimhne de, rud a chuireann deireadh le go leor de na hearráidí cuimhne ar a mbraitheann ionsaithe.</dd>
+    <dt>Líonra faoi ghlas</dt><dd>Tá an brabhsálaí ceangailte leis an idircheapóir: níl bealach eile aige chuig an líonra agus ní labhraíonn sé riamh le freastalaithe nuashonraithe, teiliméadrachta nó brabhsála sábháilte.</dd>
+  </dl>
+</div>
+
+<h2>Socruithe</h2>
+<p>Oscail <b>Vapr &gt; Socruithe</b> (nó an roghchlár sa limistéar fógraí). Tagann gach athrú i bhfeidhm láithreach agus cuimhnítear air don chéad tosú eile.</p>
+<div class="defs">
+  <dl>
+    <dt>Teanga</dt><dd>Ceann de 24 theanga oifigiúla an Aontais Eorpaigh. Ag an gcéad tosú is í teanga Windows í, nó Béarla. Ní fheiceann suíomhanna gréasáin í.</dd>
+    <dt>Mód dorcha</dt><dd>Athraíonn sé fuinneoga Vapr idir an téama geal agus an téama dorcha.</dd>
+    <dt>Bealach</dt><dd>Díreach (le DNS thar HTTPS), Tor Browser (127.0.0.1:9150), an tseirbhís Tor (127.0.0.1:9050), do sheachfhreastalaí SOCKS5 féin nó an VPN ionsuite.</dd>
+    <dt>Réiteoir DNS thar HTTPS</dt><dd>Cloudflare nó Quad9; úsáideann an bealach díreach é, agus úsáidtear é chun freastalaí do VPN a aimsiú.</dd>
+    <dt>TLS 1.3 amháin go docht</dt><dd>As de réir réamhshocraithe, ionas go n-osclaíonn suíomhanna le TLS 1.2 nó níos nuaí. Cuir ar siúl é chun glacadh le TLS 1.3 amháin; ní osclóidh seansuíomhanna gan TLS 1.3 ansin.</dd>
+    <dt>Bac gach fianán</dt><dd>As de réir réamhshocraithe. Cuir ar siúl é chun diúltú do gach fianán, fiú ó shuíomhanna iontaofa; scriostar fianáin sa chuimhne láithreach. Ní oibríonn logáil isteach ná cairteanna ansin, agus b'fhéidir nach n-osclóidh roinnt suíomhanna.</dd>
+    <dt>Fianáin bhaoite</dt><dd>Tabhair baoití randamacha do rianairí anailísíochta (air) nó bac iad (as). Bactar iad freisin fad atá gach fianán bactha.</dd>
+  </dl>
+</div>
+<p>Cuimhníonn Vapr freisin ar mhéid na príomhfhuinneoige agus na fuinneoige príobháidí agus úsáideann sé an chéad uair eile é. Go dtí sin osclaíonn siad ag 85% den scáileán. Ní choinnítear ach an méid, agus an t-ábhar riamh.</p>
+<p>Níl ach príomhfhuinneog amháin ann: má thosaíonn tú Vapr arís, tagann an ceann atá ag rith chun tosaigh.</p>
+
+<h2>Tor a úsáid</h2>
+<p>Chun do sheoladh IP a cheilt ar na suíomhanna a dtugann tú cuairt orthu, seol Vapr trí Tor:</p>
+<ol>
+  <li>Tosaigh <b>Tor Browser</b> (coinnigh oscailte é) nó an <b>tseirbhís Tor</b>.</li>
+  <li>In <b>Socruithe &gt; Bealach</b> roghnaigh <i>Tor Browser</i> nó <i>Seirbhís Tor</i>.</li>
+  <li>Téann naisc nua trí Tor anois; aimsíonn Tor ainmneacha na suíomhanna freisin.</li>
+</ol>
+<div class="callout note">Mura bhfuil Tor ag rith, teipeann ar naisc agus deir an logchomhad nach féidir an seachfhreastalaí SOCKS5 a bhaint amach. Ní fhilleann Vapr ar nasc díreach riamh.</div>
+
+<h2>VPN a úsáid</h2>
+<p>Tá VPN WireGuard ionsuite ag Vapr. Ceileann sé do sheoladh IP ar na suíomhanna a dtugann tú cuairt orthu, agus na suíomhanna ar do líonra. Teastaíonn cuntas uait le soláthraí VPN:</p>
+<ol>
+  <li>In <b>Socruithe &gt; Bealach</b> roghnaigh <i>VPN (WireGuard ionsuite)</i> agus brúigh <b>Próifílí VPN...</b>, ansin <b>Cuir próifíl leis</b>.</li>
+  <li>Roghnaigh do sholáthraí. Taispeánann Vapr cá bhfuil a chomhad cumraíochta WireGuard.</li>
+  <li>Íoslódáil an comhad le brabhsálaí eile (ní féidir le Vapr comhaid a íoslódáil) agus brúigh <b>Iompórtáil comhad...</b>, nó greamaigh a théacs.</li>
+  <li>Brúigh <b>Sábháil</b>. Taispeánann an phríomhfhuinneog <i>VPN: nasctha</i> in aice le <b>Bealach</b>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Oibríonn siad leis an gcomhad cumraíochta WireGuard ó leathanach do chuntais. Is féidir leat roinnt próifílí a choinneáil, mar shampla ceann amháin in aghaidh na tíre.</dd>
+    <dt>ExpressVPN</dt><dd>Níl comhaid WireGuard aige do ríomhchláir eile. Nasc aip ExpressVPN ina áit sin agus fág an bealach ar Díreach.</dd>
+    <dt>Eile</dt><dd>Oibríonn freastalaí WireGuard ar bith, do cheann féin nó ceann do chomhlachta san áireamh.</dd>
+  </dl>
+</div>
+<div class="callout note">Ní úsáideann ach Vapr an VPN seo, ní úsáideann ríomhchláir eile é. Mura bhfreagraíonn an freastalaí VPN, ní nascann aon rud: ní fhilleann Vapr ar nasc díreach riamh.</div>
+<div class="callout tip">Tá d'eochair phríobháideach sa chomhad cumraíochta. Scrios é tar éis é a iompórtáil: coinníonn Vapr a chóip féin, criptithe do do chuntas Windows.</div>
+
+<h2>Sceitheadh a thástáil</h2>
+<p>Le suíomhanna tástála neamhspleácha is féidir leat a sheiceáil cad is féidir le suíomh a fháil amach fút fós. Oscail i gcluaisín iad:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: tástálann sé bacadh rianairí agus cé chomh huathúil is atá an méarlorg.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: tástálacha mionsonraithe ar WebRTC, canvas, WebGL, TLS agus clónna.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: déanann sé comparáid idir do mhéarlorg agus go leor brabhsálaithe eile.</dd>
+  </dl>
+</div>
+<div class="callout tip">Ní toradh “uathúil” a athraíonn le gach cuairt an sprioc, ach ceann atá mar an gcéanna do gach úsáideoir Vapr.</div>
+
+<h2>Cad nach féidir le Vapr a dhéanamh</h2>
+<p>Ní dhéanann brabhsálaí ar bith dofheicthe thú. Cuimhnigh ar na teorainneacha seo:</p>
+<div class="trust" level="high">Fianáin, stair, taiscí agus sonraí suíomhanna: sa chuimhne amháin, ar an diosca riamh.</div>
+<div class="trust" level="high">Ní fheiceann do líonra ná do sholáthraí idirlín ainmneacha na suíomhanna a dtugann tú cuairt orthu (DNS thar HTTPS, Tor nó VPN).</div>
+<div class="trust" level="medium">Gan Tor nó VPN, feiceann suíomhanna do sheoladh IP fós, agus feiceann do sholáthraí idirlín na seoltaí IP lena nascann tú.</div>
+<div class="trust" level="medium">Má logálann tú isteach ar shuíomh, aithníonn an suíomh sin thú i ngach cluaisín a thaispeánann é.</div>
+<div class="trust" level="medium">Níl do chrios ama ná na clónna suiteáilte ceilte, agus feiceann scripteanna in web workers fíorluachanna na gcrua-earraí.</div>
+<div class="trust" level="low">Saorann an t-inneall cuimhne gan forscríobh uirthi; tá bogearraí mailíseacha ar do ríomhaire, taifeadáin scáileáin agus comhad malartaithe Windows lasmuigh de smacht Vapr.</div>
+
+<h2>Méarchlár agus luch</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Cluaisín nua / dún an cluaisín.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>An chéad chluaisín eile / an cluaisín roimhe.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Téigh go dtí an barra seoltaí.</dd>
+    <dt>Ctrl+D</dt><dd>Cuir leabharmharc leis an leathanach seo nó cuir a leabharmharc in eagar.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Taispeáin nó ceil barra na leabharmharcanna.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Eagraigh na leabharmharcanna.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Athlódáil. Stopann <b>Esc</b> an lódáil.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Siar / ar aghaidh.</dd>
+    <dt>Ctrl+F</dt><dd>Aimsigh sa leathanach.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Zúmáil isteach / amach / fíormhéid (ar an eochaircheap uimhriúil freisin). Taispeántar an céatadán ar feadh dhá shoicind.</dd>
+    <dt>Ctrl+roth na luiche</dt><dd>Zúmáil isteach agus amach; taispeántar an céatadán anseo freisin.</dd>
+    <dt>Roth na luiche</dt><dd>Scrollaíonn sé an leathanach suas agus síos; claon an roth chun scrollú i leataobh.</dd>
+    <dt>Ctrl+,</dt><dd>Socruithe (sa phríomhfhuinneog).</dd>
+    <dt>F1</dt><dd>An chabhair seo.</dd>
+  </dl>
+</div>
+
+<h2>Fabhtcheartú</h2>
+<div class="defs">
+  <dl>
+    <dt>“Níl an t-idircheapóir líonra ag rith”</dt><dd>Níorbh fhéidir le Vapr a sheachfhreastalaí logánta a oscailt. Atosaigh Vapr; gan an t-idircheapóir ní osclaítear fuinneog ar bith, mar sin ní féidir le haon rud dul timpeall air.</dd>
+    <dt>Ní lódálann suíomh</dt><dd>Féach ar logchomhad an idircheapóra. Taispeánann iontráil <i>bactha</i> riail an scagaire; taispeánann iontráil <i>earráid</i> cén fáth ar theip ar an nasc.</dd>
+    <dt>Tugann suíomh earráid naisc</dt><dd>Má tá <b>TLS 1.3 amháin go docht</b> ar siúl, b'fhéidir nach dtacaíonn an suíomh le TLS 1.3: múch é sna socruithe agus athlódáil.</dd>
+    <dt>Ní nascann an VPN</dt><dd>Taispeánann an phríomhfhuinneog an chúis. Bain triail as freastalaí eile de chuid do sholáthraí, nó íoslódáil comhad cumraíochta nua: d'fhéadfadh an seancheann a bheith as feidhm. Go dtí go n-oibríonn an VPN, ní nascann aon rud.</dd>
+    <dt>Athlódálann suíomh gan stad</dt><dd>B'fhéidir go bhfuil fianáin de dhíth air. Má tá <b>Bac gach fianán</b> ar siúl, múch é sna socruithe agus athlódáil.</dd>
+    <dt>Ní fhanaim logáilte isteach</dt><dd>Seiceáil go bhfuil <b>Bac gach fianán</b> múchta sna socruithe. Coinnigh cluaisín den suíomh oscailte, nó cuir an suíomh leis na suíomhanna iontaofa: fanann a fhianáin ansin go dtí go ndúntar an fhuinneog phríobháideach.</dd>
+    <dt>Ní oibríonn físeán nó cluiche</dt><dd>Seinntear físeáin YouTube suas go 1080p. Ní oibríonn seinnteoirí nach dtairgeann ach WebM, VP9 nó AV1. Tá DRM (físeán cosanta), WebRTC agus rochtain ar ghléasanna in easnamh d'aon ghnó, mar is féidir leo tú a aithint.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

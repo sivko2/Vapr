@@ -1,0 +1,33 @@
+# Vapr's built-in WireGuard VPN client: a DLL with a small C interface
+# (include/vapr_wireguard.h). It runs the whole tunnel inside Vapr's process
+# (no driver, no administrator rights), so only Vapr's traffic uses the VPN.
+# Built by CMake with "cargo build --release --locked".
+[package]
+name = "vapr-wireguard"
+version = "0.1.0"
+edition = "2021"
+license = "MPL-2.0"
+publish = false
+description = "Vapr's built-in WireGuard VPN client"
+
+[workspace]
+
+[lib]
+name = "vapr_wireguard"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+base64 = "0.22"
+boringtun = { version = "0.7.1", default-features = false }
+getrandom = "0.3"
+mio = { version = "1", features = ["net", "os-poll"] }
+smoltcp = { version = "0.14.0", default-features = false, features = [
+    "std", "medium-ip", "proto-ipv4", "proto-ipv6", "socket-tcp", "socket-dns", "socket-tcp-cubic",
+    "assembler-max-segment-count-32", "dns-max-name-size-255", "dns-max-result-count-4", "dns-max-server-count-4", "iface-max-addr-count-4"] }
+socket2 = "0.6"
+zeroize = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1

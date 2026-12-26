@@ -178,7 +178,7 @@ Window {
                 text: qsTr("Bookmarks are kept on this computer, encrypted for your Windows account.")
                 opacity: 0.6
                 font.pixelSize: 12
-                elide: Text.ElideRight
+                wrapMode: Text.WordWrap
                 Layout.fillWidth: true
             }
 
@@ -209,6 +209,10 @@ Window {
         modal: true
         title: qsTr("Remove folder")
         standardButtons: Dialog.Yes | Dialog.No
+        onAboutToShow: {
+            standardButton(Dialog.Yes).text = qsTr("Yes")
+            standardButton(Dialog.No).text = qsTr("No")
+        }
 
         Label {
             text: qsTr("Remove this folder and the bookmarks in it (%1)?").arg(removeDialog.children)

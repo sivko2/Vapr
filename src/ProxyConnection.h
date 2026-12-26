@@ -41,7 +41,9 @@ private:
         ReadingRequest,    // Waiting for the proxy request header
         Resolving,         // DNS over HTTPS lookup running
         Connecting,        // Connecting to the server or SOCKS5 proxy
+        WaitingForVpn,     // Waiting until the VPN tunnel exists
         SocksGreeting,     // Waiting for the SOCKS5 method reply
+        SocksLogin,        // Waiting for the SOCKS5 login reply (VPN tunnel)
         SocksConnecting,   // Waiting for the SOCKS5 connect reply
         Tunneling,         // Relaying bytes
         Closing,           // Response sent, waiting for the engine to disconnect
@@ -80,6 +82,16 @@ private:
      * Starts the upstream connection for the active route.
      */
     void connectUpstream();
+
+    /*
+     * VPN route: goes on once the tunnel exists, or fails when there will be none.
+     */
+    void checkVpn();
+
+    /*
+     * Asks the SOCKS5 proxy for the connection to the server.
+     */
+    void sendSocksRequest();
 
     /*
      * Handles the SOCKS5 handshake replies.
@@ -153,6 +165,16 @@ private:
     QString m_host;
     // Target port
     quint16 m_port;
+    // True when the connection goes through a SOCKS5 proxy
+    bool m_socks;
+    // True when that proxy is the VPN tunnel
+    bool m_vpn;
+    // Host of the SOCKS5 proxy
+    QString m_socksHost;
+    // Port of the SOCKS5 proxy
+    quint16 m_socksPort;
+    // SOCKS5 login message (empty = no login)
+    QByteArray m_socksLogin;
     // Resolved addresses
     QList<QHostAddress> m_addresses;
     // Address being tried

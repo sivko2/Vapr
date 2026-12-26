@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Pomoć za Vapr</title>
+</head>
+<body>
+
+<h2>Dobro došli u Vapr</h2>
+<p>Vapr je <b>privatni preglednik bez tragova</b>. Ime govori što radi: <i style="color:{{accent}}">sve nestaje u trenutku kad ga zatvorite</i>. Vapr drži pregledavanje u memoriji, strogo ograničava kolačiće, dopušta samo sigurne veze i čini da vaš preglednik izgleda kao svaki drugi Vapr.</p>
+<div class="cards">
+  <div class="card"><h3>Ništa se ne sprema</h3><p>Povijest, kolačići, predmemorije i podaci web-mjesta nalaze se samo u memoriji; čuvaju se samo oznake i VPN profili koje dodate. Kolačići web-mjesta brišu se čim ga ne prikazuje nijedna kartica.</p></div>
+  <div class="card"><h3>Kolačići pod nadzorom</h3><p>Kolačići trećih strana uvijek su blokirani. Vlastiti kolačići web-mjesta traju samo dok ga prikazuje kartica. Obavijesti o kolačićima odbijaju se umjesto vas. Analitički pratitelji dobivaju samo nasumične mamce. Možete blokirati i sve kolačiće.</p></div>
+  <div class="card"><h3>Samo sigurne veze</h3><p>Nešifrirani HTTP nikad ne napušta vaše računalo. Potreban je TLS 1.2 ili noviji, a možete zahtijevati i TLS 1.3.</p></div>
+  <div class="card"><h3>Privatni DNS</h3><p>Nazivi web-mjesta traže se putem DNS-a preko HTTPS-a (ili putem Tora odnosno vašeg VPN-a), nikad putem razrješivača vaše mreže.</p></div>
+  <div class="card"><h3>Blokiranje prije povezivanja</h3><p>Oglasi, pratitelji, kriptorudari i zlonamjerne domene zaustavljaju se prije nego što se veza uopće otvori.</p></div>
+  <div class="card"><h3>Jedan zajednički otisak</h3><p>Svaki Vapr prijavljuje isti opći profil preglednika, pa se stapate s ostalima umjesto da se ističete.</p></div>
+</div>
+
+<h2>Prvi koraci</h2>
+<p>Pri pokretanju Vapr dvije sekunde prikazuje uvod, a zatim čeka u <b>području obavijesti</b> (ikone pokraj sata); privatni prozor otvara se odmah. O tome vas obavještava kratka obavijest koja nestaje nakon dvije sekunde. Kliknite ikonu Vapra da biste otvorili glavni prozor ili je kliknite desnom tipkom za izbornik.</p>
+<ol>
+  <li>U adresnu traku privatnog prozora upišite adresu ili pojmove za pretraživanje i pritisnite <b>Enter</b>.</li>
+  <li>Otvorite još kartica s <b>+</b> (ili <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). Pokazivač je već u adresnoj traci, pa možete odmah tipkati.</li>
+  <li>Okrenite <b>kotačić miša</b> prema dolje za pomicanje niz stranicu, a prema gore za povratak. Nagibni kotačić pomiče i u stranu.</li>
+  <li>Kad završite, zatvorite karticu ili prozor. Kolačići i podaci web-mjesta brišu se čim ga više ne prikazuje nijedna kartica.</li>
+</ol>
+<p>U glavnom prozoru <b>Nova kartica</b> (ili <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) otvara još jednu karticu u privatnom prozoru, a polje na vrhu otvara adresu ili pretraživanje u novoj kartici.</p>
+<div class="callout tip">Zatvaranje glavnog prozora ne zaustavlja Vapr; on i dalje radi u području obavijesti. Za izlaz upotrijebite <b>Vapr &gt; Izlaz</b>.</div>
+
+<h2>Privatni prozor i njegove kartice</h2>
+<p>Vapr ima <b>jedan privatni prozor</b>; sve što otvorite dobiva u njemu svoju karticu. Stranice crta pogon Servo (pogon otvorenog koda napisan u jeziku Rust), koji sve drži u memoriji.</p>
+<div class="defs">
+  <dl>
+    <dt>Kartice</dt><dd>Web-mjesto može zadržati vlastite kolačiće u memoriji samo dok ga prikazuje jedna od vaših kartica; kad zatvorite zadnju karticu web-mjesta ili odete drugamo, njegovi se kolačići i pohrana brišu. Kolačići trećih strana uvijek su blokirani. Web-mjesta s popisa pouzdanih zadržavaju kolačiće dok se privatni prozor ne zatvori.</dd>
+    <dt>Skočni prozori</dt><dd>Stranica koju otvori druga stranica (veza s novim odredištem, prozor za prijavu) otvara se u novoj kartici. Sve kartice dijele iste kolačiće u memoriji, pa prijave i dalje rade.</dd>
+    <dt>Lokot</dt><dd>Kliknite lokot pokraj adrese da biste vidjeli kako je veza šifrirana i koji certifikat ima web-mjesto: kome je i tko ga je izdao, koliko vrijedi i njegov otisak. Navedeni su i certifikati koji za njega jamče.</dd>
+    <dt>Rub stranice</dt><dd>Područje stranice raste u koracima od 200 x 100 piksela sa sivim rubom, pa vas veličina prozora ne odaje.</dd>
+    <dt>Otvorene kartice</dt><dd>Glavni prozor prikazuje otvorene kartice. Kliknite karticu da biste je prikazali ili pritisnite <b>Zatvori</b> da biste je zatvorili.</dd>
+    <dt>Spali</dt><dd>Odjednom zatvara privatni prozor i sve njegove kartice: gumb s plamenom u prozoru, <b>Spali sve</b> u glavnom prozoru ili <b>Spali sve kartice</b> u izborniku <b>Vapr</b>.</dd>
+    <dt>Preuzimanja</dt><dd>Vapr još ne može preuzimati datoteke. Na stranicama još nema ni kontekstnog izbornika ni birača datoteka.</dd>
+  </dl>
+</div>
+<div class="callout note">Stranice vas nikad ne pitaju za kameru, mikrofon, lokaciju ili obavijesti: Vapr odbija svaki takav zahtjev.</div>
+
+<h2>Oznake</h2>
+<p>Pritisnite <b>zvjezdicu</b> pokraj adresne trake (ili <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>) da biste trenutačnu stranicu dodali među oznake. Odaberite naziv i mapu ili odmah ondje izradite novu mapu. Puna zvjezdica znači da je stranica već među oznakama; pritisnite je da biste uredili ili uklonili oznaku.</p>
+<div class="defs">
+  <dl>
+    <dt>Traka s oznakama</dt><dd>Prikazuje oznake i mape ispod adresne trake. Kliknite oznaku da biste je otvorili, srednjom tipkom za otvaranje u novoj kartici, a mapu da biste vidjeli što je u njoj. Ako je traka preduga, okrenite kotačić miša iznad nje.</dd>
+    <dt>Desni klik</dt><dd>Otvara oznaku u novoj kartici, uređuje je, preimenuje ili uklanja.</dd>
+    <dt>Organiziraj oznake</dt><dd>U izborniku privatnog prozora ili <b>Vapr &gt; Oznake</b> u glavnom prozoru: dodajte oznake i mape, pomičite ih gore i dolje, uređujte ih (i za premještanje u drugu mapu) i uklanjajte. Dvostruki klik otvara oznaku.</dd>
+    <dt>Skrivanje ili prikaz trake</dt><dd>Ctrl+Shift+B ili izbornik privatnog prozora.</dd>
+  </dl>
+</div>
+<div class="callout note">Oznake su jedini podaci o pregledavanju koje Vapr čuva. Spremljene su šifrirano, pa ih drugi Windows računi ne mogu čitati, ali ih može vidjeti svatko tko koristi vaš Windows račun. Deinstaliranjem Vapra se uklanjaju.</div>
+
+<h2>Kolačići: blokiranje, popis pouzdanih i mamci</h2>
+<p><b>Kolačići trećih strana nikad nisu dopušteni</b>, pa vas ugrađeni pratitelj ne može njima pratiti s jednog web-mjesta na drugo. Vlastiti kolačići web-mjesta čuvaju se <b>samo u memoriji, dok web-mjesto prikazuje jedna od vaših kartica</b>, pa prijave i košarice rade. Kad zatvorite zadnju karticu web-mjesta ili odete drugamo, njegovi se kolačići i pohrana brišu.</p>
+<p>Ako vas web-mjesto treba pamtiti malo dulje, dodajte ga na <b>Popis pouzdanih za kolačiće</b> u glavnom prozoru (na primjer <span style="color:{{accent}}">example.com</span>; poddomene su uključene). Pouzdano web-mjesto zadržava kolačiće kad ga napustite, ali i dalje uz ograničenja:</p>
+<ul>
+  <li>nalaze se samo u memoriji i nestaju kad se privatni prozor zatvori,</li>
+  <li>nikad se ne zapisuju na disk,</li>
+  <li>kolačići trećih strana uvijek su blokirani, i za pouzdana web-mjesta.</li>
+</ul>
+<p>Analitički pratitelji (na primjer Google Analytics ili Meta pixel) dobivaju <b>kolačiće mamce</b>: svježe nasumične oznake pri svakom zahtjevu. Njihove skripte i dalje rade, ali su prikupljeni podaci beskorisni. Isključite to u postavkama ako želite potpuno blokirati te pratitelje.</p>
+<h3>Blokiranje svih kolačića</h3>
+<p>U postavkama uključite <b>Blokiraj sve kolačiće</b> da biste odbili svaki kolačić, i s web-mjesta s popisa pouzdanih. Kolačići u memoriji odmah se brišu, a analitički se pratitelji blokiraju umjesto da dobivaju mamce.</p>
+<div class="callout note">Bez kolačića se ne možete prijaviti ni koristiti košaricu, obavijesti o kolačićima mogu se vraćati na svakoj stranici, a neka se web-mjesta mogu stalno ponovno učitavati ili se ne otvoriti. Za takva web-mjesta ponovno isključite postavku.</div>
+<h3>Obavijesti o kolačićima</h3>
+<p>Vapr umjesto vas odgovara na obavijesti o kolačićima s <b>najmanjom privolom</b>: na uobičajenim obavijestima klikne <i>Odbij sve</i> ili <i>Samo nužni</i>. Odgovor se sprema kao i drugi kolačići web-mjesta, pa se obavijest ne vraća na svakoj stranici. Odgovor je <b>ograničen</b>:</p>
+<ul>
+  <li>čuva se samo u memoriji, dok web-mjesto prikazuje kartica,</li>
+  <li>briše se zajedno s drugim kolačićima web-mjesta kad zatvorite njegovu zadnju karticu.</li>
+</ul>
+<div class="callout tip">Ako obavijest na prvom zaslonu nema gumb za odbijanje, jednom odgovorite sami. Vapr pamti odgovor dok web-mjesto prikazuje kartica.</div>
+<div class="callout ok">Promjene popisa pouzdanih vrijede odmah, i za već otvorene kartice. Dodajte web-mjesto prije nego što ga napustite, inače njegovih kolačića više neće biti.</div>
+
+<h2>Mrežni presretač</h2>
+<p>Sav promet preglednika prolazi kroz mrežni presretač Vapra na vašem računalu. Glavni prozor uživo prikazuje što radi, s brojačima na vrhu. Zapisnik je samo u memoriji i briše se kad izađete iz Vapra.</p>
+<div class="defs">
+  <dl>
+    <dt>dopušteno</dt><dd>Otvorena je sigurna veza. Prikazan je put (adresa ili SOCKS5).</dd>
+    <dt>blokirano</dt><dd>Filtar je zaustavio zahtjev prije otvaranja veze (oglasi, pratitelji, rudari, zlonamjerni softver ili lokalne adrese) ili je odbijen zahtjev za dopuštenje.</dd>
+    <dt>nesigurno</dt><dd>Nešifrirani (HTTP) zahtjev prebačen je na HTTPS ili odbačen, ili poslužitelj nije ispunio zahtjev za TLS.</dd>
+    <dt>kolačići uklonjeni</dt><dd>Kolačići i pohrana web-mjesta izbrisani su jer ga više ne prikazuje nijedna kartica ili su kolačići blokirani (trećih strana ili svi, ako ste tako odabrali u postavkama).</dd>
+    <dt>mamac</dt><dd>Pratitelj je dobio kolačiće mamce umjesto pravih.</dd>
+    <dt>sesija</dt><dd>Privatni se prozor otvorio ili zatvorio ili se promijenio mrežni put.</dd>
+    <dt>pogreška</dt><dd>Povezivanje nije uspjelo, na primjer jer se naziv nije mogao razriješiti.</dd>
+  </dl>
+</div>
+<p>Padajućim popisom iznad zapisnika prikazujete samo jednu vrstu događaja, a gumbom <b>Očisti</b> brišete zapisnik.</p>
+
+<h2>Kako vas Vapr štiti</h2>
+<div class="defs">
+  <dl>
+    <dt>Bez pohrane</dt><dd>Čuvaju se samo postavke, popis pouzdanih, oznake i VPN profili (oznake i profili šifrirano). Kolačići, HTTP predmemorija, lokalna pohrana i IndexedDB ostaju u memoriji. Service workeri, izvješća o rušenju i pozadinske usluge su isključeni. Sve što pogon ipak zapiše uništava se pri izlasku iz Vapra i ponovno pri sljedećem pokretanju.</dd>
+    <dt>Samo HTTPS</dt><dd>Stranice putem HTTP-a prebacuju se na HTTPS; nesigurni podresursi i podaci bez TLS-a se odbacuju. Zadano TLS 1.2 ili noviji (samo TLS 1.3 ako to uključite).</dd>
+    <dt>Privatni DNS</dt><dd>DNS preko HTTPS-a prema Cloudflareu ili Quad9 ili udaljeni DNS putem Tora. Uz VPN odgovara njegov vlastiti DNS poslužitelj unutar tunela. Nazivi koji upućuju na vaše računalo se odbijaju (DNS rebinding).</dd>
+    <dt>Filtar zahtjeva</dt><dd>Ugrađeni popis zaustavlja oglase, pratitelje, kriptorudare i zlonamjerne domene, u pregledniku i još jednom u presretaču.</dd>
+    <dt>Otisak preglednika</dt><dd>Jedinstven profil za sve korisnike (User-Agent, jezik, veličina zaslona, hardver, platforma), rub stranice, blag šum pri čitanju canvasa, WebGL-a i zvuka; uklonjeni su WebRTC, baterija, Bluetooth, USB, HID, serijski priključci i popisi uređaja. Samo YouTube u User-Agentu saznaje pravi pogon (Servo), jer inače zaustavlja videozapise.</dd>
+    <dt>Izolacija</dt><dd>Servo je napisan u jeziku Rust, koji je siguran za memoriju, što isključuje mnoge memorijske pogreške na koje se napadi oslanjaju.</dd>
+    <dt>Zaključana mreža</dt><dd>Preglednik je vezan uz presretač: nema drugi put do mreže i nikad ne komunicira s poslužiteljima za ažuriranje, telemetriju ili sigurno pregledavanje.</dd>
+  </dl>
+</div>
+
+<h2>Postavke</h2>
+<p>Otvorite <b>Vapr &gt; Postavke</b> (ili izbornik u području obavijesti). Svaka promjena vrijedi odmah i pamti se za sljedeće pokretanje.</p>
+<div class="defs">
+  <dl>
+    <dt>Jezik</dt><dd>Jedan od 24 službena jezika Europske unije. Pri prvom pokretanju to je jezik sustava Windows ili engleski. Web-mjesta ga ne vide.</dd>
+    <dt>Tamni način</dt><dd>Prebacuje prozore Vapra između svijetle i tamne teme.</dd>
+    <dt>Put</dt><dd>Izravno (s DNS-om preko HTTPS-a), Tor Browser (127.0.0.1:9150), usluga Tor (127.0.0.1:9050), vlastiti SOCKS5 proxy ili ugrađeni VPN.</dd>
+    <dt>Razrješivač za DNS preko HTTPS-a</dt><dd>Cloudflare ili Quad9; koristi se za izravan put i za pronalaženje poslužitelja vašeg VPN-a.</dd>
+    <dt>Strogo samo TLS 1.3</dt><dd>Zadano isključeno, pa se otvaraju web-mjesta s TLS-om 1.2 ili novijim. Uključite da biste prihvaćali samo TLS 1.3; stara web-mjesta bez TLS-a 1.3 tada se ne otvaraju.</dd>
+    <dt>Blokiraj sve kolačiće</dt><dd>Zadano isključeno. Uključite da biste odbili svaki kolačić, i s popisa pouzdanih; kolačići u memoriji odmah se brišu. Prijava i košarice tada ne rade, a neka se web-mjesta možda neće otvoriti.</dd>
+    <dt>Kolačići mamci</dt><dd>Analitičkim pratiteljima daju se nasumični mamci (uključeno) ili se blokiraju (isključeno). Blokirani su i dok su blokirani svi kolačići.</dd>
+  </dl>
+</div>
+<p>Vapr pamti i veličinu glavnog i privatnog prozora te je sljedeći put ponovno koristi. Do tada se otvaraju na 85 % zaslona. Čuva se samo veličina, nikad sadržaj.</p>
+<p>Postoji samo jedan glavni prozor: ponovnim pokretanjem u prvi plan dolazi Vapr koji već radi.</p>
+
+<h2>Korištenje Tora</h2>
+<p>Da biste sakrili svoju IP adresu od web-mjesta koja posjećujete, usmjerite Vapr kroz Tor:</p>
+<ol>
+  <li>Pokrenite <b>Tor Browser</b> (neka ostane otvoren) ili <b>uslugu Tor</b>.</li>
+  <li>U <b>Postavke &gt; Put</b> odaberite <i>Tor Browser</i> ili <i>Usluga Tor</i>.</li>
+  <li>Nove veze sada idu kroz Tor; i nazive web-mjesta razrješava Tor.</li>
+</ol>
+<div class="callout note">Ako Tor ne radi, veze ne uspijevaju, a zapisnik javlja da SOCKS5 proxy nije dostupan. Vapr se nikad ne vraća na izravnu vezu.</div>
+
+<h2>Korištenje VPN-a</h2>
+<p>Vapr ima ugrađeni WireGuard VPN. Skriva vašu IP adresu od web-mjesta koja posjećujete, a web-mjesta od vaše mreže. Potreban vam je račun kod davatelja VPN-a:</p>
+<ol>
+  <li>U <b>Postavke &gt; Put</b> odaberite <i>VPN (ugrađeni WireGuard)</i> i pritisnite <b>VPN profili...</b>, zatim <b>Dodaj profil</b>.</li>
+  <li>Odaberite davatelja. Vapr pokazuje gdje se nalazi njegova konfiguracijska datoteka za WireGuard.</li>
+  <li>Preuzmite datoteku drugim preglednikom (Vapr ne može preuzimati datoteke) i pritisnite <b>Uvezi datoteku...</b> ili zalijepite njezin tekst.</li>
+  <li>Pritisnite <b>Spremi</b>. Glavni prozor pokraj <b>Put</b> prikazuje <i>VPN: povezano</i>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Rade s konfiguracijskom datotekom za WireGuard sa stranice vašeg računa. Možete čuvati više profila, na primjer po jedan za svaku državu.</dd>
+    <dt>ExpressVPN</dt><dd>Nema WireGuard datoteka za druge programe. Umjesto toga povežite aplikaciju ExpressVPN i ostavite izravan put.</dd>
+    <dt>Ostalo</dt><dd>Radi svaki WireGuard poslužitelj, i vaš vlastiti ili onaj vaše tvrtke.</dd>
+  </dl>
+</div>
+<div class="callout note">Ovaj VPN koristi samo Vapr, drugi programi ne. Ako VPN poslužitelj ne odgovara, ništa se ne povezuje: Vapr se nikad ne vraća na izravnu vezu.</div>
+<div class="callout tip">Konfiguracijska datoteka sadrži vaš privatni ključ. Izbrišite je nakon uvoza: Vapr čuva vlastitu kopiju, šifriranu za vaš Windows račun.</div>
+
+<h2>Provjera curenja podataka</h2>
+<p>Na neovisnim testnim web-mjestima možete provjeriti što web-mjesto još može saznati o vama. Otvorite ih u kartici:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: provjerava blokiranje pratitelja i jedinstvenost otiska.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: detaljni testovi WebRTC-a, canvasa, WebGL-a, TLS-a i fontova.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: uspoređuje vaš otisak s mnogim drugim preglednicima.</dd>
+  </dl>
+</div>
+<div class="callout tip">Cilj nije „jedinstven” rezultat koji se mijenja pri svakom posjetu, nego rezultat koji je isti za sve korisnike Vapra.</div>
+
+<h2>Što Vapr ne može</h2>
+<p>Nijedan vas preglednik ne čini nevidljivima. Imajte na umu ova ograničenja:</p>
+<div class="trust" level="high">Kolačići, povijest, predmemorije i podaci web-mjesta: samo u memoriji, nikad na disku.</div>
+<div class="trust" level="high">Vaša mreža i davatelj internetskih usluga ne vide nazive web-mjesta koja posjećujete (DNS preko HTTPS-a, Tor ili VPN).</div>
+<div class="trust" level="medium">Bez Tora ili VPN-a web-mjesta i dalje vide vašu IP adresu, a davatelj internetskih usluga vidi s kojim se IP adresama povezujete.</div>
+<div class="trust" level="medium">Prijavom na web-mjesto otkrivate se tom web-mjestu, u svakoj kartici koja ga prikazuje.</div>
+<div class="trust" level="medium">Vremenska zona i instalirani fontovi nisu skriveni, a skripte u web workerima vide stvarne vrijednosti hardvera.</div>
+<div class="trust" level="low">Pogon oslobađa memoriju bez prepisivanja; zlonamjerni softver na računalu, snimači zaslona i datoteka straničenja sustava Windows izvan su kontrole Vapra.</div>
+
+<h2>Tipkovnica i miš</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Nova kartica / zatvori karticu.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Sljedeća / prethodna kartica.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Idi u adresnu traku.</dd>
+    <dt>Ctrl+D</dt><dd>Dodaj stranicu među oznake ili uredi njezinu oznaku.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Prikaži ili sakrij traku s oznakama.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Organiziraj oznake.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Učitaj ponovno. <b>Esc</b> zaustavlja učitavanje.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Natrag / naprijed.</dd>
+    <dt>Ctrl+F</dt><dd>Traži na stranici.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Povećaj / smanji / stvarna veličina (i na numeričkoj tipkovnici). Postotak se prikazuje dvije sekunde.</dd>
+    <dt>Ctrl+kotačić miša</dt><dd>Povećaj i smanji; i ovdje se prikazuje postotak.</dd>
+    <dt>Kotačić miša</dt><dd>Pomiče stranicu gore i dolje; nagnite kotačić za pomicanje u stranu.</dd>
+    <dt>Ctrl+,</dt><dd>Postavke (u glavnom prozoru).</dd>
+    <dt>F1</dt><dd>Ova pomoć.</dd>
+  </dl>
+</div>
+
+<h2>Rješavanje problema</h2>
+<div class="defs">
+  <dl>
+    <dt>„Mrežni presretač ne radi”</dt><dd>Vapr nije mogao otvoriti lokalni proxy. Ponovno pokrenite Vapr; bez presretača se ne otvara nijedan prozor, pa ga ništa ne može zaobići.</dd>
+    <dt>Web-mjesto se ne učitava</dt><dd>Pogledajte zapisnik presretača. Unos <i>blokirano</i> pokazuje pravilo filtra, a unos <i>pogreška</i> zašto povezivanje nije uspjelo.</dd>
+    <dt>Web-mjesto javlja pogrešku veze</dt><dd>Ako je uključeno <b>Strogo samo TLS 1.3</b>, web-mjesto možda ne podržava TLS 1.3: isključite to u postavkama i ponovno učitajte.</dd>
+    <dt>VPN se ne povezuje</dt><dd>Glavni prozor prikazuje razlog. Pokušajte s drugim poslužiteljem svojeg davatelja ili preuzmite novu konfiguracijsku datoteku: stara je možda istekla. Dok VPN ne proradi, ništa se ne povezuje.</dd>
+    <dt>Web-mjesto se stalno ponovno učitava</dt><dd>Možda treba kolačiće. Ako je uključeno <b>Blokiraj sve kolačiće</b>, isključite to u postavkama i ponovno učitajte.</dd>
+    <dt>Ne ostajem prijavljen</dt><dd>Provjerite je li <b>Blokiraj sve kolačiće</b> isključeno u postavkama. Držite otvorenu karticu web-mjesta ili ga dodajte na popis pouzdanih: njegovi kolačići tada ostaju dok se privatni prozor ne zatvori.</dd>
+    <dt>Videozapis ili igra ne radi</dt><dd>Videozapisi na YouTubeu reproduciraju se do 1080p. Playeri koji nude samo WebM, VP9 ili AV1 ne rade. DRM (zaštićeni video), WebRTC i pristup uređajima namjerno nedostaju jer vas mogu identificirati.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

@@ -19,7 +19,8 @@ Window {
         code: dark ? "#2b3138" : "#eef1f4",
         highlight: dark ? "#ffd54f" : "#8a5a00"
     })
-    readonly property var sections: Help.sections(colors)
+    // Loaded again when the language changes
+    readonly property var sections: Language.code.length > 0 ? Help.sections(colors) : []
 
     // Colours of the styled blocks
     function calloutColor(variant) {
@@ -38,6 +39,12 @@ Window {
         if (level === "high") return dark ? "#81c784" : "#2e7d32"
         if (level === "low") return dark ? "#ef9a9a" : "#c62828"
         return dark ? "#ffb74d" : "#e65100"
+    }
+
+    function trustLabel(level) {
+        if (level === "high") return qsTr("HIGH")
+        if (level === "low") return qsTr("LOW")
+        return qsTr("MEDIUM")
     }
 
     title: qsTr("Vapr Help")
@@ -381,7 +388,10 @@ Window {
 
                 Text {
                     anchors.centerIn: parent
-                    text: parent.parent.block ? parent.parent.block.level.toUpperCase() : ""
+                    text: parent.parent.block ? dialog.trustLabel(parent.parent.block.level) : ""
+                    width: Math.min(implicitWidth, parent.width - 8)
+                    fontSizeMode: Text.HorizontalFit
+                    minimumPixelSize: 7
                     color: dialog.dark ? "#1b1b1b" : "white"
                     font.pixelSize: 11
                     font.weight: Font.Bold

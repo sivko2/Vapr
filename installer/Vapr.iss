@@ -8,7 +8,7 @@
 #endif
 
 #ifndef VaprVersion
-  #define VaprVersion "0.4"
+  #define VaprVersion "0.5"
 #endif
 
 #ifndef VaprBuild
@@ -90,7 +90,7 @@ const
   // SetWindowPos flags: keep the size and position
   SWP_NOSIZE = $0001;
   SWP_NOMOVE = $0002;
-  // Registry key holding Vapr's settings and cookie trust list
+  // Registry key holding everything Vapr keeps: settings, trust list, bookmarks, VPN profiles
   SETTINGS_KEY = 'Software\Vapr\Vapr';
   // Parent key of the settings
   COMPANY_KEY = 'Software\Vapr';
@@ -201,7 +201,7 @@ begin
 end;
 
 // Before files are copied: stop Vapr and silently remove any installed version
-// (its settings and trust list are kept).
+// (its settings, trust list, bookmarks and VPN profiles are kept).
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   Uninstaller: String;

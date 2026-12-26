@@ -76,6 +76,8 @@ Window {
         RowLayout {
             spacing: 8
             Layout.alignment: Qt.AlignHCenter
+            Layout.fillWidth: true
+            Layout.maximumWidth: implicitWidth
 
             Image {
                 source: "qrc:/qt/qml/Vapr/resources/images/pronic_apps_logo.png"
@@ -90,6 +92,7 @@ Window {
                 text: AppInfo.copyright
                 font.pixelSize: 10
                 wrapMode: Text.WordWrap
+                Layout.fillWidth: true
             }
         }
 

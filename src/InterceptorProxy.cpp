@@ -12,20 +12,24 @@
  * - settings_ptr: User settings (route, resolver, decoys).
  * - filter_ptr: Request filter.
  * - resolver_ptr: DNS-over-HTTPS resolver.
+ * - vpn_ptr: Built-in VPN.
  * - log_ptr: Event log.
  * - parent_ptr: Owning QObject.
  */
 InterceptorProxy::InterceptorProxy(Settings *settings_ptr, RequestFilter *filter_ptr, DohResolver *resolver_ptr,
-                                   EventLog *log_ptr, QObject *parent_ptr)
+                                   VpnManager *vpn_ptr, EventLog *log_ptr, QObject *parent_ptr)
     : QTcpServer(parent_ptr)
     , m_settings_ptr(settings_ptr)
     , m_filter_ptr(filter_ptr)
     , m_resolver_ptr(resolver_ptr)
+    , m_vpn_ptr(vpn_ptr)
     , m_log_ptr(log_ptr)
     , m_active(0)
 {
     // Settings changes propagate to the running proxy at once
     connect(m_settings_ptr, &Settings::networkChanged, this, &InterceptorProxy::applySettings);
+    // Open connections must not go on over the old route, e.g. past a VPN that was just switched on
+    connect(m_settings_ptr, &Settings::routeChanged, this, &InterceptorProxy::closeAll);
     applySettings();
 }
 
@@ -83,7 +87,7 @@ int InterceptorProxy::activeConnections() const
 }
 
 /*
- * Closes every connection (used when Vapr exits).
+ * Closes every connection (used when the route changes and when Vapr exits).
  */
 void InterceptorProxy::closeAll()
 {
@@ -117,6 +121,14 @@ RequestFilter *InterceptorProxy::filter() const
 DohResolver *InterceptorProxy::resolver() const
 {
     return m_resolver_ptr;
+}
+
+/*
+ * Returns: Built-in VPN.
+ */
+VpnManager *InterceptorProxy::vpn() const
+{
+    return m_vpn_ptr;
 }
 
 /*

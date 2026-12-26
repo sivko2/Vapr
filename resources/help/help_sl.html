@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<title>Pomoč za Vapr</title>
+</head>
+<body>
+
+<h2>Dobrodošli v Vapr</h2>
+<p>Vapr je <b>zasebni brskalnik brez sledi</b>. Že ime pove, kaj počne: <i style="color:{{accent}}">vse izgine v trenutku, ko ga zaprete</i>. Vapr hrani brskanje v pomnilniku, strogo omejuje piškotke, dovoljuje samo varne povezave in poskrbi, da je vaš brskalnik videti kot vsak drug Vapr.</p>
+<div class="cards">
+  <div class="card"><h3>Nič se ne shrani</h3><p>Zgodovina, piškotki, predpomnilniki in podatki spletnih mest so samo v pomnilniku; ohranijo se le zaznamki in profili VPN, ki jih dodate. Piškotki mesta se izbrišejo takoj, ko ga ne prikazuje noben zavihek.</p></div>
+  <div class="card"><h3>Piškotki pod nadzorom</h3><p>Piškotki tretjih oseb so vedno blokirani. Lastni piškotki mesta trajajo le, dokler ga prikazuje zavihek. Pasice o piškotkih se zavrnejo namesto vas. Analitični sledilniki dobijo le naključne vabe. Blokirate lahko tudi vse piškotke.</p></div>
+  <div class="card"><h3>Samo varne povezave</h3><p>Nešifrirani HTTP nikoli ne zapusti vašega računalnika. Zahtevan je TLS 1.2 ali novejši, lahko pa zahtevate TLS 1.3.</p></div>
+  <div class="card"><h3>Zasebni DNS</h3><p>Imena spletnih mest se iščejo prek DNS prek HTTPS (ali prek Tor oziroma vašega VPN), nikoli prek razreševalnika vašega omrežja.</p></div>
+  <div class="card"><h3>Blokiranje pred povezavo</h3><p>Oglasi, sledilniki, kriptorudarji in zlonamerne domene so ustavljeni, še preden se povezava odpre.</p></div>
+  <div class="card"><h3>En skupni prstni odtis</h3><p>Vsak Vapr sporoča enak splošni profil brskalnika, zato se zlijete z množico in ne izstopate.</p></div>
+</div>
+
+<h2>Prvi koraki</h2>
+<p>Ob zagonu Vapr dve sekundi kaže uvodno okno, nato čaka v <b>sistemski vrstici</b> (ikone ob uri), zasebno okno pa se odpre takoj. O tem vas obvesti kratko obvestilo, ki izgine po dveh sekundah. Kliknite ikono Vapr, da odprete glavno okno, ali jo kliknite z desno tipko za meni.</p>
+<ol>
+  <li>V naslovno vrstico zasebnega okna vnesite naslov ali iskalne besede in pritisnite <b>Enter</b>.</li>
+  <li>Več zavihkov odprete s <b>+</b> (ali <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). Kazalec je že v naslovni vrstici, zato lahko takoj začnete tipkati.</li>
+  <li><b>Kolesce miške</b> zavrtite navzdol, da se pomaknete po strani navzdol, in navzgor, da se vrnete. Nagibno kolesce pomika tudi vstran.</li>
+  <li>Ko končate, zaprite zavihek ali okno. Piškotki in podatki mesta se izbrišejo takoj, ko ga ne prikazuje noben zavihek več.</li>
+</ol>
+<p>V glavnem oknu <b>Nov zavihek</b> (ali <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) odpre nov zavihek v zasebnem oknu, polje na vrhu pa odpre naslov ali iskanje v novem zavihku.</p>
+<div class="callout tip">Zapiranje glavnega okna ne ustavi Vapr; še naprej deluje v sistemski vrstici. Za izhod uporabite <b>Vapr &gt; Izhod</b>.</div>
+
+<h2>Zasebno okno in njegovi zavihki</h2>
+<p>Vapr ima <b>eno zasebno okno</b>; vse, kar odprete, dobi v njem svoj zavihek. Strani izrisuje pogon Servo (odprtokodni pogon, napisan v jeziku Rust), ki vse hrani v pomnilniku.</p>
+<div class="defs">
+  <dl>
+    <dt>Zavihki</dt><dd>Mesto lahko obdrži svoje piškotke v pomnilniku le, dokler ga prikazuje eden od vaših zavihkov; ko zaprete zadnji zavihek mesta ali odidete drugam, se njegovi piškotki in shramba izbrišejo. Piškotki tretjih oseb so vedno blokirani. Mesta na seznamu zaupanja obdržijo piškotke, dokler se zasebno okno ne zapre.</dd>
+    <dt>Pojavna okna</dt><dd>Stran, ki jo odpre druga stran (povezava z novim ciljem, prijavno okno), se odpre v novem zavihku. Vsi zavihki si delijo iste piškotke v pomnilniku, zato prijave še naprej delujejo.</dd>
+    <dt>Ključavnica</dt><dd>Kliknite ključavnico ob naslovu, da vidite, kako je povezava šifrirana in katero potrdilo ima mesto: komu in kdo ga je izdal, kako dolgo velja in njegov prstni odtis. Navedena so tudi potrdila, ki zanj jamčijo.</dd>
+    <dt>Obroba strani</dt><dd>Območje strani raste v korakih po 200 x 100 slikovnih pik s sivim robom okrog, zato vas velikost okna ne izda.</dd>
+    <dt>Odprti zavihki</dt><dd>Glavno okno prikazuje seznam odprtih zavihkov. Kliknite zavihek, da ga prikažete, ali pritisnite <b>Zapri</b>, da ga zaprete.</dd>
+    <dt>Zažgi</dt><dd>Naenkrat zapre zasebno okno in vse njegove zavihke: gumb s plamenom v oknu, <b>Zažgi vse</b> v glavnem oknu ali <b>Zažgi vse zavihke</b> v meniju <b>Vapr</b>.</dd>
+    <dt>Prenosi</dt><dd>Vapr še ne more prenašati datotek. Na straneh prav tako še ni priročnega menija ali izbirnika datotek.</dd>
+  </dl>
+</div>
+<div class="callout note">Strani vas nikoli ne vprašajo za kamero, mikrofon, lokacijo ali obvestila: Vapr zavrne vsako tako zahtevo.</div>
+
+<h2>Zaznamki</h2>
+<p>Pritisnite <b>zvezdico</b> ob naslovni vrstici (ali <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>), da stran, na kateri ste, dodate med zaznamke. Izberite ime in mapo ali kar tam ustvarite novo mapo. Polna zvezdica pomeni, da je stran že med zaznamki; pritisnite jo, da zaznamek uredite ali odstranite.</p>
+<div class="defs">
+  <dl>
+    <dt>Vrstica z zaznamki</dt><dd>Prikazuje zaznamke in mape pod naslovno vrstico. Kliknite zaznamek, da ga odprete, kliknite ga s srednjo tipko, da ga odprete v novem zavihku, in kliknite mapo, da vidite njeno vsebino. Če je vrstica predolga, nad njo zavrtite kolesce miške.</dd>
+    <dt>Desni klik</dt><dd>Odpre zaznamek v novem zavihku, ga uredi, preimenuje ali odstrani.</dd>
+    <dt>Urejanje zaznamkov</dt><dd>V meniju zasebnega okna ali <b>Vapr &gt; Zaznamki</b> v glavnem oknu: dodajajte zaznamke in mape, premikajte jih gor in dol, urejajte jih (tudi za premik v drugo mapo) in jih odstranjujte. Dvojni klik odpre zaznamek.</dd>
+    <dt>Skrivanje ali prikaz vrstice</dt><dd>Ctrl+Shift+B ali meni zasebnega okna.</dd>
+  </dl>
+</div>
+<div class="callout note">Zaznamki so edini podatki o brskanju, ki jih Vapr ohrani. Shranjeni so šifrirano, zato jih drugi računi Windows ne morejo prebrati, vsak, ki uporablja vaš račun Windows, pa jih lahko vidi. Ob odstranitvi programa Vapr se izbrišejo.</div>
+
+<h2>Piškotki: blokiranje, seznam zaupanja in vabe</h2>
+<p><b>Piškotki tretjih oseb niso nikoli dovoljeni</b>, zato vam vgrajen sledilnik z njimi ne more slediti od mesta do mesta. Lastni piškotki mesta se hranijo <b>samo v pomnilniku, dokler mesto prikazuje eden od vaših zavihkov</b>, zato prijave in nakupovalne košarice delujejo. Ko zaprete zadnji zavihek mesta ali odidete drugam, se njegovi piškotki in shramba izbrišejo.</p>
+<p>Če naj si vas mesto zapomni nekoliko dlje, ga v glavnem oknu dodajte na <b>Seznam zaupanja za piškotke</b> (na primer <span style="color:{{accent}}">example.com</span>; vključene so tudi poddomene). Zaupanja vredno mesto obdrži piškotke, ko ga zapustite, a še vedno z omejitvami:</p>
+<ul>
+  <li>so samo v pomnilniku in izginejo, ko se zasebno okno zapre,</li>
+  <li>nikoli se ne zapišejo na disk,</li>
+  <li>piškotki tretjih oseb so vedno blokirani, tudi za zaupanja vredna mesta.</li>
+</ul>
+<p>Analitični sledilniki (na primer Google Analytics ali Meta pixel) dobijo <b>piškotke vabe</b>: sveže naključne oznake ob vsaki zahtevi. Njihovi skripti še naprej delujejo, zbrani podatki pa so neuporabni. To izklopite v nastavitvah, če želite te sledilnike povsem blokirati.</p>
+<h3>Blokiranje vseh piškotkov</h3>
+<p>V nastavitvah vklopite <b>Blokiraj vse piškotke</b>, da zavrnete vse piškotke, tudi tiste z mest na seznamu zaupanja. Piškotki, ki so že v pomnilniku, se takoj izbrišejo, analitični sledilniki pa so blokirani, namesto da bi dobili vabe.</p>
+<div class="callout note">Brez piškotkov se ne morete prijaviti ali uporabljati nakupovalne košarice, pasice o piškotkih se lahko vračajo na vsaki strani, nekatera mesta pa se lahko nenehno nalagajo ali se ne odprejo. Za taka mesta nastavitev znova izklopite.</div>
+<h3>Pasice o piškotkih</h3>
+<p>Vapr namesto vas odgovori na pasice o piškotkih z <b>najmanjšo privolitvijo</b>: na pogostih pasicah klikne <i>Zavrni vse</i> ali <i>Samo nujni</i>. Odgovor se shrani kot drugi piškotki mesta, zato se pasica ne vrača na vsaki strani. Odgovor je <b>omejen</b>:</p>
+<ul>
+  <li>hrani se samo v pomnilniku, dokler mesto prikazuje zavihek,</li>
+  <li>izbriše se skupaj z drugimi piškotki mesta, ko zaprete zadnji zavihek mesta.</li>
+</ul>
+<div class="callout tip">Če pasica na prvem zaslonu nima gumba za zavrnitev, enkrat odgovorite sami. Vapr si zapomni odgovor, dokler mesto prikazuje zavihek.</div>
+<div class="callout ok">Spremembe seznama zaupanja veljajo takoj, tudi za že odprte zavihke. Mesto dodajte, preden ga zapustite, sicer njegovih piškotkov ne bo več.</div>
+
+<h2>Omrežni prestreznik</h2>
+<p>Ves promet brskalnika gre skozi omrežni prestreznik Vapr v vašem računalniku. Glavno okno v živo kaže, kaj počne, s števci na vrhu. Dnevnik je samo v pomnilniku in se izbriše, ko zaprete Vapr.</p>
+<div class="defs">
+  <dl>
+    <dt>dovoljeno</dt><dd>Odprla se je varna povezava. Prikazana je pot (naslov ali SOCKS5).</dd>
+    <dt>blokirano</dt><dd>Filter zahtev je ustavil zahtevo, preden se je povezava odprla (oglasi, sledilniki, rudarji, zlonamerna koda ali lokalni naslovi), ali pa je bila zavrnjena prošnja za dovoljenje.</dd>
+    <dt>nezavarovano</dt><dd>Nešifrirana zahteva (HTTP) je bila nadgrajena na HTTPS ali zavržena, ali pa strežnik ni izpolnil zahteve glede TLS.</dd>
+    <dt>piškotki izbrisani</dt><dd>Piškotki in shramba mesta so bili izbrisani, ker ga ne prikazuje noben zavihek več, ali pa so bili piškotki blokirani (tretjih oseb ali vsi, če ste tako izbrali v nastavitvah).</dd>
+    <dt>vaba</dt><dd>Sledilnik je namesto pravih dobil piškotke vabe.</dd>
+    <dt>seja</dt><dd>Zasebno okno se je odprlo ali zaprlo ali pa se je spremenila omrežna pot.</dd>
+    <dt>napaka</dt><dd>Povezava ni uspela, na primer ker imena ni bilo mogoče razrešiti.</dd>
+  </dl>
+</div>
+<p>S spustnim seznamom nad dnevnikom prikažete samo eno vrsto dogodkov, z gumbom <b>Počisti</b> pa izbrišete dnevnik.</p>
+
+<h2>Kako vas Vapr varuje</h2>
+<div class="defs">
+  <dl>
+    <dt>Brez shranjevanja</dt><dd>Ohranijo se samo nastavitve, seznam zaupanja, zaznamki in profili VPN (oboji šifrirani). Piškotki, predpomnilnik HTTP, lokalna shramba in IndexedDB ostanejo v pomnilniku. Procesi service worker, poročila o sesutjih in storitve v ozadju so izklopljeni. Vse, kar pogon vseeno zapiše, se uniči ob izhodu iz Vapr in znova ob naslednjem zagonu.</dd>
+    <dt>Samo HTTPS</dt><dd>Nalaganje strani prek HTTP se nadgradi na HTTPS, nezavarovani podrejeni viri in podatki brez TLS se zavržejo. Privzeto TLS 1.2 ali novejši (samo TLS 1.3, če to vklopite).</dd>
+    <dt>Zasebni DNS</dt><dd>DNS prek HTTPS do Cloudflare ali Quad9 ali oddaljeni DNS prek Tor. Pri VPN odgovarja njegov lastni strežnik DNS znotraj tunela. Imena, ki kažejo na vaš lastni računalnik, so zavrnjena (DNS rebinding).</dd>
+    <dt>Filter zahtev</dt><dd>Vgrajen seznam ustavi oglase, sledilnike, kriptorudarje in zlonamerne domene, v brskalniku in še enkrat v prestrezniku.</dd>
+    <dt>Prstni odtis brskalnika</dt><dd>Enoten profil za vse uporabnike (User-Agent, jezik, velikost zaslona, strojna oprema, platforma), obroba strani, rahel šum pri branju canvas, WebGL in zvoka ter odstranjeni WebRTC, baterija, Bluetooth, USB, HID, serijska vrata in seznami naprav. Samo YouTube v User-Agent izve za pravi pogon (Servo), ker sicer ustavlja videoposnetke.</dd>
+    <dt>Izolacija</dt><dd>Servo je napisan v jeziku Rust, ki varno upravlja pomnilnik, kar izključuje mnoge pomnilniške napake, na katere se zanašajo napadi.</dd>
+    <dt>Zaklenjeno omrežje</dt><dd>Brskalnik je priklenjen na prestreznik: druge poti v omrežje nima in nikoli ne komunicira s strežniki za posodobitve, telemetrijo ali varno brskanje.</dd>
+  </dl>
+</div>
+
+<h2>Nastavitve</h2>
+<p>Odprite <b>Vapr &gt; Nastavitve</b> (ali meni v sistemski vrstici). Vsaka sprememba velja takoj in se zapomni za naslednji zagon.</p>
+<div class="defs">
+  <dl>
+    <dt>Jezik</dt><dd>Eden od 24 uradnih jezikov Evropske unije. Ob prvem zagonu je to jezik sistema Windows ali angleščina. Spletna mesta ga ne vidijo.</dd>
+    <dt>Temni način</dt><dd>Preklopi okna Vapr med svetlo in temno temo.</dd>
+    <dt>Pot</dt><dd>Neposredno (z DNS prek HTTPS), Tor Browser (127.0.0.1:9150), storitev Tor (127.0.0.1:9050), lastni posrednik SOCKS5 ali vgrajeni VPN.</dd>
+    <dt>Razreševalnik DNS prek HTTPS</dt><dd>Cloudflare ali Quad9; uporablja ga neposredna pot in iskanje strežnika vašega VPN.</dd>
+    <dt>Strogo samo TLS 1.3</dt><dd>Privzeto izklopljeno, zato se odprejo mesta s TLS 1.2 ali novejšim. Vklopite, če želite sprejeti samo TLS 1.3; stara mesta brez podpore za TLS 1.3 se potem ne odprejo.</dd>
+    <dt>Blokiraj vse piškotke</dt><dd>Privzeto izklopljeno. Vklopite, če želite zavrniti vse piškotke, tudi z mest na seznamu zaupanja; piškotki v pomnilniku se takoj izbrišejo. Prijava in nakupovalne košarice potem ne delujejo, nekatera mesta se morda ne odprejo.</dd>
+    <dt>Piškotki vabe</dt><dd>Analitičnim sledilnikom pošiljaj naključne vabe (vklopljeno) ali jih blokiraj (izklopljeno). Blokirani so tudi, ko so blokirani vsi piškotki.</dd>
+  </dl>
+</div>
+<p>Vapr si zapomni tudi velikost glavnega in zasebnega okna; naslednjič ju uporabi znova. Dotlej se odpreta na 85 % zaslona. Shrani se samo velikost okna, nikoli njegova vsebina.</p>
+<p>Glavno okno je samo eno: ob ponovnem zagonu se v ospredje postavi Vapr, ki že deluje.</p>
+
+<h2>Uporaba Tor</h2>
+<p>Če želite pred obiskanimi mesti skriti svoj naslov IP, Vapr usmerite prek Tor:</p>
+<ol>
+  <li>Zaženite <b>Tor Browser</b> (naj ostane odprt) ali <b>storitev Tor</b>.</li>
+  <li>V <b>Nastavitve &gt; Pot</b> izberite <i>Tor Browser</i> ali <i>Storitev Tor</i>.</li>
+  <li>Nove povezave gredo zdaj prek Tor; tudi imena mest razreši Tor.</li>
+</ol>
+<div class="callout note">Če Tor ne deluje, povezave ne uspejo in dnevnik pokaže, da posrednik SOCKS5 ni dosegljiv. Vapr nikoli ne preklopi na neposredno povezavo.</div>
+
+<h2>Uporaba VPN</h2>
+<p>Vapr ima vgrajen VPN WireGuard. Pred obiskanimi mesti skrije vaš naslov IP, pred vašim omrežjem pa mesta. Potrebujete račun pri ponudniku VPN:</p>
+<ol>
+  <li>V <b>Nastavitve &gt; Pot</b> izberite <i>VPN (vgrajeni WireGuard)</i> in pritisnite <b>Profili VPN...</b>, nato <b>Dodaj profil</b>.</li>
+  <li>Izberite ponudnika. Vapr pokaže, kje najdete njegovo konfiguracijsko datoteko WireGuard.</li>
+  <li>Datoteko prenesite z drugim brskalnikom (Vapr ne more prenašati datotek) in pritisnite <b>Uvozi datoteko...</b> ali prilepite njeno besedilo.</li>
+  <li>Pritisnite <b>Shrani</b>. Glavno okno ob <b>Pot</b> pokaže, da je <i>VPN povezan</i>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Delujejo s konfiguracijsko datoteko WireGuard s strani vašega računa. Shranite lahko več profilov, na primer enega za vsako državo.</dd>
+    <dt>ExpressVPN</dt><dd>Nima datotek WireGuard za druge programe. Namesto tega vzpostavite povezavo v aplikaciji ExpressVPN in pustite neposredno pot.</dd>
+    <dt>Drugo</dt><dd>Deluje vsak strežnik WireGuard, tudi vaš lastni ali strežnik vašega podjetja.</dd>
+  </dl>
+</div>
+<div class="callout note">Ta VPN uporablja samo Vapr, drugi programi ne. Če se strežnik VPN ne odziva, se nič ne poveže: Vapr nikoli ne preklopi na neposredno povezavo.</div>
+<div class="callout tip">Konfiguracijska datoteka vsebuje vaš zasebni ključ. Po uvozu jo izbrišite: Vapr hrani svojo kopijo, šifrirano za vaš račun Windows.</div>
+
+<h2>Preizkus uhajanja podatkov</h2>
+<p>Z neodvisnimi preizkusnimi mesti lahko preverite, kaj lahko spletno mesto še izve o vas. Odprite jih v zavihku:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: preizkuša blokiranje sledilnikov in edinstvenost prstnega odtisa.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: podrobni preizkusi WebRTC, canvas, WebGL, TLS in pisav.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: primerja vaš prstni odtis z mnogimi drugimi brskalniki.</dd>
+  </dl>
+</div>
+<div class="callout tip">Cilj ni »edinstven« rezultat, ki se spremeni ob vsakem obisku, temveč rezultat, ki je enak za vse uporabnike Vapr.</div>
+
+<h2>Česa Vapr ne zmore</h2>
+<p>Noben brskalnik vas ne naredi nevidnih. Upoštevajte te omejitve:</p>
+<div class="trust" level="high">Piškotki, zgodovina, predpomnilniki in podatki mest: samo v pomnilniku, nikoli na disku.</div>
+<div class="trust" level="high">Vaše omrežje in ponudnik interneta ne vidita imen mest, ki jih obiskujete (DNS prek HTTPS, Tor ali VPN).</div>
+<div class="trust" level="medium">Brez Tor ali VPN mesta še vedno vidijo vaš naslov IP, ponudnik interneta pa vidi, s katerimi naslovi IP se povezujete.</div>
+<div class="trust" level="medium">S prijavo na mesto se temu mestu razkrijete, v vsakem zavihku, ki ga prikazuje.</div>
+<div class="trust" level="medium">Časovni pas in nameščene pisave niso skriti, skripti v procesih web worker pa vidijo prave vrednosti strojne opreme.</div>
+<div class="trust" level="low">Pogon sprosti pomnilnik, ne da bi ga prepisal; zlonamerna programska oprema v računalniku, snemalniki zaslona in ostranjevalna datoteka Windows so zunaj nadzora Vapr.</div>
+
+<h2>Tipkovnica in miška</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Nov zavihek / zapri zavihek.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Naslednji / prejšnji zavihek.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Pojdi v naslovno vrstico.</dd>
+    <dt>Ctrl+D</dt><dd>Dodaj stran med zaznamke ali uredi njen zaznamek.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Pokaži ali skrij vrstico z zaznamki.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Urejanje zaznamkov.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Znova naloži. <b>Esc</b> ustavi nalaganje.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Nazaj / naprej.</dd>
+    <dt>Ctrl+F</dt><dd>Najdi na strani.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Povečaj / pomanjšaj / dejanska velikost (tudi na številski tipkovnici). Odstotek povečave je prikazan dve sekundi.</dd>
+    <dt>Ctrl+kolesce miške</dt><dd>Povečaj in pomanjšaj; prikaže se tudi odstotek.</dd>
+    <dt>Kolesce miške</dt><dd>Pomik po strani gor in dol; nagnite kolesce za pomik vstran.</dd>
+    <dt>Ctrl+,</dt><dd>Nastavitve (v glavnem oknu).</dd>
+    <dt>F1</dt><dd>Ta pomoč.</dd>
+  </dl>
+</div>
+
+<h2>Odpravljanje težav</h2>
+<div class="defs">
+  <dl>
+    <dt>»Omrežni prestreznik ne deluje«</dt><dd>Vapr ni mogel odpreti lokalnega posrednika. Znova zaženite Vapr; brez prestreznika se ne odpre nobeno okno, zato ga nič ne more obiti.</dd>
+    <dt>Mesto se ne naloži</dt><dd>Poglejte dnevnik prestreznika. Vnos <i>blokirano</i> kaže pravilo filtra, vnos <i>napaka</i> pa, zakaj povezava ni uspela.</dd>
+    <dt>Mesto javi napako povezave</dt><dd>Če je vklopljeno <b>Strogo samo TLS 1.3</b>, mesto morda ne podpira TLS 1.3: izklopite to v nastavitvah in stran znova naložite.</dd>
+    <dt>VPN se ne poveže</dt><dd>Razlog je prikazan v glavnem oknu. Poskusite z drugim strežnikom svojega ponudnika ali prenesite novo konfiguracijsko datoteko: stara je morda potekla. Dokler VPN ne deluje, se nič ne poveže.</dd>
+    <dt>Mesto se nenehno nalaga</dt><dd>Morda potrebuje piškotke. Če je vklopljeno <b>Blokiraj vse piškotke</b>, to izklopite v nastavitvah in stran znova naložite.</dd>
+    <dt>Ne ostanem prijavljen</dt><dd>Preverite, da je <b>Blokiraj vse piškotke</b> v nastavitvah izklopljeno. Zavihek mesta naj ostane odprt ali pa mesto dodajte na seznam zaupanja: njegovi piškotki potem ostanejo, dokler se zasebno okno ne zapre.</dd>
+    <dt>Videoposnetek ali igra ne deluje</dt><dd>Videoposnetki YouTube se predvajajo do 1080p. Predvajalniki, ki ponujajo samo tokove WebM, VP9 ali AV1, ne delujejo. DRM (zaščiteni videoposnetki), WebRTC in dostop do naprav namenoma niso na voljo, ker vas lahko razkrijejo.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

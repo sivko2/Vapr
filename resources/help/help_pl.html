@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Pomoc Vapr</title>
+</head>
+<body>
+
+<h2>Witamy w Vapr</h2>
+<p>Vapr to <b>prywatna przeglądarka bez śladów</b>. Nazwa mówi, co robi: <i style="color:{{accent}}">wszystko znika w chwili, gdy ją zamkniesz</i>. Vapr trzyma przeglądanie w pamięci, ściśle ogranicza pliki cookie, zezwala tylko na bezpieczne połączenia i sprawia, że Twoja przeglądarka wygląda jak każdy inny Vapr.</p>
+<div class="cards">
+  <div class="card"><h3>Nic nie jest zapisywane</h3><p>Historia, pliki cookie, pamięci podręczne i dane witryn są tylko w pamięci; zachowywane są jedynie dodane przez Ciebie zakładki i profile VPN. Pliki cookie witryny są usuwane, gdy tylko żadna karta jej nie wyświetla.</p></div>
+  <div class="card"><h3>Pliki cookie pod kontrolą</h3><p>Pliki cookie innych firm są zawsze blokowane. Własne pliki cookie witryny istnieją tylko, dopóki wyświetla ją karta. Banery cookie są odrzucane za Ciebie. Analityczne elementy śledzące dostają tylko losowe przynęty. Możesz też zablokować wszystkie pliki cookie.</p></div>
+  <div class="card"><h3>Tylko bezpieczne połączenia</h3><p>Nieszyfrowane HTTP nigdy nie opuszcza komputera. Wymagany jest TLS 1.2 lub nowszy, możesz też wymagać TLS 1.3.</p></div>
+  <div class="card"><h3>Prywatny DNS</h3><p>Nazwy witryn są wyszukiwane przez DNS przez HTTPS (albo przez Tor lub Twój VPN), nigdy przez serwer nazw Twojej sieci.</p></div>
+  <div class="card"><h3>Blokowanie przed połączeniem</h3><p>Reklamy, elementy śledzące, koparki kryptowalut i złośliwe domeny są zatrzymywane, zanim połączenie w ogóle się otworzy.</p></div>
+  <div class="card"><h3>Jeden wspólny odcisk</h3><p>Każdy Vapr podaje ten sam ogólny profil przeglądarki, więc wtapiasz się w tłum, zamiast się wyróżniać.</p></div>
+</div>
+
+<h2>Pierwsze kroki</h2>
+<p>Po uruchomieniu Vapr przez dwie sekundy pokazuje ekran powitalny, a potem czeka w <b>zasobniku systemowym</b> (ikony obok zegara); okno prywatne otwiera się od razu. Informuje o tym krótkie powiadomienie, które znika po dwóch sekundach. Kliknij ikonę Vapr, aby otworzyć główne okno, lub kliknij ją prawym przyciskiem, aby otworzyć menu.</p>
+<ol>
+  <li>Wpisz adres lub szukane słowa w pasku adresu okna prywatnego i naciśnij <b>Enter</b>.</li>
+  <li>Kolejne karty otwierasz przyciskiem <b>+</b> (lub <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>). Kursor jest już w pasku adresu, więc możesz od razu pisać.</li>
+  <li>Obróć <b>kółko myszy</b> w dół, aby przewinąć stronę w dół, i w górę, aby wrócić. Kółko przechylne przewija też na boki.</li>
+  <li>Gdy skończysz, zamknij kartę lub okno. Pliki cookie i dane witryny są usuwane, gdy tylko żadna karta już jej nie wyświetla.</li>
+</ol>
+<p>W głównym oknie <b>Nowa karta</b> (lub <span style="background:{{code}}">&nbsp;Ctrl+T&nbsp;</span>) otwiera kolejną kartę w oknie prywatnym, a pole na górze otwiera adres lub wyszukiwanie w nowej karcie.</p>
+<div class="callout tip">Zamknięcie głównego okna nie kończy pracy Vapr; działa on dalej w zasobniku. Aby zakończyć, użyj <b>Vapr &gt; Zakończ</b>.</div>
+
+<h2>Okno prywatne i jego karty</h2>
+<p>Vapr ma <b>jedno okno prywatne</b>; wszystko, co otworzysz, dostaje w nim własną kartę. Strony rysuje silnik Servo (silnik o otwartym kodzie napisany w języku Rust), który trzyma wszystko w pamięci.</p>
+<div class="defs">
+  <dl>
+    <dt>Karty</dt><dd>Witryna może zachować własne pliki cookie w pamięci tylko, dopóki wyświetla ją któraś z Twoich kart; gdy zamkniesz ostatnią kartę witryny lub przejdziesz gdzie indziej, jej pliki cookie i dane są usuwane. Pliki cookie innych firm są zawsze blokowane. Zaufane witryny zachowują pliki cookie do zamknięcia okna prywatnego.</dd>
+    <dt>Wyskakujące okna</dt><dd>Strona otwarta przez inną stronę (odnośnik z nowym celem, okno logowania) otwiera się w nowej karcie. Wszystkie karty dzielą te same pliki cookie w pamięci, więc logowanie nadal działa.</dd>
+    <dt>Kłódka</dt><dd>Kliknij kłódkę obok adresu, aby zobaczyć, jak zaszyfrowane jest połączenie i jaki certyfikat ma witryna: dla kogo i przez kogo został wystawiony, jak długo jest ważny i jaki ma odcisk. Podane są też certyfikaty, które za niego ręczą.</dd>
+    <dt>Ramka strony</dt><dd>Obszar strony rośnie co 200 x 100 pikseli, z szarym marginesem dookoła, aby rozmiar okna Cię nie zdradzał.</dd>
+    <dt>Otwarte karty</dt><dd>Główne okno pokazuje otwarte karty. Kliknij kartę, aby ją pokazać, lub naciśnij <b>Zamknij</b>, aby ją zamknąć.</dd>
+    <dt>Spalanie</dt><dd>Zamyka naraz okno prywatne i wszystkie jego karty: przycisk z płomieniem w oknie, <b>Spal wszystko</b> w głównym oknie lub <b>Spal wszystkie karty</b> w menu <b>Vapr</b>.</dd>
+    <dt>Pobieranie</dt><dd>Vapr nie może jeszcze pobierać plików. Na stronach nie ma też jeszcze menu kontekstowego ani wyboru plików.</dd>
+  </dl>
+</div>
+<div class="callout note">Strony nigdy nie proszą Cię o kamerę, mikrofon, lokalizację ani powiadomienia: Vapr odrzuca każdą taką prośbę.</div>
+
+<h2>Zakładki</h2>
+<p>Naciśnij <b>gwiazdkę</b> obok paska adresu (lub <span style="background:{{code}}">&nbsp;Ctrl+D&nbsp;</span>), aby dodać bieżącą stronę do zakładek. Wybierz nazwę i folder albo od razu utwórz nowy folder. Wypełniona gwiazdka oznacza, że strona jest już w zakładkach; naciśnij ją, aby edytować lub usunąć zakładkę.</p>
+<div class="defs">
+  <dl>
+    <dt>Pasek zakładek</dt><dd>Pokazuje zakładki i foldery pod paskiem adresu. Kliknij zakładkę, aby ją otworzyć, środkowym przyciskiem, aby otworzyć ją w nowej karcie, a folder, aby zobaczyć jego zawartość. Jeśli pasek jest za długi, obróć nad nim kółko myszy.</dd>
+    <dt>Prawy przycisk</dt><dd>Otwiera zakładkę w nowej karcie, edytuje ją, zmienia jej nazwę lub ją usuwa.</dd>
+    <dt>Zarządzaj zakładkami</dt><dd>W menu okna prywatnego lub <b>Vapr &gt; Zakładki</b> w głównym oknie: dodawaj zakładki i foldery, przenoś je w górę i w dół, edytuj je (także by przenieść do innego folderu) i usuwaj. Dwukrotne kliknięcie otwiera zakładkę.</dd>
+    <dt>Ukrywanie lub pokazywanie paska</dt><dd>Ctrl+Shift+B lub menu okna prywatnego.</dd>
+  </dl>
+</div>
+<div class="callout note">Zakładki to jedyne dane przeglądania, które Vapr zachowuje. Są zapisane w postaci zaszyfrowanej, więc inne konta Windows nie mogą ich odczytać, ale każdy, kto używa Twojego konta Windows, może je zobaczyć. Odinstalowanie Vapr je usuwa.</div>
+
+<h2>Pliki cookie: blokowanie, zaufane witryny i przynęty</h2>
+<p><b>Pliki cookie innych firm nigdy nie są dozwolone</b>, więc osadzony element śledzący nie może za ich pomocą podążać za Tobą między witrynami. Własne pliki cookie witryny są trzymane <b>tylko w pamięci, dopóki witrynę wyświetla któraś z Twoich kart</b>, dzięki czemu działają logowanie i koszyki. Gdy zamkniesz ostatnią kartę witryny lub przejdziesz gdzie indziej, jej pliki cookie i dane są usuwane.</p>
+<p>Jeśli witryna ma pamiętać Cię trochę dłużej, dodaj ją w głównym oknie do listy <b>Zaufane witryny (pliki cookie)</b> (na przykład <span style="color:{{accent}}">example.com</span>; poddomeny są uwzględnione). Zaufana witryna zachowuje pliki cookie, gdy ją opuścisz, ale nadal z ograniczeniami:</p>
+<ul>
+  <li>są tylko w pamięci i znikają po zamknięciu okna prywatnego,</li>
+  <li>nigdy nie są zapisywane na dysku,</li>
+  <li>pliki cookie innych firm są zawsze blokowane, także w zaufanych witrynach.</li>
+</ul>
+<p>Analityczne elementy śledzące (na przykład Google Analytics lub Meta pixel) dostają <b>fałszywe pliki cookie</b>: nowe losowe identyfikatory przy każdym żądaniu. Ich skrypty nadal działają, ale zebrane dane są bezużyteczne. Wyłącz to w ustawieniach, aby całkowicie zablokować te elementy.</p>
+<h3>Blokowanie wszystkich plików cookie</h3>
+<p>Włącz <b>Blokuj wszystkie pliki cookie</b> w ustawieniach, aby odrzucać wszystkie pliki cookie, także zaufanych witryn. Pliki cookie w pamięci są od razu usuwane, a analityczne elementy śledzące są blokowane, zamiast dostawać przynęty.</p>
+<div class="callout note">Bez plików cookie nie można się zalogować ani używać koszyka, banery cookie mogą wracać na każdej stronie, a niektóre witryny mogą się ciągle odświeżać lub nie otworzyć. Dla takich witryn wyłącz to ustawienie.</div>
+<h3>Banery cookie</h3>
+<p>Vapr odpowiada za Ciebie na banery cookie z <b>najmniejszą zgodą</b>: w typowych banerach klika <i>Odrzuć wszystkie</i> lub <i>Tylko niezbędne</i>. Odpowiedź jest zapisywana jak inne pliki cookie witryny, więc baner nie wraca na każdej stronie. Jest <b>ograniczona</b>:</p>
+<ul>
+  <li>jest tylko w pamięci, dopóki witrynę wyświetla karta,</li>
+  <li>jest usuwana razem z innymi plikami cookie witryny, gdy zamkniesz jej ostatnią kartę.</li>
+</ul>
+<div class="callout tip">Jeśli baner nie ma na pierwszym ekranie przycisku odrzucenia, odpowiedz raz samodzielnie. Vapr pamięta odpowiedź, dopóki witrynę wyświetla karta.</div>
+<div class="callout ok">Zmiany listy zaufanych działają od razu, także w otwartych kartach. Zaufaj witrynie, zanim ją opuścisz, bo inaczej jej plików cookie już nie będzie.</div>
+
+<h2>Przechwytywanie sieci</h2>
+<p>Cały ruch przeglądarki przechodzi przez moduł przechwytujący Vapr na Twoim komputerze. Główne okno pokazuje na żywo, co robi, z licznikami na górze. Dziennik jest tylko w pamięci i jest usuwany po zakończeniu Vapr.</p>
+<div class="defs">
+  <dl>
+    <dt>dozwolone</dt><dd>Otwarto bezpieczne połączenie. Widoczna jest trasa (adres lub SOCKS5).</dd>
+    <dt>zablokowane</dt><dd>Filtr zatrzymał żądanie przed otwarciem połączenia (reklamy, elementy śledzące, koparki, malware lub adresy lokalne) albo odrzucono prośbę o uprawnienie.</dd>
+    <dt>niezabezpieczone</dt><dd>Nieszyfrowane żądanie (HTTP) zmieniono na HTTPS lub odrzucono albo serwer nie spełnił wymogu TLS.</dd>
+    <dt>usunięte cookie</dt><dd>Usunięto pliki cookie i dane witryny, bo żadna karta już jej nie wyświetla, albo zablokowano pliki cookie (innych firm lub wszystkie, jeśli tak wybrano w ustawieniach).</dd>
+    <dt>przynęta</dt><dd>Element śledzący dostał fałszywe pliki cookie zamiast prawdziwych.</dd>
+    <dt>sesja</dt><dd>Otwarto lub zamknięto okno prywatne albo zmieniono trasę sieciową.</dd>
+    <dt>błąd</dt><dd>Połączenie nie powiodło się, na przykład dlatego, że nie udało się znaleźć nazwy.</dd>
+  </dl>
+</div>
+<p>Listą rozwijaną nad dziennikiem pokażesz tylko jeden rodzaj zdarzeń, a przyciskiem <b>Wyczyść</b> opróżnisz dziennik.</p>
+
+<h2>Jak Vapr Cię chroni</h2>
+<div class="defs">
+  <dl>
+    <dt>Brak zapisu</dt><dd>Zachowywane są tylko ustawienia, lista zaufanych, zakładki i profile VPN (dwa ostatnie zaszyfrowane). Pliki cookie, pamięć podręczna HTTP, pamięć lokalna i IndexedDB pozostają w pamięci. Service workery, raporty o awariach i usługi w tle są wyłączone. Cokolwiek silnik mimo to zapisze, jest niszczone po zakończeniu Vapr i ponownie przy następnym uruchomieniu.</dd>
+    <dt>Tylko HTTPS</dt><dd>Strony przez HTTP są zmieniane na HTTPS; niezabezpieczone zasoby podrzędne i dane bez TLS są odrzucane. Domyślnie TLS 1.2 lub nowszy (tylko TLS 1.3, jeśli to włączysz).</dd>
+    <dt>Prywatny DNS</dt><dd>DNS przez HTTPS do Cloudflare lub Quad9 albo zdalny DNS przez Tor. Przy VPN odpowiada jej własny serwer DNS wewnątrz tunelu. Nazwy wskazujące Twój własny komputer są odrzucane (DNS rebinding).</dd>
+    <dt>Filtr żądań</dt><dd>Wbudowana lista zatrzymuje reklamy, elementy śledzące, koparki kryptowalut i złośliwe domeny, w przeglądarce i jeszcze raz w module przechwytującym.</dd>
+    <dt>Odcisk przeglądarki</dt><dd>Jednolity profil dla wszystkich (User-Agent, język, rozmiar ekranu, sprzęt, platforma), ramka strony, lekki szum przy odczycie canvas, WebGL i dźwięku; usunięto WebRTC, baterię, Bluetooth, USB, HID, porty szeregowe i listy urządzeń. Tylko YouTube poznaje w User-Agent prawdziwy silnik (Servo), bo inaczej zatrzymuje filmy.</dd>
+    <dt>Izolacja</dt><dd>Servo jest napisany w języku Rust, bezpiecznym dla pamięci, co wyklucza wiele błędów pamięci, na których opierają się ataki.</dd>
+    <dt>Zamknięta sieć</dt><dd>Przeglądarka jest przypisana do modułu przechwytującego: nie ma innej drogi do sieci i nigdy nie łączy się z serwerami aktualizacji, telemetrii ani bezpiecznego przeglądania.</dd>
+  </dl>
+</div>
+
+<h2>Ustawienia</h2>
+<p>Otwórz <b>Vapr &gt; Ustawienia</b> (lub menu zasobnika). Każda zmiana działa od razu i jest pamiętana przy następnym uruchomieniu.</p>
+<div class="defs">
+  <dl>
+    <dt>Język</dt><dd>Jeden z 24 języków urzędowych Unii Europejskiej. Przy pierwszym uruchomieniu jest to język Windows albo angielski. Witryny go nie widzą.</dd>
+    <dt>Tryb ciemny</dt><dd>Przełącza okna Vapr między jasnym a ciemnym motywem.</dd>
+    <dt>Trasa</dt><dd>Bezpośrednia (z DNS przez HTTPS), Tor Browser (127.0.0.1:9150), usługa Tor (127.0.0.1:9050), własny serwer proxy SOCKS5 lub wbudowany VPN.</dd>
+    <dt>Serwer DNS przez HTTPS</dt><dd>Cloudflare lub Quad9; używany przez trasę bezpośrednią i do znalezienia serwera Twojego VPN.</dd>
+    <dt>Ściśle tylko TLS 1.3</dt><dd>Domyślnie wyłączone, aby otwierały się witryny z TLS 1.2 lub nowszym. Włącz, aby akceptować tylko TLS 1.3; stare witryny bez TLS 1.3 nie otworzą się wtedy.</dd>
+    <dt>Blokuj wszystkie pliki cookie</dt><dd>Domyślnie wyłączone. Włącz, aby odrzucać wszystkie pliki cookie, także zaufanych witryn; pliki cookie w pamięci są od razu usuwane. Logowanie i koszyki przestają wtedy działać, a niektóre witryny mogą się nie otworzyć.</dd>
+    <dt>Fałszywe pliki cookie</dt><dd>Podawaj analitycznym elementom śledzącym losowe przynęty (włączone) lub blokuj je (wyłączone). Są blokowane także wtedy, gdy zablokowane są wszystkie pliki cookie.</dd>
+  </dl>
+</div>
+<p>Vapr pamięta też rozmiar okna głównego i prywatnego i używa go następnym razem. Do tego czasu otwierają się na 85% ekranu. Zachowywany jest tylko rozmiar, nigdy zawartość.</p>
+<p>Okno główne jest tylko jedno: ponowne uruchomienie przenosi na wierzch działający Vapr.</p>
+
+<h2>Korzystanie z sieci Tor</h2>
+<p>Aby ukryć swój adres IP przed odwiedzanymi witrynami, poprowadź Vapr przez Tor:</p>
+<ol>
+  <li>Uruchom <b>Tor Browser</b> (pozostaw go otwartego) lub <b>usługę Tor</b>.</li>
+  <li>W <b>Ustawienia &gt; Trasa</b> wybierz <i>Tor Browser</i> lub <i>Usługa Tor</i>.</li>
+  <li>Nowe połączenia idą teraz przez Tor; nazwy witryn także rozwiązuje Tor.</li>
+</ol>
+<div class="callout note">Jeśli Tor nie działa, połączenia się nie udają, a dziennik podaje, że serwer proxy SOCKS5 jest nieosiągalny. Vapr nigdy nie przechodzi na połączenie bezpośrednie.</div>
+
+<h2>Korzystanie z VPN</h2>
+<p>Vapr ma wbudowany VPN WireGuard. Ukrywa Twój adres IP przed odwiedzanymi witrynami, a witryny przed Twoją siecią. Potrzebujesz konta u dostawcy VPN:</p>
+<ol>
+  <li>W <b>Ustawienia &gt; Trasa</b> wybierz <i>VPN (wbudowany WireGuard)</i> i naciśnij <b>Profile VPN...</b>, a potem <b>Dodaj profil</b>.</li>
+  <li>Wybierz dostawcę. Vapr pokaże, gdzie znajduje się jego plik konfiguracyjny WireGuard.</li>
+  <li>Pobierz plik inną przeglądarką (Vapr nie może pobierać plików) i naciśnij <b>Importuj plik...</b> albo wklej jego tekst.</li>
+  <li>Naciśnij <b>Zapisz</b>. Główne okno pokaże obok <b>Trasa</b> <i>VPN: połączono</i>.</li>
+</ol>
+<div class="defs">
+  <dl>
+    <dt>NordVPN, Proton VPN, Surfshark, Mullvad</dt><dd>Działają z plikiem konfiguracyjnym WireGuard ze strony Twojego konta. Możesz mieć kilka profili, na przykład po jednym na kraj.</dd>
+    <dt>ExpressVPN</dt><dd>Nie ma plików WireGuard dla innych programów. Połącz się zamiast tego w aplikacji ExpressVPN i pozostaw trasę bezpośrednią.</dd>
+    <dt>Inne</dt><dd>Działa każdy serwer WireGuard, także własny lub firmowy.</dd>
+  </dl>
+</div>
+<div class="callout note">Z tej sieci VPN korzysta tylko Vapr, inne programy nie. Jeśli serwer VPN nie odpowiada, nic się nie połączy: Vapr nigdy nie przechodzi na połączenie bezpośrednie.</div>
+<div class="callout tip">Plik konfiguracyjny zawiera Twój klucz prywatny. Usuń go po zaimportowaniu: Vapr ma własną kopię, zaszyfrowaną dla Twojego konta Windows.</div>
+
+<h2>Sprawdzanie wycieków</h2>
+<p>W niezależnych witrynach testowych sprawdzisz, czego witryna może się jeszcze o Tobie dowiedzieć. Otwórz je w karcie:</p>
+<div class="defs">
+  <dl>
+    <dt>Cover Your Tracks</dt><dd>coveryourtracks.eff.org: sprawdza blokowanie śledzenia i unikalność odcisku.</dd>
+    <dt>BrowserLeaks</dt><dd>browserleaks.com: szczegółowe testy WebRTC, canvas, WebGL, TLS i czcionek.</dd>
+    <dt>AmIUnique</dt><dd>amiunique.org: porównuje Twój odcisk z wieloma innymi przeglądarkami.</dd>
+  </dl>
+</div>
+<div class="callout tip">Celem nie jest „unikalny” wynik, który zmienia się przy każdej wizycie, lecz taki, który jest jednakowy dla wszystkich użytkowników Vapr.</div>
+
+<h2>Czego Vapr nie potrafi</h2>
+<p>Żadna przeglądarka nie uczyni Cię niewidzialnym. Pamiętaj o tych ograniczeniach:</p>
+<div class="trust" level="high">Pliki cookie, historia, pamięci podręczne i dane witryn: tylko w pamięci, nigdy na dysku.</div>
+<div class="trust" level="high">Twoja sieć i dostawca internetu nie widzą nazw odwiedzanych witryn (DNS przez HTTPS, Tor lub VPN).</div>
+<div class="trust" level="medium">Bez sieci Tor lub VPN witryny nadal widzą Twój adres IP, a dostawca internetu widzi, z jakimi adresami IP się łączysz.</div>
+<div class="trust" level="medium">Logując się w witrynie, ujawniasz się tej witrynie w każdej karcie, która ją wyświetla.</div>
+<div class="trust" level="medium">Strefa czasowa i zainstalowane czcionki nie są ukryte, a skrypty w web workerach widzą prawdziwe wartości sprzętu.</div>
+<div class="trust" level="low">Silnik zwalnia pamięć bez jej nadpisywania; malware na komputerze, rejestratory ekranu i plik stronicowania Windows są poza kontrolą Vapr.</div>
+
+<h2>Klawiatura i mysz</h2>
+<div class="defs">
+  <dl>
+    <dt>Ctrl+T, Ctrl+N / Ctrl+W</dt><dd>Nowa karta / zamknij kartę.</dd>
+    <dt>Ctrl+Tab / Ctrl+Shift+Tab</dt><dd>Następna / poprzednia karta.</dd>
+    <dt>Ctrl+L, Alt+D</dt><dd>Przejdź do paska adresu.</dd>
+    <dt>Ctrl+D</dt><dd>Dodaj stronę do zakładek lub edytuj jej zakładkę.</dd>
+    <dt>Ctrl+Shift+B</dt><dd>Pokaż lub ukryj pasek zakładek.</dd>
+    <dt>Ctrl+Shift+O</dt><dd>Zarządzaj zakładkami.</dd>
+    <dt>F5, Ctrl+R</dt><dd>Odśwież. <b>Esc</b> zatrzymuje wczytywanie.</dd>
+    <dt>Alt+← / Alt+→</dt><dd>Wstecz / dalej.</dd>
+    <dt>Ctrl+F</dt><dd>Znajdź na stronie.</dd>
+    <dt>Ctrl++ / Ctrl+- / Ctrl+0</dt><dd>Powiększ / pomniejsz / rzeczywisty rozmiar (także na klawiaturze numerycznej). Wartość procentowa jest widoczna przez dwie sekundy.</dd>
+    <dt>Ctrl+kółko myszy</dt><dd>Powiększanie i pomniejszanie; także tu widoczna jest wartość procentowa.</dd>
+    <dt>Kółko myszy</dt><dd>Przewija stronę w górę i w dół; przechyl kółko, aby przewijać na boki.</dd>
+    <dt>Ctrl+,</dt><dd>Ustawienia (w głównym oknie).</dd>
+    <dt>F1</dt><dd>Ta pomoc.</dd>
+  </dl>
+</div>
+
+<h2>Rozwiązywanie problemów</h2>
+<div class="defs">
+  <dl>
+    <dt>„Moduł przechwytujący sieć nie działa”</dt><dd>Vapr nie mógł otworzyć lokalnego serwera proxy. Uruchom Vapr ponownie; bez modułu przechwytującego nie otwiera się żadne okno, więc nic nie może go ominąć.</dd>
+    <dt>Witryna się nie wczytuje</dt><dd>Sprawdź dziennik przechwytywania. Wpis <i>zablokowane</i> pokazuje regułę filtra, a wpis <i>błąd</i> powód nieudanego połączenia.</dd>
+    <dt>Witryna zgłasza błąd połączenia</dt><dd>Jeśli włączone jest <b>Ściśle tylko TLS 1.3</b>, witryna może nie obsługiwać TLS 1.3: wyłącz to w ustawieniach i odśwież stronę.</dd>
+    <dt>VPN się nie łączy</dt><dd>Główne okno pokazuje przyczynę. Wypróbuj inny serwer swojego dostawcy lub pobierz nowy plik konfiguracyjny: stary mógł wygasnąć. Dopóki VPN nie działa, nic się nie połączy.</dd>
+    <dt>Witryna ciągle się odświeża</dt><dd>Może potrzebować plików cookie. Jeśli włączone jest <b>Blokuj wszystkie pliki cookie</b>, wyłącz to w ustawieniach i odśwież stronę.</dd>
+    <dt>Moje logowanie nie jest pamiętane</dt><dd>Sprawdź, czy w ustawieniach wyłączone jest <b>Blokuj wszystkie pliki cookie</b>. Zostaw otwartą kartę witryny lub dodaj witrynę do zaufanych: jej pliki cookie pozostaną wtedy do zamknięcia okna prywatnego.</dd>
+    <dt>Film lub gra nie działa</dt><dd>Filmy na YouTube działają do 1080p. Odtwarzacze oferujące tylko WebM, VP9 lub AV1 nie działają. DRM (chronione wideo), WebRTC i dostęp do urządzeń są celowo niedostępne, bo mogą Cię zidentyfikować.</dd>
+  </dl>
+</div>
+
+</body>
+</html>

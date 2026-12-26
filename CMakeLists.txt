@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 
 # Version of Vapr: v[MAJOR].[MINOR]-b[BUILDRUN]
 set(VAPR_VERSION_MAJOR 0)
-set(VAPR_VERSION_MINOR 4)
+set(VAPR_VERSION_MINOR 5)
 
 project(Vapr VERSION ${VAPR_VERSION_MAJOR}.${VAPR_VERSION_MINOR} LANGUAGES CXX RC)
 
@@ -15,7 +15,7 @@ if(MINGW)
                         "Configure with the Qt 6 MSVC 2022 64-bit kit (Visual Studio 2022 or newer).")
 endif()
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Qml Quick QuickControls2 Network Svg)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Qml Quick QuickControls2 Network Svg LinguistTools)
 
 # Servo bridge (engine/vapr_servo), built with "mach build --release" in the Servo checkout
 set(VAPR_SERVO_DIR "C:/servo/target/release" CACHE PATH "Folder with vapr_servo.dll, vapr_servo.dll.lib and Servo's runtime DLLs")
@@ -30,6 +30,26 @@ set_target_properties(vapr_servo PROPERTIES
     IMPORTED_LOCATION "${VAPR_SERVO_DIR}/vapr_servo.dll"
     IMPORTED_IMPLIB "${VAPR_SERVO_DIR}/vapr_servo.dll.lib"
     INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_LIST_DIR}/engine/vapr_servo/include")
+
+# Built-in VPN (engine/vapr_wireguard): a small Rust DLL, built here with cargo (https://rustup.rs)
+find_program(VAPR_CARGO cargo HINTS "$ENV{USERPROFILE}/.cargo/bin" REQUIRED)
+set(VAPR_WIREGUARD_SOURCE "${CMAKE_CURRENT_LIST_DIR}/engine/vapr_wireguard")
+set(VAPR_WIREGUARD_TARGET "${CMAKE_BINARY_DIR}/wireguard")
+set(VAPR_WIREGUARD_DLL "${VAPR_WIREGUARD_TARGET}/release/vapr_wireguard.dll")
+
+# Always a release build: the tunnel encrypts all traffic, and cargo itself knows what is out of date
+add_custom_target(build_wireguard
+    COMMAND ${VAPR_CARGO} build --release --locked --manifest-path ${VAPR_WIREGUARD_SOURCE}/Cargo.toml
+            --target-dir ${VAPR_WIREGUARD_TARGET}
+    BYPRODUCTS ${VAPR_WIREGUARD_DLL} ${VAPR_WIREGUARD_DLL}.lib
+    COMMENT "Building the WireGuard VPN client"
+    VERBATIM)
+
+add_library(vapr_wireguard SHARED IMPORTED)
+set_target_properties(vapr_wireguard PROPERTIES
+    IMPORTED_LOCATION "${VAPR_WIREGUARD_DLL}"
+    IMPORTED_IMPLIB "${VAPR_WIREGUARD_DLL}.lib"
+    INTERFACE_INCLUDE_DIRECTORIES "${VAPR_WIREGUARD_SOURCE}/include")
 
 qt_standard_project_setup(REQUIRES 6.8)
 
@@ -80,7 +100,10 @@ qt_add_executable(Vapr
     src/SingleInstance.h src/SingleInstance.cpp
     src/TrayController.h src/TrayController.cpp
     src/TrustList.h src/TrustList.cpp
+    src/AccountCrypto.h src/AccountCrypto.cpp
     src/Bookmarks.h src/Bookmarks.cpp
+    src/VpnManager.h src/VpnManager.cpp
+    src/Language.h src/Language.cpp
     src/EventLog.h src/EventLog.cpp
     src/RequestFilter.h src/RequestFilter.cpp
     src/DohResolver.h src/DohResolver.cpp
@@ -94,7 +117,17 @@ qt_add_executable(Vapr
     resources/vapr.rc
 )
 
-add_dependencies(Vapr bump_buildrun)
+add_dependencies(Vapr bump_buildrun build_wireguard)
+
+# Official languages of the European Union besides English, whose texts are in the sources.
+# New texts: "cmake --build <dir> --target update_translations", then translate them in translations/*.ts
+set(VAPR_LANGUAGES bg cs da de el es et fi fr ga hr hu it lt lv mt nl pl pt ro sk sl sv)
+list(TRANSFORM VAPR_LANGUAGES REPLACE "(.+)" "translations/vapr_\\1.ts" OUTPUT_VARIABLE VAPR_TS_FILES)
+list(TRANSFORM VAPR_LANGUAGES REPLACE "(.+)" "resources/help/help_\\1.html" OUTPUT_VARIABLE VAPR_HELP_FILES)
+
+qt_add_translations(Vapr
+    TS_FILES ${VAPR_TS_FILES}
+    RESOURCE_PREFIX "/i18n")
 
 target_include_directories(Vapr PRIVATE ${VAPR_GENERATED_DIR} src)
 
@@ -113,6 +146,8 @@ qt_add_qml_module(Vapr
         qml/SettingsDialog.qml
         qml/BookmarkDialog.qml
         qml/BookmarksWindow.qml
+        qml/VpnWindow.qml
+        qml/VpnProfileDialog.qml
         qml/HelpDialog.qml
         qml/AboutDialog.qml
         qml/ExitDialog.qml
@@ -131,6 +166,7 @@ qt_add_qml_module(Vapr
         resources/images/splash.svg
         resources/images/pronic_apps_logo.png
         resources/help/help.html
+        ${VAPR_HELP_FILES}
         resources/filters/blocklist.txt
         resources/filters/decoy.txt
         resources/engine/shield.js
@@ -144,8 +180,13 @@ set_target_properties(Vapr PROPERTIES
 
 target_link_libraries(Vapr PRIVATE
     Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Network Qt6::Svg
-    vapr_servo
+    vapr_servo vapr_wireguard
     advapi32 crypt32 user32 shell32)
+
+# The VPN client goes next to Vapr.exe
+add_custom_command(TARGET Vapr POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different ${VAPR_WIREGUARD_DLL} $<TARGET_FILE_DIR:Vapr>
+    VERBATIM)
 
 # Servo's runtime (vapr_servo.dll, ANGLE, GStreamer) goes next to Vapr.exe
 add_custom_command(TARGET Vapr POST_BUILD
@@ -175,7 +216,7 @@ if(VAPR_WINDEPLOYQT AND VAPR_ISCC)
     add_custom_target(installer
         COMMAND ${CMAKE_COMMAND} -E rm -rf ${VAPR_DEPLOY_DIR}
         COMMAND ${CMAKE_COMMAND} -E make_directory ${VAPR_DEPLOY_DIR}
-        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:Vapr> ${VAPR_DEPLOY_DIR}
+        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:Vapr> ${VAPR_WIREGUARD_DLL} ${VAPR_DEPLOY_DIR}
         COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${VAPR_SERVO_DIR} -DTARGET_DIR=${VAPR_DEPLOY_DIR}
             -P ${CMAKE_SOURCE_DIR}/cmake/CopyServoRuntime.cmake
         COMMAND ${CMAKE_COMMAND} -E env "PATH=${_vapr_compiler_bin};${_vapr_qt_bin};$ENV{PATH}"
